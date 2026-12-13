@@ -1,0 +1,61 @@
+# onsemi BC550/D, February 2026 Rev.6: BC547 NPN.
+# Forward gain of 200 is an assumed nominal within ungraded range 110..800.
+# Saturation current fitted to IC=2mA, VBE=0.66V at 25C; reverse beta=3 assumed.
+# Model is quasistatic Ebers-Moll; see docs/TRANSISTORS.md for limitations.
+[NPN.generic]
+beta=100
+reverse_beta=3
+
+[BC547.generic]
+# Generic nominal BC547 fallback; every circuit stores a complete snapshot.
+beta=200
+
+[BC547.onsemi_BC547]
+id=onsemi_BC547
+part=BC547
+manufacturer=onsemi
+revision=BC550D_Rev6_2026-02
+url=https://www.onsemi.com/pdf/datasheet/bc550-d.pdf
+beta=200
+reverse_beta=3
+thermal_voltage=0.025692579
+saturation_current=1.4024479654411567e-14
+gain_min=110
+gain_max=800
+vce_max=45
+vcb_max=50
+veb_max=6
+ic_max=0.1
+power_max=0.5
+
+# PNP generic / common BC557B / supplied onsemi 2N3906 Rev.4.
+# Ratings use positive magnitudes; PNP polarity is determined by the device type.
+# beta is a nominal constant, not the full current-dependent gain curve.
+[PNP.generic]
+part=Generic_PNP
+[BC557.generic]
+part=BC557B
+manufacturer=onsemi
+revision=BC556B_D_Rev3_2007-03
+url=https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf
+beta=290
+gain_min=180
+gain_max=460
+vce_max=45
+vcb_max=50
+veb_max=5
+ic_max=0.1
+power_max=0.625
+[2N3906.generic]
+part=2N3906
+manufacturer=onsemi
+revision=2N3906_D_Rev4_2010-02
+url=https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf
+beta=200
+gain_min=100
+gain_max=300
+vce_max=40
+vcb_max=40
+veb_max=5
+ic_max=0.2
+power_max=0.625

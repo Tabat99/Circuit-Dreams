@@ -1,0 +1,47 @@
+# TI NE555, SLFS022K, March 2026. Electrical fields in SI, propagation delays in ns. See docs/TIMERS.md.
+# Generic is the same nominal bipolar behavioural model, not a CMOS timer.
+[NE555.generic]
+vmin=4.5
+vmax=16
+divider=5000
+reset=0.7
+# Output fit: VHIGH = VCC - 1.2V - I*5ohm (3.3V at 5V, 100mA).
+drop=1.2
+rsource=5
+# Simplified linear low-output and discharge approximations, not exact curves.
+rsink=20
+rdischarge=20
+imax=0.2
+# Nominal draw at 5V, excluding the 15K divider (constant conductance approximation).
+iquiescent=0.003
+
+# Nominal propagation delays in nanoseconds. 0 = ideal/uncharacterised.
+# These are editable simulation parameters, NOT TI guaranteed timing figures.
+# TRIG falling -> OUT high, THRES rising -> OUT low, RESET asserted -> OUT low.
+trigger_ns=0
+threshold_ns=0
+reset_ns=0
+# DISCH on/off delay from the latch decision, not added after the OUT delay.
+discharge_on_ns=0
+discharge_off_ns=0
+
+# Explicit manufacturer model (inherits the nominal bipolar defaults above).
+[NE555.TI_NE555]
+vmin=4.5
+vmax=16
+
+# Explicit per-part entries allow independent tuning.
+trigger_ns=0
+threshold_ns=0
+reset_ns=0
+discharge_on_ns=0
+discharge_off_ns=0
+
+# Optional demonstration only: assumed 100 ns nominal delays, NOT TI data.
+# Select this model with M on a placed 555 to try event timing.
+[NE555.DELAY_DEMO]
+trigger_ns=100
+threshold_ns=100
+reset_ns=100
+discharge_on_ns=100
+discharge_off_ns=100

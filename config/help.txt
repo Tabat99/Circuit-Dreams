@@ -1,0 +1,3112 @@
+# Circuit Dreams user guide. Short task-based pages; close/reopen Help to reload.
+
+<start>
+
+<window:1120:740:d5e0ee:1b2837>
+
+#
+#
+# Getting started — Start here: find your way around
+#
+
+<subject>Getting started
+
+<body><cr>
+
+<c><button:"Start here":start-first> <button:"Place power":start-power> <button:"Wire an LED":start-led>
+<c><button:"Run / Reset":start-run> <button:"Add a switch":start-switch> <button:"Save / Open":start-files>
+<c><button:"Guided examples":start-guided>
+
+<cr>
+
+<tag:start-first>
+
+<c><b>Start here: find your way around</b>
+
+You do not need to know the app's shortcuts to build your first circuit. The next pages take you from an empty canvas to a working light, one stage at a time.
+
+<cr>
+
+<b>What you are looking at</b>
+
+- The large dotted area is the canvas. This is where you place and connect parts.
+- The list on the left is the component palette. Click a heading to open its list; click it again to close it.
+- The buttons across the top include Run, Step and Reset. FILE contains Open and Save.
+- The I tab at the right opens the properties sidebar. Double-clicking a part also opens its main settings.
+
+<cr>
+
+<b>How placement works</b>
+
+To find a component, click Search components below Select / move and type at least three characters from its name. Matching ignores capitalisation and searches every category. Click X to clear the search and return to the categories.
+
+Click a component's name in the palette, then click the canvas to place it. Press Escape when you have placed enough. You can then click an existing part to select it, or drag it to move it.
+
+If you accidentally place an extra part, press Escape, click that part and press Delete.
+
+<cr>
+
+<b>Work through the lesson</b>
+
+Start with Place power, then Wire an LED, then Run / Reset. Close Help to try each stage; reopen it with the Help button or F1 when you are ready to continue.
+
+<button:"Next: place power":start-power>
+
+<clr>
+
+#
+#
+# Getting started — Lesson 1: place POWER and GROUND
+#
+
+<tag:start-power>
+
+<c><b>Lesson 1: place POWER and GROUND</b>
+
+POWER plays the role of a power supply: here it will provide +5 volts. GROUND is the zero-volt reference and return side. Current needs a complete path between them. First define these two rails.
+
+<cr>
+
+<b>Place POWER</b>
+
+1. Close Help. Click the POWER heading in the left palette.
+2. Click POWER in the list beneath that heading.
+3. Click near the top of the empty canvas.
+4. A properties window opens. Leave the rail label as +5V and its voltage as 5, then click Apply.
+
+You should now see a POWER block showing +5V.
+
+<cr>
+
+<b>Place GROUND</b>
+
+5. In the same palette section, click GROUND.
+6. Click beside the POWER block. In its properties, keep the suggested name and click Apply.
+
+Both blocks should have an extra outline, marking them as the defaults.
+
+<cr>
+
+<b>Why these have no pins</b>
+
+These blocks define named power rails. They do not connect to the rest of the drawing by a wire. On the next page you will place Power Link and Ground Link symbols: those have connection points you can wire to.
+
+<button:"Next: wire an LED":start-led>
+
+<clr>
+
+#
+#
+# Getting started — Lesson 2: place and wire an LED
+#
+
+<tag:start-led>
+
+<c><b>Lesson 2: place and wire an LED</b>
+
+Leave the POWER and GROUND blocks from Lesson 1 in place. Build the circuit below them.
+
+<cr>
+
+<b>Place four parts</b>
+
+1. Under POWER, choose POWER LINK and place it towards the left of the working area. The editor returns to Select / move automatically.
+2. Choose GROUND LINK and place it towards the right. The editor returns to Select / move automatically.
+3. Open PASSIVES. Choose RESISTOR and place it between the links, towards the left. Press Escape.
+4. Open DIODES, then LEDs, and place the individual LED (the one with + and - terminals) to the resistor's right. Press Escape.
+
+If a properties window opens during placement, accept the suggested settings for now.
+
+<cr>
+
+<b>Set the resistor</b>
+
+Double-click it. Enter 1 in the number box, select K, then press Enter. The resistor should display 1K. It will limit the LED current.
+
+<cr>
+
+<b>Draw three wires</b>
+
+Click Wire or press W. Click the small connection point at the base of Power Link, then the resistor's left terminal. Click intermediate empty points if you need a corner.
+
+Start another wire from the resistor's right terminal and finish at LED +. Start the final wire at LED - and finish on Ground Link's connection point. Press Escape to return to selection.
+
+<cr>
+
+The path is: Power Link -> 1K resistor -> LED +, then LED - -> Ground Link. Aim at connection points, not the middle of a symbol. A wire ending nearby is still disconnected.
+
+<button:"Next: switch it on":start-run>
+
+<clr>
+
+#
+#
+# Getting started — Switch your circuit on
+#
+
+<tag:start-run>
+
+<c><b>Switch your circuit on</b>
+
+If you have completed Wire an LED, close Help and click <b>Run</b> at the top. The LED should glow red. You may also see the colour of the powered wire change.
+
+If it stays dark, open the LED not lighting page below. Check the connections before changing values.
+
+<cr>
+
+<b>Try Pause</b>
+
+While running, the Run button becomes Pause. Click it. Circuit time stops, but power remains on: the LED can stay lit. This is useful when you want to inspect a state.
+
+Click Run to continue.
+
+<cr>
+
+<b>Try Reset</b>
+
+Click Reset. The regular rails switch off, the LED goes dark, and elapsed circuit time returns to zero. Your parts and wires stay in place. Click Run to start again.
+
+Step switches on if necessary, advances one small simulation step, then pauses. It is useful for inspection, but one click is not necessarily a whole oscillator cycle.
+
+<cr>
+
+Later, you can use the speed control to slow events down. Leave it at 1x for this first circuit. EEPROM data and correctly battery-backed RTCC state have separate persistence rules.
+
+<button:"LED not lighting?":fault-led> <button:"Next: add a switch":start-switch>
+
+<clr>
+
+#
+#
+# Getting started — Lesson 3: control the light
+#
+
+<tag:start-switch>
+
+<c><b>Lesson 3: control the light</b>
+
+Start with the working LED circuit. A switch lets you open and close its current path.
+
+<cr>
+
+1. Click Reset so the regular power is off.
+2. Click the wire from Power Link to the resistor, then press Delete. Leave the other wires alone.
+3. Open MISC > SWITCHES. Choose the ordinary SWITCH and place it in that gap. Press Escape.
+4. Enter Wire mode. Connect Power Link to the switch's left terminal, and its right terminal to the resistor. Press Escape.
+5. Click Run. Click the switch's OPEN/CLOSED control to change its state.
+
+<cr>
+
+<b>What should happen?</b>
+
+CLOSED completes the path and lights the LED. OPEN breaks the path and turns it off. If it stays on, check that no remaining wire bypasses the switch.
+
+<cr>
+
+You have now placed components, edited a value, made connections and controlled a running circuit. Save it with FILE > Save As.
+
+<button:"Save your design":start-files> <button:"Try pull resistors next":res-pulls>
+
+<clr>
+
+#
+#
+# Getting started — Save your first design
+#
+
+<tag:start-files>
+
+<c><b>Save your first design</b>
+
+1. Click FILE at the top left, then Save As.
+2. In the file dialog, choose a folder you can find again.
+3. Give the design a name such as My first LED.lg, then click Save.
+
+After further edits, FILE > Save updates that same file. Ctrl+S is the shortcut.
+
+<cr>
+
+<b>Open it again</b>
+
+Choose FILE > Open, find the .lg file and open it. If asked about unsaved changes, save them or explicitly discard them before continuing.
+
+The design opens with its layout intact but regular power off. Click Run to operate it.
+
+<cr>
+
+<b>Save a picture</b>
+
+For a picture to share, choose FILE > Export > Current View or Entire Design. Select JPEG or Bitmap in the dialog. Keep the .lg as well: a picture cannot be reopened as an editable circuit.
+
+<cr>
+
+Once your operating system associates .lg with Circuit Dreams, double-clicking the saved design will open it in the app.
+
+<clr>
+
+#
+#
+# Getting started — Try a ready-made lesson
+#
+
+<tag:start-guided>
+
+<c><b>Try a ready-made lesson</b>
+
+1. Click FILE on the top toolbar, then Guided examples.
+2. Choose Your first LED. If your current circuit has unsaved changes, cancel and save it first, or discard those edits to continue.
+3. The example opens unpowered. Read its notes on the canvas, then click Run. The LED lights.
+4. Follow the numbered experiment in the notes. Double-click the resistor to change its value and see the brightness change.
+5. Choose Save As when you want to keep your work. Reopening the built-in lesson restores its starting circuit.
+
+For people building Circuit Dreams: the source designs are guided-templates/guided-01.lg through guided-99.lg. Edit the appropriate file, save it, then rebuild the editor to update the built-in example. Its \# guided-title: comment sets the menu name and is preserved when saved. The compiled editor contains the examples and does not require that folder at runtime.
+
+<cr>
+
+Work through the starter lessons in order: push-button and pull-up, AND gate, oscillator and scope, then capacitor charging. Each includes what to click, what to expect, and a change to try.
+
+Use Previous/Next, the mouse wheel or Page Up/Page Down to browse the available lessons. Later examples cover a Zener regulator, diode rectification, a BC547 switch, a 555 timer, a D flip-flop divider, a side-by-side NAND/NOR SR latch comparison, and a D latch made from four NAND gates and one NOT gate.
+
+The latch examples start with deliberate control settings to establish a known state. Their notes explain memory, enable behaviour, startup uncertainty and the SR latch's forbidden condition.
+
+The advanced examples show continuous wires, including crossed latch feedback. Junction dots mark branches; crossed wires without a dot are separate. Labels identify signals but do not replace the wires. The SR lesson compares active-low NAND controls with active-high NOR controls, with separate switches for each circuit.
+
+Use the mouse wheel to zoom, Ctrl + left-drag to pan, or Fit to bring the whole lesson back into view. Pause freezes time; Reset removes power. Click Check to inspect initial wiring and power conditions.
+
+</body>
+
+#
+#
+# Editor controls — Select and move items
+#
+
+<subject>Editor controls
+
+<body><cr>
+
+<cr>
+
+<c><button:"Select / Group":edit-select> <button:"View / Transform":edit-view> <button:"Keys":edit-keys>
+
+<tag:edit-select>
+
+<c><b>Select and move items</b>
+
+In Select / move mode, click a component or wire to select it. Hold the left mouse button and drag to move it.
+
+<cr>
+
+<b>Select a group</b>
+
+Drag a rectangle over empty canvas:
+
+- Left to right: select only items completely inside it.
+- Right to left: also include items touched by its boundary.
+
+Drag the selected group to move it together.
+
+<cr>
+
+Ctrl+A selects everything. Ctrl+C copies, Ctrl+X cuts and Ctrl+V pastes the selection. Ctrl+Z undoes; Ctrl+Y or Ctrl+Shift+Z redoes.
+
+<cr>
+
+Delete removes selected items. Deleting a component leaves its wires behind, so you can reconnect them to a replacement. Check for loose ends afterwards.
+
+<clr>
+
+#
+#
+# Editor controls — Zoom, pan and turn symbols
+#
+
+<tag:edit-view>
+
+<c><b>Zoom, pan and turn symbols</b>
+
+Roll the mouse wheel over the canvas to zoom around the pointer. Hold Ctrl and drag with the left mouse button to pan.
+
+Use Fit or F to see the whole design. Middle-click or Ctrl+0 returns canvas zoom to 100%.
+
+<cr>
+
+<b>Rotate or flip</b>
+
+Select a component. R or right-click rotates it. X flips it horizontally; Y flips it vertically. Its terminals move with it, while labels stay readable.
+
+<cr>
+
+<b>Make room</b>
+
+G opens/closes the palette. I opens/closes properties. Tab changes the canvas-focus layout.
+
+Grid/F8 shows or hides the snap dots; snapping still works when they are hidden.
+
+The top-right UI controls resize menus and text separately from canvas zoom. Wheel over a side panel scrolls that panel.
+
+<clr>
+
+#
+#
+# Editor controls — Keyboard shortcuts
+#
+
+<tag:edit-keys>
+
+<c><b>Keyboard shortcuts</b>
+
+<b>Simulation:</b> F9 or Space: Run/Pause. F8: Grid. F10: Loose-end indicators.
+
+<b>View:</b> F: Fit. Ctrl+0 or middle-click: 100% zoom. G: Palette. I: Properties. Tab: Canvas focus.
+
+<b>Parts:</b> R or right-click: Rotate. X/Y: Flip horizontally/vertically. M or double-click: Main settings. P: Power/ground settings where available.
+
+<b>Wiring:</b> W: Wire mode. Backspace: Remove the last route corner. Enter/double-click: Finish an open end. Escape: Cancel the current action.
+
+<b>Editing:</b> Ctrl+A: Select all. Ctrl+C/X/V: Copy/Cut/Paste. Delete: Delete selection. Ctrl+Z: Undo. Ctrl+Y: Redo.
+
+<b>Files:</b> Ctrl+N/O/S: New/Open/Save. Ctrl+Shift+S: Save As.
+
+<b>Other:</b> F1: Help. F2: Reload defaults. F4: Logic analyser. Ctrl+T: Path timing.
+
+<cr>
+
+For one selected component with increment control enabled, +/- changes its value; Shift uses steps of ten and Ctrl steps of one hundred. Home restores; Enter accepts.
+
+Text fields and open dialogs take priority over canvas shortcuts.
+
+</body>
+
+#
+#
+# Powering a circuit — POWER, GROUND and their links
+#
+
+<subject>Powering a circuit
+
+<body><cr>
+
+<c><button:"Rails / Links":power-rails> <button:"Defaults / Voltages":power-defaults>
+
+<tag:power-rails>
+
+<c><b>POWER, GROUND and their links</b>
+
+POWER defines a named voltage rail. GROUND defines the zero-volt reference. These large blocks are definitions: they have no wire terminals.
+
+<cr>
+
+<b>Power an IC</b>
+
+Place POWER and GROUND first. Open the IC's power properties and choose its power and ground rails. No supply wires to the definition blocks are needed.
+
+<cr>
+
+<b>Power a wired branch</b>
+
+Use a Power Link to connect a wire to the chosen power rail. Use a Ground Link for its return connection.
+
+<c><symbol:SUPPLY_TAP:100:90><symbol:GROUND_TAP:100:90>
+
+For example, an LED branch runs from Power Link through resistor and LED to Ground Link.
+
+Several links assigned to the same rail are electrically connected. A GROUND definition elsewhere on the page does not connect every loose wire to ground.
+
+<clr>
+
+#
+#
+# Powering a circuit — Choose the default rails
+#
+
+<tag:power-defaults>
+
+<c><b>Choose the default rails</b>
+
+An extra outline marks the default POWER and GROUND blocks. New powered components and links use those choices.
+
+To change a default:
+
+1. Open the POWER or GROUND block's properties.
+2. Tick Default rail.
+3. Click Apply.
+
+<cr>
+
+Existing components keep their previous assignments. Open their properties if you want them to use a different rail.
+
+<cr>
+
+<b>Set the voltage</b>
+
+POWER accepts -20V to +20V. Each device still has its own operating range; an incompatible assignment is highlighted.
+
+With several rails, check both the device's selected pair and each link's rail name. Run is required before the regular rails supply power.
+
+If no default is selected, automatic rail selection can use a suitable available pair.
+
+</body>
+
+#
+#
+# Wiring — Draw a connection
+#
+
+<subject>Wiring
+
+<body><cr>
+
+<c><button:"Routes / Junctions":wire-routes> <button:"Ends / Editing":wire-ends> <button:"Net labels":wire-labels>
+
+<tag:wire-routes>
+
+<c><b>Draw a connection</b>
+
+1. Choose Wire or press W.
+2. Click a terminal to start.
+3. Click intermediate points to choose the route.
+4. Finish on another terminal or an existing wire.
+
+Backspace removes the last corner. Escape cancels the unfinished route.
+
+<cr>
+
+<b>Join an existing wire</b>
+
+Finish a branch on the wire itself. A dot marks the junction. Lines that merely cross should not be assumed connected.
+
+<cr>
+
+Wires cannot pass under components or along their borders. There is no extra clearance halo. A red blocked route needs moving before it is a valid layout.
+
+Drawn wire length adds no resistance or travel time in this model. Use components when you want those electrical effects.
+
+<clr>
+
+#
+#
+# Wiring — Repair or move a wire
+#
+
+<tag:wire-ends>
+
+<c><b>Repair or move a wire</b>
+
+Click a wire to select it, then drag or delete it. Select an endpoint and move it to the new terminal or wire. Make sure it snaps onto the connection point.
+
+<cr>
+
+When you finish a connection or drop one loose wire end onto another, the editor combines the wires into one route. Existing bends are kept; an unnecessary straight join disappears. A branch junction or component connection is retained. Crossing lines are not joined automatically. Undo reverses the connection and merge together.
+
+<cr>
+
+<b>Leave an end open</b>
+
+During routing, Enter or double-click can finish a loose end. F10 toggles glowing arrows that help you find unconnected endpoints.
+
+<cr>
+
+Deleting a component leaves its wires in place. Reconnect them to the replacement, or delete wires you no longer need.
+
+While the circuit is powered, amber/orange wires and junction dots indicate a floating net: no driver or pull resistor establishes its voltage. Pausing preserves this indication; Reset returns the circuit to its unpowered appearance. A high-impedance output does not necessarily make its wire float: another driver or a pull-up/down resistor can establish the voltage.
+
+A floating input is not automatically LOW. If a circuit behaves unpredictably after an edit, check its loose ends and junctions first.
+
+<button:"Floating inputs":fault-signals>
+
+<clr>
+
+#
+#
+# Wiring — Connect distant wires by name
+#
+
+<tag:wire-labels>
+
+<c><b>Connect distant wires by name</b>
+
+A net label gives a wire a name. All labels with exactly the same name in this design are electrically joined, even when no long wire is drawn between them.
+
+<cr>
+
+New labels show their name as plain text above the wire. Double-click a label to change its name or choose the outlined Tag style, then click Apply. Both styles have the same electrical connection.
+
+<cr>
+
+<b>Try it on the first LED circuit</b>
+
+1. Reset the circuit and delete the wire between the resistor and LED +.
+2. Open MISC and place NET LABEL near the resistor. Enter LED_FEED in the window that opens, then Apply.
+3. Place another NET LABEL near the LED and give it the same name.
+4. Wire the resistor's free terminal to the first label's small connection point. Wire the second label's point to LED +.
+5. Click Run. The LED should light again: LED_FEED joins those two points.
+
+<cr>
+
+You can also place a label's connection point directly on a pin or existing wire. The text sits above the connection point so the wire can continue underneath it.
+
+Double-click a label to rename it. Names are case-sensitive: DATA and data are separate nets. Use up to 47 letters/digits or _ - . / +, without spaces.
+
+<cr>
+
+A label does not create voltage or ground. A label named +5V is not a Power Link: it only joins other net labels called +5V. Copying a label keeps its name, so the copy joins that same net. Rename the copy if it should be independent.
+
+</body>
+
+#
+#
+# Resistors — What a resistor does
+#
+
+<subject>Resistors
+
+<body><cr>
+
+<c><button:"Basics":res-basics> <button:"Values / Live edit":res-values> <button:"Pull resistors":res-pulls>
+<c><button:"Bus / Isolated":res-networks>
+
+<tag:res-basics>
+
+<c><b>What a resistor does</b>
+
+A resistor limits current. Its voltage drop depends on the current flowing through it:
+
+<b>V = I x R</b>
+
+V is volts, I is amperes and R is ohms. Rearranging gives I = V / R.
+
+<c><symbol:RESISTOR:170:80>
+
+<b>Example: limit LED current</b>
+
+A 5V supply and a red LED dropping about 1.8V leave roughly 3.2V across the resistor. A 1K series resistor gives about 3mA in this model.
+
+<cr>
+
+A resistor does not always drop a fixed voltage. With almost no current, it drops almost no voltage. Use a voltmeter across it and an ammeter in series to see the relationship.
+
+<clr>
+
+#
+#
+# Resistors — Set or adjust resistance
+#
+
+<tag:res-values>
+
+<c><b>Set or adjust resistance</b>
+
+Double-click the resistor. Enter a number and choose its unit:
+
+R: ohms. K: thousands of ohms. M: millions of ohms.
+
+For 10K, enter 10 and select K. The field accepts up to five digits and one decimal point.
+
+<cr>
+
+<b>Adjust it while running</b>
+
+If increment control is enabled in config, select the resistor and press + or -. The step uses its selected unit: one step in K is 1000 ohms.
+
+Shift changes ten units; Ctrl changes one hundred.
+
+Home restores the starting value. Enter accepts the new value.
+
+<cr>
+
+If you click elsewhere before accepting, Yes discards the preview and continues; Cancel keeps the preview selected. Restoring a value does not rewind simulation time.
+
+<clr>
+
+#
+#
+# Resistors — Pull-up and pull-down resistors
+#
+
+<tag:res-pulls>
+
+<c><b>Pull-up and pull-down resistors</b>
+
+A pull resistor gives a signal a default state when nothing else drives it.
+
+<b>Pull-up:</b> resistor from the signal to a Power Link.
+
+<b>Pull-down:</b> resistor from the signal to a Ground Link.
+
+<cr>
+
+<b>Try a pull-up with a switch</b>
+
+Connect a gate input through 10K to +5V, and connect a switch between that input and ground.
+
+- Switch open: the resistor pulls the input HIGH.
+- Switch closed: the contact connects it to ground, making it LOW.
+
+<cr>
+
+The resistor allows the switch to override the default without directly shorting the supply. Do not use a pull resistor as a reason to connect two conflicting driven outputs together.
+
+<button:"I2C pull-ups":i2c-bus>
+
+<clr>
+
+#
+#
+# Resistors — Bus or isolated network?
+#
+
+<tag:res-networks>
+
+<c><b>Bus or isolated network?</b>
+
+Both network types contain 4 to 8 equal-value resistors. The large value label applies to every element.
+
+<cr>
+
+<b>Resistors (Bus)</b>
+
+All resistors share one terminal at common pin 1. Use this for several pull-ups or pull-downs connected to the same rail. The separate pins go to the individual signals.
+
+<cr>
+
+<b>Resistors (Isolated)</b>
+
+Every resistor has two independent terminals. There is no shared common pin. Use these for separate series resistors or independent branches.
+
+<cr>
+
+Bus resistors point down by default; isolated resistors run left to right. Rotation changes their screen position, not the internal connections. Follow the drawn elements and pin numbers.
+
+</body>
+
+#
+#
+# Capacitors — Watch a capacitor charge
+#
+
+<subject>Capacitors
+
+<body><cr>
+
+<c><button:"Charging / Timing":cap-basics> <button:"Types / Values":cap-types>
+
+<tag:cap-basics>
+
+<c><b>Watch a capacitor charge</b>
+
+A capacitor stores charge. It takes time to change its voltage when current is limited by a resistor.
+
+<cr>
+
+<b>Build a simple experiment</b>
+
+1. Start with POWER at +5V and GROUND defined.
+2. Place a Power Link, a 10K resistor, a non-polarised capacitor set to 100uF, and a Ground Link.
+3. Wire Power Link to the resistor. Wire the other resistor terminal to one capacitor terminal, and the other capacitor terminal to Ground Link.
+4. Place a voltmeter across the capacitor: + on the resistor/capacitor connection, - on ground.
+5. Click Run and watch the voltage rise towards 5V. Reset, then Run to repeat.
+
+<cr>
+
+For this simple circuit, R x C is one second. After that interval the capacitor is about 63% charged towards its final voltage. Increasing either value makes the rise slower. A scope on the resistor/capacitor connection makes the curve easier to see.
+
+<clr>
+
+#
+#
+# Capacitors — Capacitor type and value
+#
+
+<tag:cap-types>
+
+<c><b>Capacitor type and value</b>
+
+A non-polarised capacitor has no preferred positive end. A polarised capacitor has marked polarity: keep its positive terminal at the higher potential. Reversed voltage can cause a fault.
+
+<c><symbol:CAPACITOR_POL:170:90>
+
+Double-click to set the number and unit:
+
+F: farads. uF: microfarads. nF: nanofarads. pF: picofarads.
+
+1uF = 1000nF. 1nF = 1000pF.
+
+<cr>
+
+You can change the value while running. The simulator keeps the capacitor's voltage during this edit. Pause also retains it; Reset clears ordinary capacitor state.
+
+Increment keys work when enabled in config. Check the selected unit before using them.
+
+</body>
+
+#
+#
+# Inductors — What an inductor does
+#
+
+<subject>Inductors
+
+<body><cr>
+
+<c><button:"Basics":ind-basics> <button:"Values / Limits":ind-values>
+
+<tag:ind-basics>
+
+<c><b>What an inductor does</b>
+
+An inductor stores energy in a magnetic field. It opposes a rapid change in current: applying voltage makes its current build over time rather than jump instantly.
+
+<c><symbol:INDUCTOR:170:90>
+
+With a resistor it produces an RL transient. With a capacitor it can exchange stored energy and produce oscillation.
+
+<cr>
+
+Use an ammeter in series to follow its current and a scope to inspect changes over time. The current depends on the circuit's history, so a static drawing cannot tell you its value.
+
+<clr>
+
+#
+#
+# Inductors — Set inductance
+#
+
+<tag:ind-values>
+
+<c><b>Set inductance</b>
+
+Double-click, Enter or M opens the value editor. Choose H, mH, uH or nH. The field accepts up to five digits and one decimal point.
+
+New inductors use uH for editing and increments. The default 10mH value therefore appears as 10000uH.
+
+<cr>
+
+With increment control enabled, +/- changes one selected unit, Shift ten and Ctrl one hundred. Home restores; Enter accepts. Live edits retain the current.
+
+<cr>
+
+<b>Model limits</b>
+
+The generic inductor accepts 1nH to 1000H. It does not model a coupled transformer, magnetic saturation or winding temperature. Treat it as an ideal teaching model, not a complete physical component.
+
+</body>
+
+#
+#
+# Diodes and LEDs — What a diode does
+#
+
+<subject>Diodes and LEDs
+
+<body><cr>
+
+<c><button:"Diodes":diode-basics> <button:"LED current / Colour":diode-led> <button:"Faults / Models":diode-faults>
+
+<tag:diode-basics>
+
+<c><b>What a diode does</b>
+
+A diode conducts much more readily from anode to cathode than in the reverse direction. The bar marks the cathode.
+
+<c><symbol:DIODE:170:90>
+
+<b>Choose a type</b>
+
+- Switching diode, such as 1N4148: small-signal steering and switching.
+- Rectifier: rectification roles.
+- Schottky: a model with a lower forward drop.
+- Zener: controlled reverse-breakdown behaviour for suitable clamp/regulator circuits.
+
+<cr>
+
+Forward voltage is related to current; it is not one fixed drop for every condition. Choose the model in properties and keep within its configured limits. Use current limiting where required.
+
+<clr>
+
+#
+#
+# Diodes and LEDs — Light an LED
+#
+
+<tag:diode-led>
+
+<c><b>Light an LED</b>
+
+Connect LED + towards the more positive side and LED - towards ground. Put a resistor in series to limit its current.
+
+The colour label tells you which LED is selected even when it is off. Properties let you choose the colour, forward voltage and maximum current.
+
+<cr>
+
+<b>Brightness depends on current</b>
+
+More series resistance usually means less current and a dimmer LED. A HIGH wire alone does not prove that enough current flows through it.
+
+Generic defaults use 1.8V for red/yellow/orange, 2.2V for green, 2.8V for blue/white/warm white and 3V for ultraviolet. The default current rating is 10mA.
+
+<cr>
+
+The 8 LED array has eight electrical LED channels and a COMMON - return. Connect COMMON - to GROUND and use one current-limiting resistor per channel. Its brightness follows channel current. See Potentiometer, SPDT and LED arrays for steps.
+
+<clr>
+
+#
+#
+# Diodes and LEDs — When a diode or LED will not conduct
+#
+
+<tag:diode-faults>
+
+<c><b>When a diode or LED will not conduct</b>
+
+Ground messages distinguish an unreferenced supply branch from a floating section containing components. A supply left at an open switch contact is informational: it may be intentional or an accidental disconnection. A section containing components without a ground reference still produces a warning. Check lists the separate findings and identifies a component or supply in each section. Switch position is taken into account; no electrical fault is suppressed by these messages.
+
+Check the direction first. A reverse-biased ordinary diode blocks the intended path. An LED also needs sufficient forward voltage and a complete return path.
+
+<cr>
+
+If an LED reports failure, correct the excessive current or other cause, then reset/restart. Changing a value alone does not necessarily clear a recorded failure.
+
+<cr>
+
+A Zener can intentionally conduct in reverse, but still needs current limiting. Do not assume the same wiring is appropriate for an ordinary diode.
+
+Named models supply their configured ratings and behaviour. They do not include every thermal or optical effect of the physical part.
+
+<button:"Check an LED circuit":fault-led>
+
+</body>
+
+#
+#
+# Transistors — Use an NPN as a low-side switch
+#
+
+<subject>Transistors
+
+<body><cr>
+
+<c><button:"NPN":trans-npn> <button:"PNP":trans-pnp> <button:"Uses / Limits":trans-models>
+
+<tag:trans-npn>
+
+<c><b>Use an NPN as a low-side switch</b>
+
+The terminals are base (B), collector (C) and emitter (E).
+
+1. Connect emitter to ground.
+2. Connect the load between the positive supply and collector.
+3. Drive the base through a resistor.
+
+<c><symbol:NPN:120:140>
+
+A positive base-to-emitter drive can allow current through the load. The base resistor limits the drive current.
+
+BC547 is one named NPN choice. Follow the B/C/E labels: collector and emitter are not interchangeable, and different packages can have different lead orders.
+
+<clr>
+
+#
+#
+# Transistors — Use a PNP as a high-side switch
+#
+
+<tag:trans-pnp>
+
+<c><b>Use a PNP as a high-side switch</b>
+
+PNP uses the opposite voltage/current polarities to NPN.
+
+1. Connect emitter to the positive supply.
+2. Connect the load between collector and ground.
+3. Pull the base below emitter through a resistor to turn it on.
+
+<c><symbol:PNP:120:140>
+
+Bringing base voltage close to emitter voltage tends to turn it off. The base resistor and device ratings still matter.
+
+BC557 and 2N3906 are named PNP choices. Follow their terminal labels rather than assuming the same physical pin order.
+
+<clr>
+
+#
+#
+# Transistors — Understand the operating point
+#
+
+<tag:trans-models>
+
+<c><b>Understand the operating point</b>
+
+A transistor can switch a load or amplify a change. Its gain is not an unlimited fixed multiplier: supply, load, base drive and saturation all affect the result.
+
+<cr>
+
+<b>A useful first experiment</b>
+
+Use an NPN with a resistor/LED collector load. Toggle the base drive through a resistor. Measure base, emitter and collector voltages, then measure load current.
+
+Repeat with the opposite-polarity PNP arrangement.
+
+<cr>
+
+The models approximate junction behaviour and available ratings. They do not reproduce every temperature, package or high-frequency effect. If current disappears, check B/C/E wiring and the return path before changing model parameters.
+
+</body>
+
+#
+#
+# Logic gates — Try an AND gate
+#
+
+<subject>Logic gates
+
+<body><cr>
+
+<c><button:"Signals / Inputs":logic-inputs> <button:"AND / OR / NOT":logic-basic> <button:"Inverting / Parity":logic-other>
+<c><button:"Truth tables":logic-tables> <button:"Variants / Timing":logic-models>
+
+<tag:logic-inputs>
+
+<c><b>Try an AND gate</b>
+
+An AND answers a simple question: are all its inputs HIGH? For a two-input AND, both A and B must be HIGH before Y becomes HIGH.
+
+<cr>
+
+<b>Place and power it</b>
+
+With POWER and GROUND already defined, open LOGIC and place AND. Press Escape. Double-click it to open its properties; the generic device starts with two inputs. Choose its power/ground rails if they were not assigned automatically.
+
+<cr>
+
+<b>Make it visible</b>
+
+Connect Y through a 1K resistor to LED +, then LED - to a Ground Link, as in the first LED lesson.
+
+Connect a Power Link to both A and B. Click Run: both inputs are HIGH, so the output should light the LED.
+
+Reset before editing. To make an input LOW for a second test, disconnect its Power Link wire and connect that input to a Ground Link instead. Never wire power directly to ground. Run again: with either input LOW, the AND output should be LOW.
+
+<cr>
+
+<b>Add inputs</b>
+
+Double-click the AND, use Signal inputs (2-8), then Apply. Its symbol grows to match. Every added input needs a defined signal. An AND with an unconnected new input is not a valid all-HIGH test.
+
+<button:"Truth tables":logic-tables> <button:"X or Z output?":fault-signals>
+
+<clr>
+
+#
+#
+# Logic gates — AND, OR and NOT
+#
+
+<tag:logic-basic>
+
+<c><b>AND, OR and NOT</b>
+
+<b>AND</b> is HIGH only when every input is HIGH.
+
+<b>OR</b> is HIGH when at least one input is HIGH.
+
+<b>NOT</b> reverses its single input: LOW becomes HIGH and HIGH becomes LOW.
+
+<c><symbol:AND:120:110><symbol:OR:120:110><symbol:NOT:120:110>
+
+For two binary inputs:
+
+A B     AND  OR
+
+0 0      0   0
+
+0 1      0   1
+
+1 0      0   1
+
+1 1      1   1
+
+<cr>
+
+A four-input AND needs A, B, C and D all HIGH. Use Logic table in properties to inspect the complete table for your gate's input count.
+
+<clr>
+
+#
+#
+# Logic gates — NAND, NOR, XOR and XNOR
+#
+
+<tag:logic-other>
+
+<c><b>NAND, NOR, XOR and XNOR</b>
+
+<b>NAND</b> is inverted AND: LOW only when all inputs are HIGH.
+
+<b>NOR</b> is inverted OR: HIGH only when all inputs are LOW.
+
+<b>XOR</b> is HIGH for an odd number of HIGH inputs.
+
+<b>XNOR</b> is HIGH for an even number of HIGH inputs, including zero.
+
+<cr>
+
+A B     NAND NOR XOR XNOR
+
+0 0       1   1   0   1
+
+0 1       1   0   1   0
+
+1 0       1   0   1   0
+
+1 1       0   0   0   1
+
+<cr>
+
+With more than two inputs, XOR does not mean 'exactly one HIGH'. Three HIGH inputs also give a HIGH XOR output. The small output bubble on an inverting gate marks its inversion.
+
+<clr>
+
+#
+#
+# Logic gates — Read a gate's truth table
+#
+
+<tag:logic-tables>
+
+<c><b>Read a gate's truth table</b>
+
+Double-click the gate and choose Logic table. Columns A onwards are the inputs; Y is the output.
+
+The table contains every binary combination: 2 rows for one input, 4 for two, 8 for three, and 256 for eight.
+
+<cr>
+
+Use the wheel, Up/Down or Page Up/Page Down to scroll. Home/End jumps to the first/last rows. Back, Enter or Escape returns to properties.
+
+<cr>
+
+The table assumes valid power and settled binary inputs. It does not show startup delay, X or Z states.
+
+Changing the count in properties is a pending edit until you click Apply. Inspecting a table does not change the actual signals in your circuit.
+
+<clr>
+
+#
+#
+# Logic gates — Choose a device model
+#
+
+<tag:logic-models>
+
+<c><b>Choose a device model</b>
+
+Generic gates are useful for learning functions. Named variants add their part identity, supply limits, thresholds and propagation delays. A placed ordinary gate represents the shown gate/channel, rather than an entire multi-gate package.
+
+<cr>
+
+<b>Schmitt-trigger inputs</b>
+
+Double-click an AND, NAND, OR, NOR, XOR or inverter gate. Tick "Schmitt-trigger inputs" and click Apply. The hysteresis symbol appears inside the gate. This is a simulation option; enabling it does not change a named part into a different physical IC.
+
+Each input switches HIGH at the displayed HIGH threshold and LOW at the displayed LOW threshold. Between those thresholds it remembers its previous state, so a slowly changing or noisy voltage does not repeatedly change the gate's output. The gate still performs its normal logic function.
+
+An input starting between the thresholds is unknown until it crosses a threshold. Floating inputs remain unknown; hysteresis is lost when gate power is removed. The option is saved with the design. Untick it to restore ordinary input behaviour.
+
+<cr>
+
+<b>Output timing</b>
+
+The output changes after the selected model's delay. Rising and falling transitions can have different delays. Very short pulses can be filtered.
+
+Saved designs keep their model settings. Reloading config does not silently replace them; apply an updated model deliberately.
+
+<cr>
+
+<b>Quad 2:1 multiplexer</b>
+
+MUX2 has four channels sharing S and /E. With /E LOW, S LOW selects each I0 and S HIGH selects each I1. With /E HIGH, this 157-style model forces outputs LOW; it does not make them Z.
+
+If selection seems ineffective, check the shared controls and look for an unintended wire joining the data inputs.
+
+</body>
+
+#
+#
+# Flip-flops / Latches — A D flip-flop stores one bit
+#
+
+<subject>Flip-flops / Latches
+
+<body><cr>
+
+<c><button:"D":ff-d> <button:"JK / T":ff-jkt> <button:"Latches":ff-latches>
+<c><button:"Timing rules":ff-timing>
+
+<tag:ff-d>
+
+<c><b>A D flip-flop stores one bit</b>
+
+At the active clock edge, it samples D and stores that value at Q. Between active edges, changing D does not simply pass through to Q.
+
+Use it for registers, sampling and state machines. Feeding the complementary output back to D can make a divide-by-two arrangement.
+
+<cr>
+
+The generic device uses a rising edge. Advanced versions add asynchronous set/clear controls, which act without waiting for the clock.
+
+Named parts may use active-low preset/clear inputs. Follow their pin labels; do not assume every variant has the same polarity or allows both controls to be asserted together.
+
+A clock already HIGH at startup is not automatically a new rising edge.
+
+<clr>
+
+#
+#
+# Flip-flops / Latches — JK and T flip-flops
+#
+
+<tag:ff-jkt>
+
+<c><b>JK and T flip-flops</b>
+
+A generic JK follows this table at its active clock edge:
+
+J K     next Q
+
+0 0     hold
+
+0 1     LOW
+
+1 0     HIGH
+
+1 1     toggle
+
+<cr>
+
+A T flip-flop holds with T LOW and toggles with T HIGH. Holding T HIGH divides the clock frequency by two at Q. A JK with J and K both asserted also toggles.
+
+The output changes once per active edge, not repeatedly while the clock stays HIGH.
+
+<cr>
+
+Some named JK parts have an inverted K input labelled /K. The pin level needed for each condition then differs from the generic table. Check the selected model.
+
+<clr>
+
+#
+#
+# Flip-flops / Latches — A latch follows an enable level
+#
+
+<tag:ff-latches>
+
+<c><b>A latch follows an enable level</b>
+
+With EN HIGH, a D latch is transparent: Q follows D. With EN LOW, it holds the last value. A flip-flop, by contrast, samples at an edge.
+
+EN D    next Q
+
+0  x    hold
+
+1  0    LOW
+
+1  1    HIGH
+
+<cr>
+
+<b>74HCT573</b>
+
+This block has eight latches sharing LE and /OE.
+
+- LE HIGH: each stored bit follows its input.
+- LE LOW: each bit is held.
+- /OE HIGH: outputs stop driving and become Z.
+
+Disabling outputs does not erase the stored bits. The small squares show the internal channel states.
+
+<clr>
+
+#
+#
+# Flip-flops / Latches — Keep data stable around the clock edge
+#
+
+<tag:ff-timing>
+
+<c><b>Keep data stable around the clock edge</b>
+
+<b>Setup time:</b> how long data must be stable before the edge.
+
+<b>Hold time:</b> how long it must remain stable afterwards.
+
+<b>Clock-to-Q:</b> the delay before the output changes.
+
+Asynchronous controls can also need recovery/removal time when released.
+
+<cr>
+
+A supported timing violation stops the simulation at the affected device. Use the scope to compare data and clock, then change the timing so the requirements are met.
+
+<cr>
+
+Generic zero timing settings mean ideal or uncharacterised behaviour, not physically measured zero delay. The diagnostic does not simulate analog metastability or predict which value real hardware would capture.
+
+</body>
+
+#
+#
+# Timers / Oscillators — Make a repeating signal
+#
+
+<subject>Timers / Oscillators
+
+<body><cr>
+
+<c><button:"Oscillator":timer-clock> <button:"555 timer":timer-555> <button:"Examples / Accuracy":timer-examples>
+
+<tag:timer-clock>
+
+<c><b>Make a repeating signal</b>
+
+OSCILLATOR is a source that repeatedly switches LOW and HIGH. Start at 1Hz so the changes are slow enough to follow.
+
+<cr>
+
+1. Define POWER at +5V and GROUND.
+2. Open ICs > TIMERS and place OSCILLATOR. Open its properties and choose those rails if needed.
+3. In properties, click Frequency, enter 1, select Hz and press Enter.
+4. Connect a Power Link to EN so the oscillator is enabled.
+5. Connect its output through a 1K resistor to LED +, and LED - to a Ground Link. Click Run.
+
+The LED should blink. Try 2Hz and compare the rate.
+
+<cr>
+
+Hz means cycles per second; kHz means thousands and MHz millions. Zero stops new edges. Frequency can change live.
+
+The global speed control changes how fast you watch simulated time; it does not change the oscillator's configured frequency.
+
+<clr>
+
+#
+#
+# Timers / Oscillators — Use the 555 for timing circuits
+#
+
+<tag:timer-555>
+
+<c><b>Use the 555 for timing circuits</b>
+
+The 555 combines voltage thresholds, stored state and a discharge control. External resistors and capacitors set its timing. Choose power and ground in properties.
+
+<cr>
+
+<b>Main connections</b>
+
+TRIG responds to a low trigger voltage.
+
+THRES responds to a high timing voltage.
+
+RESET can force the reset condition.
+
+DIS provides the capacitor's discharge path.
+
+CONT allows control of the comparator reference.
+
+<c><symbol:NE555:160:180>
+
+Start with ne555-astable.lg. Its connected TRIG/THRES pins monitor the timing capacitor while the resistor network and DIS provide charging/discharging paths. Keep RESET inactive as shown by the example.
+
+<clr>
+
+#
+#
+# Timers / Oscillators — Try the supplied 555 examples
+#
+
+<tag:timer-examples>
+
+<c><b>Try the supplied 555 examples</b>
+
+Open ne555-astable.lg for repeating pulses, or ne555-monostable.lg for a one-shot circuit. Run the example before changing it.
+
+Change one timing resistor or capacitor and compare the new period on the scope. Inspect the capacitor ramp as well as the output.
+
+<cr>
+
+<b>If it does not oscillate</b>
+
+Check power/ground assignments, RESET, the timing resistor connections and the capacitor's return path. A floating control input is not a reliable logic level.
+
+<cr>
+
+The model includes configured thresholds, discharge behaviour and timing events. It is intended for circuit/timing experiments, rather than a complete transistor-level recreation of a physical chip.
+
+</body>
+
+#
+#
+# Switches / Headers — Switch contacts
+#
+
+<subject>Switches / Headers
+
+<body><cr>
+
+<c><button:"Switches / DIP":switch-types> <button:"Pin headers":switch-headers>
+
+<tag:switch-types>
+
+<c><b>Switch contacts</b>
+
+A closed switch joins its terminals. An open switch disconnects them; it does not force the far side LOW. Add a pull resistor when an input would otherwise float.
+
+Two- and three-pole switches operate several separate contact pairs together.
+
+<cr>
+
+<b>Try a momentary push-button</b>
+
+Open MISC > SWITCHES and place PUSH BUTTON (NO) in the LED branch from Getting started, replacing the ordinary switch. Run the circuit. Hold the button's PRESS area with the left mouse button: the LED lights. Release it: the LED goes out.
+
+NO means normally open. PUSH BUTTON (NC) is normally closed, so it opens while held and closes again when released.
+
+You can also select a button and hold T. Releasing T restores it. Use the title/body to move the component; the PRESS area operates it. Running the simulation lets clock and timing circuits respond while you hold it. A paused circuit does not advance time.
+
+<cr>
+
+<b>DIP switches</b>
+
+Blocks provide 2, 4 or 8 independent contacts. Click a contact's control, or select the block and press its number key. ON joins the pair; OFF opens it.
+
+The opposite-edge numbers are physical-style pin numbers, not a shared bus.
+
+For several gate inputs, use a separate pull resistor per signal. A bus resistor block can provide these pulls from one common rail.
+
+<clr>
+
+#
+#
+# Switches / Headers — Headers and jumpers
+#
+
+<tag:switch-headers>
+
+<c><b>Headers and jumpers</b>
+
+Headers provide 1, 2, 3, 4 or 8 connection pins. Neighbouring pins are separate until you join them.
+
+<cr>
+
+Open header properties to place a jumper across two adjacent pins. Each pin may belong to only one jumper, so remove an overlapping jumper first.
+
+A jumper joins both pins and all wires attached to them. Check the connected rails before adding one: joining conflicting supplies can create a short.
+
+<cr>
+
+Use the one-line pin notes to explain each connection. These annotations can sit outside the header box and do not change the wiring.
+
+</body>
+
+#
+#
+# Measurement — Measure your LED circuit
+#
+
+<subject>Measurement
+
+<body><cr>
+
+<c><button:"Voltage / Current":measure-meters> <button:"Scope":measure-scope> <button:"Triggering":measure-trigger>
+<c><button:"Path delay":measure-delay>
+
+<tag:measure-meters>
+
+<c><b>Measure your LED circuit</b>
+
+Start with the working circuit from Getting started. A voltmeter measures the difference between two points. An ammeter measures the current passing through it.
+
+<cr>
+
+<b>Add a voltmeter</b>
+
+Open MEASUREMENTS and place VOLTMETER. Wire + to LED + and - to LED -. Click Run if needed. It should show the voltage across the LED. A negative reading means the meter leads are reversed.
+
+<cr>
+
+<b>Add an ammeter</b>
+
+Reset first. Delete the wire between the resistor and LED. Place AMMETER in the gap, then wire resistor -> ammeter -> LED. Run again to read the branch current.
+
+Do not put the ammeter across the supply like a voltmeter: that creates a near-short path.
+
+<cr>
+
+Increasing the series resistance should reduce current and LED brightness. These two readings explain the result more clearly than wire colour alone.
+
+<clr>
+
+#
+#
+# Measurement — See a waveform
+#
+
+<tag:measure-scope>
+
+<c><b>See a waveform</b>
+
+Use the 1Hz oscillator circuit from Timers / Oscillators. It gives you a simple signal to recognise.
+
+<cr>
+
+1. Open MEASUREMENTS and place SCOPE beside it.
+2. Wire the scope input to the oscillator's output wire. This is a branch, not a replacement for the LED connection.
+3. Click Run. Double-click the scope for the larger view.
+4. Set Capture time span to a few seconds so several changes fit across the display.
+
+You should see a repeating LOW/HIGH waveform. The frequency readout should become measurable; --- means no useful period has been detected.
+
+<cr>
+
+Shorter spans show faster detail. Longer spans show slower changes. Hold freezes the acquisition, not the whole circuit. If you cannot see a signal, check the connection and use Auto triggering first.
+
+<b>Keep a fixed voltage scale</b>
+
+Under Vertical scale, choose Manual. Enter Volts/div and Centre (V), then click Apply scale or press Enter while editing either field. There are four vertical divisions: the top is centre plus two divisions and the bottom is centre minus two divisions.
+
+For a 0 to 10V view, set 2.5 V/div and centre 5V. To inspect ripple around a 5V supply, try 0.1 V/div and centre 5V: the view stays at 4.8 to 5.2V even after startup leaves the capture window. Signals outside the chosen range are clipped; the measured minimum, maximum and RMS below the graph still refer to all captured samples.
+
+Choose Auto under Vertical scale to resume automatic fitting. This is separate from Auto/Normal/Single acquisition at the top of the window. Changing the vertical scale does not restart the circuit or erase its trace. Each scope saves its own scale settings with the design. Older designs start with automatic vertical scale. Click a numeric field to replace its value; Tab changes fields and Ctrl+A clears the current field. Volts/div accepts 0.000001 to 1000000; centre accepts -1000000 to +1000000V. Close without applying to discard pending entries.
+
+<cr>
+
+<button:"Build the oscillator":timer-clock> <button:"Set a trigger":measure-trigger>
+
+<clr>
+
+#
+#
+# Measurement — Capture a chosen event
+#
+
+<tag:measure-trigger>
+
+<c><b>Capture a chosen event</b>
+
+Open Trigger in the scope and select a mode:
+
+<b>Auto:</b> acquire freely for a general view.
+
+<b>Normal:</b> wait for a qualifying trigger.
+
+<b>Single:</b> capture once, then hold. Rearm for another capture.
+
+<cr>
+
+Choose the trigger voltage and rising/falling edge. For a 0-to-5V square wave, a level between those voltages is a useful starting point.
+
+<cr>
+
+If the scope waits indefinitely, check that the circuit is running and that the connected signal crosses the level in the chosen direction. A scope waiting for a trigger does not mean the whole simulation has stopped.
+
+<clr>
+
+#
+#
+# Measurement — Estimate delay between two points
+#
+
+<tag:measure-delay>
+
+<c><b>Estimate delay between two points</b>
+
+1. Click Timing below the palette, or press Ctrl+T.
+2. Choose Set FROM and click a terminal/wire.
+3. Choose TO and click the destination.
+
+The result highlights supported paths and separates gate delays from supported RC contributions.
+
+<cr>
+
+Auto supply uses the solved gate supplies. A voltage override changes the estimate settings, not the circuit. If the model lacks timing data at that voltage, the result says so.
+
+<cr>
+
+Ideal wires and closed contacts add no modelled delay. Unsupported analog paths, storage elements or complex loading can stop analysis or make it incomplete. An LED's optical response is not included.
+
+Use the scope to observe an actual simulated waveform; this estimate is not a guaranteed timing bound.
+
+</body>
+
+#
+#
+# I2C — Wire an I2C bus
+#
+
+<subject>I2C
+
+<body><cr>
+
+<c><button:"Bus / Pull-ups":i2c-bus> <button:"Utility":i2c-utility> <button:"Transactions / Log":i2c-log>
+
+<tag:i2c-bus>
+
+<c><b>Wire an I2C bus</b>
+
+I2C uses SCL for clock and SDA for data. Connect matching pins between the utility and devices, and use a common ground reference.
+
+<cr>
+
+<b>Add two external pull-ups</b>
+
+Connect one resistor from SCL to the bus supply and another from SDA to that supply. Devices normally pull a line LOW or release it; the resistor creates the released HIGH level.
+
+The utility does not add hidden pull-ups. The supplied RTCC demo uses two 4.7K resistors.
+
+<cr>
+
+Give every device valid power/ground assignments. Set address and write-protect pins to defined levels. An idle HIGH bus alone does not prove a transaction succeeded: check the utility's status.
+
+<clr>
+
+#
+#
+# I2C — Read or write a device
+#
+
+<tag:i2c-utility>
+
+<c><b>Read or write a device</b>
+
+Place I2C UTILITY from Measurements and connect SCL/SDA to the pulled-up bus. Double-click or press M to open it.
+
+1. Select the device mode.
+2. Set its seven-bit address and memory/register address.
+3. Enter the transfer length or payload.
+4. Click Read bytes or Write bytes and check the result.
+
+<cr>
+
+Use text:Hello world! for a text payload, or the supported hexadecimal byte format. Do not enter a shifted address byte containing the read/write bit; the utility supplies that bit.
+
+<cr>
+
+For the RTCC, Read time and Set time use the date/time controls. Transfers can start the simulation automatically.
+
+<clr>
+
+#
+#
+# I2C — Follow a transaction
+#
+
+<tag:i2c-log>
+
+<c><b>Follow a transaction</b>
+
+Enable Log signals before a transfer. The log records timestamps and shows which participant drives LOW, when lines are released, and the observed bus levels.
+
+Use Copy full log to copy the sequence. Copy data copies all transfer bytes, rather than just the short on-screen preview.
+
+<cr>
+
+A transfer contains START, address/direction, data and acknowledgement bits, then STOP. Some reads use a repeated START to change direction.
+
+<cr>
+
+If a device does not acknowledge, check its address pins, power, wiring and pull-ups. An EEPROM may also be busy programming. A line stuck LOW can prevent a transaction from progressing.
+
+These are simulated signals, not commands sent to external hardware.
+
+</body>
+
+#
+#
+# Memory / RTCC — Store bytes in EEPROM
+#
+
+<subject>Memory / RTCC
+
+<body><cr>
+
+<c><button:"EEPROM":memory-eeprom> <button:"Memory view / Binary":memory-binary> <button:"RTCC / Backup":memory-rtc>
+<c><button:"Crystal / Functions":memory-rtc-model>
+
+<tag:memory-eeprom>
+
+<c><b>Store bytes in EEPROM</b>
+
+The I2C EEPROM contains 128KiB, organised as two 64KiB address banks with 128-byte write pages. Select the required 1026-style model in properties.
+
+<cr>
+
+Connect pulled-up SCL/SDA and give A1, A2 and WP defined levels. NC is not another address pin. The control address depends on the address pins and bank.
+
+The utility's EEPROM mode handles its supported bank/page transfers. Raw I2C commands must follow the device's addressing rules.
+
+<cr>
+
+Writes take a modelled programming interval. Wait or poll for completion before assuming a following operation will succeed. WP controls write protection.
+
+Committed EEPROM data survives Reset and is saved with the design. Layout Undo does not rewind every programming transaction.
+
+<clr>
+
+#
+#
+# Memory / RTCC — View, import and export memory
+#
+
+<tag:memory-binary>
+
+<c><b>View, import and export memory</b>
+
+Double-click an EEPROM to open the viewer. Enter a hexadecimal offset in Jump to address to locate data. The range is 00000 to 1FFFF.
+
+<cr>
+
+<b>Import</b> loads raw bytes at the selected address, or zero when no byte is selected. The data must fit; remaining bytes are unchanged. Import is rejected while the device is busy.
+
+<b>Export</b> writes the whole EEPROM image as a binary file.
+
+<cr>
+
+Binary files contain bytes, not circuit placement or wiring. Save the .lg design separately.
+
+Copying an EEPROM creates an independent memory image. Give chips distinct addresses if you want to address them separately on a shared bus.
+
+<clr>
+
+#
+#
+# Memory / RTCC — Set up the real-time clock
+#
+
+<tag:memory-rtc>
+
+<c><b>Set up the real-time clock</b>
+
+Start with mcp7940n-i2c-demo.lg. It includes the MCP7940N, I2C pull-ups, crystal, two load capacitors and a backup battery.
+
+Use Set time in I2C UTILITY, then Read time to confirm it. Double-click the RTCC to inspect status and registers.
+
+<cr>
+
+<b>Power and backup</b>
+
+During Run, time follows simulated time. With valid, enabled battery backup, time can continue during Pause or regular-rail Reset while the app remains open.
+
+Without backup, stopping main power loses volatile clock/SRAM state. This is separate from EEPROM storage.
+
+<cr>
+
+Connect battery + to VBAT and battery - to the same ground. Use the RTCC model's battery limits: the battery editor's 1-9V range is not the RTCC's accepted range.
+
+<clr>
+
+#
+#
+# Memory / RTCC — Crystal and RTCC features
+#
+
+<tag:memory-rtc-model>
+
+<c><b>Crystal and RTCC features</b>
+
+Connect the crystal between X1 and X2, with one capacitor from each side to ground. The example uses 32768Hz and two 12pF capacitors.
+
+Crystal properties set its frequency and accepted capacitor range per terminal. Missing or unsuitable loads stop the modelled oscillator.
+
+<cr>
+
+The RTCC model supports calendar registers, alarms, SRAM, power-fail information and MFP output controls. Use the part's register documentation for raw programming; the utility's time controls are the easiest starting point.
+
+<cr>
+
+The model checks the crystal circuit and values. It does not solve the physical oscillator amplifier, PCB stray capacitance or crystal drive level. Backup timekeeping is not a promise of operation while the app is closed.
+
+</body>
+
+#
+#
+# Notes — Add an explanation to the canvas
+#
+
+<subject>Notes
+
+<body><cr>
+
+<c><button:"Text / Appearance":notes-text> <button:"Section boxes":notes-sections>
+
+<tag:notes-text>
+
+<c><b>Add an explanation to the canvas</b>
+
+Place a NOTE to open its editor. Type freely, including multiple lines. The note has no title bar and grows to fit its text.
+
+<cr>
+
+Choose normal, double, triple or quadruple text size. Set left, centre or right alignment. Border on/off is at the top right of properties.
+
+Use notes to explain signal meanings, expected results and jumper settings. Select, move and copy them like other items.
+
+<cr>
+
+A note is an annotation: its text does not name a net or connect components. Header pin notes are separate one-line annotations for individual pins.
+
+<cr><tag:notes-sections>
+
+<b>Section boxes - visual circuit areas</b>
+
+Choose MISC > SECTION BOX, or search for "section". Press on empty canvas and drag to size the frame. Release to finish. A short dotted white outline is the default.
+
+Click its border to select it. Drag a border to move the frame, or a corner handle to resize it. Escape cancels a resize. Objects inside remain independent: the frame does not automatically select or move them, and its interior is click-through.
+
+Double-click the border, press Enter while selected, or use Style / colour in the inspector. Choose Short dots, Dot-dash, Dashes or Solid, and White, Yellow, Cyan, Green, Orange, Blue, Pink or Grey. Use Edit caption to add explanatory text with the normal note editor.
+
+Frames, colours, sizes and captions are saved with the design. These visual notes have no terminals, create no net connections, and do not act as wire-routing obstacles. Copy, delete and undo work as for other notes.
+
+</body>
+
+#
+#
+# Troubleshooting
+#
+
+<subject>Troubleshooting
+
+<body><cr>
+
+<c><button:"LED not lighting":fault-led> <button:"X / Z / Floating":fault-signals> <button:"Short / Polarity":fault-electrical>
+<c><button:"Circuit Check":fault-check> <button:"Timing / Performance":fault-timing>
+
+<tag:fault-check>
+
+<b>Start with Circuit Check</b>
+
+Click Check on the top toolbar. The list separates errors, warnings and information. Scroll to read more. Click a finding to select the affected item and centre it on the canvas; a finding about the whole circuit has no single location.
+
+Fix errors first, then inspect warnings. Open wire ends are allowed and are listed as information. A label with no matching remote label is allowed too: you may only want to name that wire.
+
+Click Recheck (or press F5 in the check window) after changes. Close returns to the design. The checker tests the initial state in a separate circuit; it does not advance or reset the running design. Later faults still need simulation and measurements.
+
+<cr>
+
+<clr>
+
+#
+#
+# Troubleshooting — LED not lighting?
+#
+
+<tag:fault-led>
+
+<c><b>LED not lighting?</b>
+
+Check these in order:
+
+1. Click Run. New/opened designs start unpowered.
+2. Trace a complete path from power, through resistor and LED, to ground.
+3. Check LED polarity: + towards the more positive side.
+4. Check available voltage against its forward-voltage setting.
+5. Measure current. A large series resistor may make the LED very dim.
+6. If failure is reported, fix the cause and reset/restart.
+
+<cr>
+
+If a gate drives the LED, inspect its output too. An AND with all inputs HIGH still cannot light it while the output is Z.
+
+Use a voltmeter across parts and an ammeter in series. Do not reduce resistance blindly to fix an open connection.
+
+<clr>
+
+#
+#
+# Troubleshooting — What do X and Z mean?
+#
+
+<tag:fault-signals>
+
+<c><b>What do X and Z mean?</b>
+
+<b>X:</b> the value is uncertain or unknown.
+
+<b>Z:</b> the output is not driving a defined level.
+
+Neither means a normal logical zero.
+
+<cr>
+
+For a gate, check:
+
+- Run is active and startup time has advanced.
+- Its power/ground assignments and model voltage range.
+- Every input has a defined connection.
+- Any output-enable control is in the intended state.
+
+<cr>
+
+A disabled latch output can legitimately be Z while its stored bit remains valid. A loose switch input may need a pull resistor.
+
+Use F10 to find open ends. Check junctions where lines cross. Changing a default rail does not reassign existing components.
+
+<clr>
+
+#
+#
+# Troubleshooting — Short-circuit or polarity error?
+#
+
+<tag:fault-electrical>
+
+<c><b>Short-circuit or polarity error?</b>
+
+Read the banner and inspect the highlighted part/net. Look for a direct power-to-ground connection, an ammeter across a supply, or a jumper joining conflicting sources.
+
+Check junctions and overlapping routes: the drawing must match the connection you intended.
+
+<cr>
+
+LEDs, ordinary diodes, polarised capacitors and transistor terminals have direction-dependent behaviour. Rotating or flipping a symbol does not change its electrical type or polarity.
+
+A negative voltmeter reading can simply mean its leads are reversed.
+
+<cr>
+
+Correct the reported cause before restarting. Slowing the simulation can help inspect an event, but does not remove an electrical short.
+
+<clr>
+
+#
+#
+# Troubleshooting — Timing or performance problem?
+#
+
+<tag:fault-timing>
+
+<c><b>Timing or performance problem?</b>
+
+<b>Timing violation:</b> compare data and clock on the scope, then adjust their timing to meet the selected device's requirements.
+
+<b>Feedback will not settle:</b> inspect the loop and its device behaviour rather than assuming it is a valid oscillator.
+
+<b>Blinking seems slow:</b> check component values, elapsed simulated time and the speed multiplier.
+
+<b>LED seems permanently lit:</b> it may be switching too quickly to see. Inspect its waveform.
+
+<b>Scope waits:</b> Normal/Single may be waiting for a trigger while the circuit continues running.
+
+<cr>
+
+Actual speed below Target with LIMIT means computation cannot keep up. Fast clocks and demanding analog networks require more work. Changing drawing zoom does not change the circuit's event rate.
+
+</body>
+
+#
+#
+# Configuration — Set defaults for future components
+#
+
+<subject>Configuration
+
+<body><cr>
+
+<c><button:"Defaults / Models":config-defaults> <button:"Increment control":config-increment> <button:"Help text":config-help>
+
+<tag:config-defaults>
+
+<c><b>Set defaults for future components</b>
+
+The config folder contains separate defaults files for passives, logic, diodes, transistors, timers and memory. Each entry names a type and variant, such as RESISTOR.generic.
+
+Use the supplied entries as templates. Invalid keys or ranges produce a diagnostic.
+
+<cr>
+
+Press F2 after editing to reload config. Existing components keep their saved model settings; choose/reapply an updated model in properties when you want to change one.
+
+<cr>
+
+Generic models are starting points for experiments. Named entries add their configured identity and electrical/timing parameters. Keep copies of custom entries when sharing or moving your project.
+
+<clr>
+
+#
+#
+# Configuration — Enable quick value changes
+#
+
+<tag:config-increment>
+
+<c><b>Enable quick value changes</b>
+
+Set increment_control=1 in the supported type's generic config section to enable +/- adjustments. Use 0 to disable them, then reload with F2.
+
+This is a component-type setting, not a separate checkbox on each placed part.
+
+<cr>
+
+Select one eligible component:
+
++/-: one chosen unit.
+
+Shift +/-: ten units. Ctrl +/-: one hundred.
+
+Home: restore the starting value. Enter: accept.
+
+<cr>
+
+For a potentiometer, these keys adjust the wiper position in percentage points rather than the total resistance. Edit its total R/K/M value in Properties.
+
+Check the unit first: 1K differs from 1R, just as 1uF differs from 1nF. Accept or discard a preview before leaving it. Restoring a value does not rewind time or erase a past fault.
+
+<clr>
+
+#
+#
+# Configuration — Edit the help text
+#
+
+<tag:config-help>
+
+<c><b>Edit the help text</b>
+
+These pages come from help.txt in the selected config directory. Close and reopen Help after editing it. No rebuild is needed to reload the active text file.
+
+Installed packages can use a separate config copy, so make sure you edit the location the app is reading.
+
+<cr>
+
+Use docs/HELP_FORMAT.md for markup rules, page buttons, destinations, styles, colours and symbols. Blank source lines are ignored; use the explicit cr command for a visual gap.
+
+A malformed command produces a help.txt line-number diagnostic. Fix it, then reopen Help.
+
+<cr>
+
+Wheel over the left panel scrolls subjects. Wheel over the reading pane scrolls the page. Left/Right changes subpages; F1 or Escape closes Help.
+
+</body>
+
+#
+#
+# 138 decoders — Select one output using three switches
+#
+
+<subject>138 decoders
+
+<body><cr>
+
+<c><button:"Try the example":decoder138-example> <button:"Pins and enables":decoder138-pins> <button:"Choose a device":decoder138-device>
+
+<tag:decoder138-example>
+
+<c><b>Select one output using three switches</b>
+
+A 138 decoder turns a three-bit number into one selected output. It is useful when a circuit must select one of eight memory areas or other devices.
+
+<cr>
+
+1. Open the guided examples chooser, and load "138 decoder - active-low outputs".
+2. Click Run. The first LED should light. The initial address is zero.
+3. Turn DIP switch 1 ON: LED 1 lights instead. Switch 1 is A, the least-significant address bit.
+4. Try switches 2 and 3. The selected number is A + 2*B + 4*C.
+5. Turn switch 6 OFF. All LEDs go out because the decoder is disabled.
+
+<cr>
+
+The selected output is LOW, not HIGH. In this example each LED receives power through its own circuit and lights when the decoder provides the return path. An unselected HIGH output does not light its LED.
+
+<clr>
+
+#
+#
+# 138 decoders — Inputs, outputs and power
+#
+
+<tag:decoder138-pins>
+
+<c><b>Inputs, outputs and power</b>
+
+A (pin 1), B (2) and C (3) select the address. /G2A (4) and /G2B (5) must both be LOW; G1 (6) must be HIGH. If any enable disables the chip, all eight outputs are driven HIGH. They are not disconnected or high impedance.
+
+<cr>
+
+/Y0 through /Y7 are active LOW. Physical output pins are 15, 14, 13, 12, 11, 10, 9 and 7 respectively. VCC is pin 16 and GROUND is pin 8; assign these through the device's POWER/GROUND properties.
+
+<cr>
+
+Never leave control inputs floating. The example uses six 10K pull-down resistors, so opening a switch gives a defined LOW input.
+
+<clr>
+
+#
+#
+# 138 decoders — Generic, HCT and LS models
+#
+
+<tag:decoder138-device>
+
+<c><b>Generic, HCT and LS models</b>
+
+Place DECODER 138 under ICs, then double-click it to choose Generic, SN74HCT138 or SN74LS138. Use the Logic table button to see all 64 binary input combinations.
+
+<cr>
+
+SN74HCT138 accepts 4.5-5.5V. SN74LS138 accepts 4.75-5.25V. Both named models use LOW at or below 0.8V and HIGH at or above 2.0V. The intermediate region is unknown.
+
+<cr>
+
+Propagation delay is configurable in defaults_logic.txt. Execution uses typical values; maximum values are shown as timing metadata. The HCT model uses the conservative 4.5V data row; the LS model uses an envelope of the datasheet's two- and three-level paths. Neither interpolates measured delay with supply or load.
+
+<cr>
+
+These models represent logic and timing, not full transistor-level LS/HCT drive strength, input current, package power or output rise/fall waveforms. Use current-limiting resistors and sensible loads.
+
+</body>
+
+#
+#
+# 85 comparators — Compare two binary numbers
+#
+
+<subject>85 comparators
+
+<body><cr>
+
+<c><button:"Try comparing":compare85-start> <button:"Cascade chips":compare85-cascade> <button:"Device and timing":compare85-model>
+
+<tag:compare85-start>
+
+<c><b>Compare two binary numbers</b>
+
+An 85 compares two four-bit numbers. Its three outputs report A greater than B (GT), A equal to B (EQ), or A less than B (LT). These outputs are active HIGH.
+
+<cr>
+
+1. Open HELP, Guided examples, then "85 comparator - compare two bytes".
+2. Click Run. Both DIP blocks start OFF: A=0 and B=0, so the yellow equality LED lights.
+3. Turn switch 1 ON in WORD A: A=1, so the green greater-than LED lights.
+4. Turn switch 2 ON in WORD B: B=2, so the red less-than LED lights.
+5. Try the remaining switches. Their weights are 1,2,4,8,16,32,64 and 128. Add the weights of the ON switches to find each byte's value.
+
+<cr>
+
+The pull-down resistors make an OFF switch read LOW. Never leave data or cascade inputs floating.
+
+<clr>
+
+#
+#
+# 85 comparators — Compare more than four bits
+#
+
+<tag:compare85-cascade>
+
+<c><b>Compare more than four bits</b>
+
+For a single chip, connect I_EQ HIGH and I_GT/I_LT LOW. Then A0-A3 and B0-B3 are the two four-bit words; bit 3 is most significant.
+
+<cr>
+
+To compare eight bits, one chip compares bits 0-3. Connect its GT, EQ and LT outputs to the corresponding cascade inputs on the chip comparing bits 4-7. Read the final result from that higher-bit chip.
+
+<cr>
+
+The higher-bit chip's local comparison wins whenever its A and B words differ. Only when they are equal do the cascade inputs decide the result. The two chips in the example are arranged from low bits at the top to high bits below.
+
+<cr>
+
+For equal local words, I_EQ HIGH forces EQ HIGH and GT/LT LOW. With I_EQ LOW, setting both I_GT/I_LT LOW makes both magnitude outputs HIGH; setting both HIGH makes both magnitude outputs LOW. These are defined datasheet states used in parallel expansion, not three-state outputs.
+
+<clr>
+
+#
+#
+# 85 comparators — Pins and choosing a device
+#
+
+<tag:compare85-model>
+
+<c><b>Pins and choosing a device</b>
+
+Place COMPARATOR 85 under ICs and double-click it to choose Generic or CD74HCT85. The Logic table shows all 2048 binary data/cascade input combinations.
+
+<cr>
+
+A0,A1,A2,A3 are physical pins 10,12,13,15. B0,B1,B2,B3 are 9,11,14,1. I_GT,I_EQ,I_LT are 4,3,2. GT,EQ,LT outputs are 5,6,7. VCC is pin 16 and GROUND pin 8, assigned through properties.
+
+<cr>
+
+CD74HCT85 operates at 4.5-5.5V, with LOW up to 0.8V and HIGH from 2.0V. Timing comes from TI SCHS136F. Config provides separate data/cascade delays to equality and magnitude outputs. Execution uses typical delays; maximum values support inspection and timing estimates.
+
+<cr>
+
+The model represents logic and propagation timing. It does not reproduce transistor-level output drive, input leakage, package power, voltage/load-dependent timing or output edge waveforms.
+
+</body>
+
+#
+#
+# 160-163 counters — Count clock edges
+#
+
+<subject>160-163 counters
+
+<body><cr>
+
+<c><button:"Try a counter":count16-start> <button:"Load and enable":count16-load> <button:"Clear and carry":count16-clear> <button:"Timing":count16-time>
+
+<tag:count16-start>
+
+<c><b>Count clock edges</b>
+
+A counter stores a number and changes it on each rising clock edge. Q0-Q3 show binary weights 1,2,4,8. A BCD counter stops its normal sequence at nine and returns to zero; a binary counter goes to fifteen before returning to zero.
+
+<cr>
+
+1. Open HELP, Guided examples, and load "160-163 counters - load, count and clear".
+2. Click Run. DIP 8 is initially OFF, holding /CLR LOW and the counter cleared.
+3. Turn DIP 8 ON. The four Q LEDs now show the advancing count.
+4. Double-click COUNTER 160-163 to choose Generic, SN74LS160A, 161A, 162A or 163A.
+5. Model changes reset simulation state. The 162A/163A need a rising clock edge to clear; release clear only after that edge if you want a known starting count.
+
+<clr>
+
+#
+#
+# 160-163 counters — Preset a number or hold the count
+#
+
+<tag:count16-load>
+
+<c><b>Preset a number or hold the count</b>
+
+DIP switches 1-4 provide D0-D3. Their weights are 1,2,4,8. Set the data first, then turn DIP 5 OFF to assert /LOAD. At the next rising edge the four bits are loaded. /LOAD overrides ENP and ENT, so loading works even when counting is disabled.
+
+<cr>
+
+Turn DIP 5 ON to release /LOAD. Counting occurs only when ENP (DIP 6) and ENT (DIP 7) are both HIGH. Either LOW holds the stored value. Opening a switch gives a defined LOW through its 10K pull-down.
+
+<cr>
+
+Only load values 0-9 in BCD mode for normal counting. Loading 10-15 retains those raw bits, but subsequent invalid-BCD counting is not characterized by this model and becomes unknown until cleared or loaded validly.
+
+<clr>
+
+#
+#
+# 160-163 counters — Clear takes priority
+#
+
+<tag:count16-clear>
+
+<c><b>Clear takes priority</b>
+
+All four named parts have active-LOW /CLR. On 160A/161A, LOW clears without a clock edge. On 162A/163A, LOW clears only on the next rising edge. Clear takes priority over load and enables.
+
+<cr>
+
+RCO is a combinational terminal-count indication gated by ENT. ENP does not gate RCO. For normal BCD counts it is HIGH at nine; for binary counts it is HIGH at fifteen.
+
+<cr>
+
+To cascade counters, share the clock. Feed the lower counter's RCO to the higher counter's ENT and keep ENP HIGH. Do not use RCO as the next counter's clock. RCO is not a latched overflow flag.
+
+<cr>
+
+Power connections are selected in properties: VCC is physical pin 16 and GROUND pin 8. The symbol labels every signal's physical pin number.
+
+<clr>
+
+#
+#
+# 160-163 counters — Named-device timing rules
+#
+
+<tag:count16-time>
+
+<c><b>Named-device timing rules</b>
+
+The LS models operate at 4.75-5.25V, with input LOW up to 0.8V and HIGH from 2.0V. They use TI SDLS060 propagation values and setup/hold, clock pulse, clear pulse and clear-release checks. A violation stops simulation and identifies the affected counter.
+
+<cr>
+
+Set data and controls before the rising clock edge and keep sampled inputs stable afterward. Releasing clear too close to the edge is also a timing violation. The model conservatively applies the 25ns clock-pulse requirement to both HIGH and LOW intervals.
+
+<cr>
+
+Generic timing checks are zero unless configured. Generic power-up count is unknown until a clear or parallel load establishes it. Stored state is lost when depowered; Pause preserves it.
+
+<cr>
+
+This is a logic/timing model. It does not model analogue LS drive strength, supply current, input leakage, voltage/load-dependent delay or transistor-level output waveforms.
+
+</body>
+
+#
+#
+# 42 BCD decoder — Turn a four-bit number into one of ten outputs
+#
+
+<subject>42 BCD decoder
+
+<body><cr>
+
+<c><button:"Start here":decoder42-start> <button:"Wire it":decoder42-wire> <button:"HC or HCT":decoder42-model>
+
+<tag:decoder42-start>
+
+<c><b>Turn a four-bit number into one of ten outputs</b>
+
+BCD means binary-coded decimal: four wires represent a single decimal digit, 0 to 9. The 42 decoder selects the output matching that digit. Its outputs are active LOW: the selected output goes near GROUND; the other nine go HIGH.
+
+<cr>
+
+Open Guided example 16, then click Run. All four DIP switches start OFF, so the input is zero and LED 0 lights. Turn switches 1 and 3 ON: their weights are 1 and 4, so LED 5 lights instead.
+
+Turn switches 2 and 4 ON with the others OFF. This makes ten, which is not a BCD digit: all ten outputs become HIGH and all LEDs go out. Codes 10 through 15 behave this way.
+
+There is no enable pin and no stored state. The outputs follow the inputs after the selected device's propagation delay.
+
+<clr>
+
+#
+#
+# 42 BCD decoder — Build your own decimal indicator
+#
+
+<tag:decoder42-wire>
+
+<c><b>Build your own decimal indicator</b>
+
+1. Place POWER and GROUND, normally +5V and zero volts.
+2. Under ICs, open ENCODERS/DECODERS and place DECODER 42. Double-click it and choose CD74HCT42 or CD74HC42. Confirm the assigned power rails.
+3. Connect four switches to A0, A1, A2 and A3. These have weights 1, 2, 4 and 8. Add pull-down resistors so an open switch gives a definite LOW.
+4. To show a selected output with an LED, connect POWER LINK to LED +. Connect LED - through a 1K resistor to that /Y output. The selected LOW output sinks current through the LED.
+5. Click Run. Try zero, five and nine, then an invalid code such as ten. Double-click the decoder and use Logic table to inspect all 16 input combinations.
+
+Input pin numbers are A0=15, A1=14, A2=13 and A3=12. /Y0 through /Y9 use pins 1,2,3,4,5,6,7,9,10,11. Power is pin 16 and ground is pin 8; these are assigned through rail properties.
+
+Do not connect outputs together. These are driven HIGH or LOW, not open-collector outputs. A floating input is not a reliable zero; fit pull resistors.
+
+<clr>
+
+#
+#
+# 42 BCD decoder — Choose the right input family
+#
+
+<tag:decoder42-model>
+
+<c><b>Choose the right input family</b>
+
+CD74HC42 accepts supplies from 2V to 6V. Its input thresholds scale with the supply. This model uses conservative LOW/HIGH boundaries of 25%/75% across that range.
+
+CD74HCT42 accepts 4.5V to 5.5V and uses TTL-compatible boundaries: LOW at or below 0.8V, HIGH at or above 2V.
+
+The config/defaults_logic.txt entries contain identity, voltage limits and input-to-output timing. Typical delays are 12ns for HC and 14ns for HCT, specified at 5V, 15pF and 25C. The HC maximum stored is a conservative 150ns envelope at 2V; HCT stores 35ns at 4.5V, both at 50pF and 25C. These different reference conditions are intentional.
+
+Execution uses the typical configured delay. Delay estimation can show the stored maximum; it does not calculate a detailed load/temperature-dependent delay. Output driver strength and transitions are simplified.
+
+A supply outside the selected model's range makes its outputs unknown. Reset depowers the circuit; Run powers it again.
+
+</body>
+
+#
+#
+# 688 equality comparator — Do two eight-bit values match?
+#
+
+<subject>688 equality comparator
+
+<body><cr>
+
+<c><button:"Start here":compare688-start> <button:"Build one":compare688-wire> <button:"Device model":compare688-device>
+
+<tag:compare688-start>
+
+<c><b>Do two eight-bit values match?</b>
+
+The 688 compares a byte called P with a byte called Q. Each byte uses eight wires, with weights 1, 2, 4, 8, 16, 32, 64 and 128. It tells you whether all corresponding pairs match. Unlike the 684 or 85, it does not tell you which value is larger.
+
+Its output /EQ is active LOW: LOW means a match. Its active-LOW enable /G must also be LOW. Put /G HIGH to disable comparison: /EQ stays HIGH even if the bytes match.
+
+<cr>
+
+Open Guided example 17, then click Run. Both DIP banks start at zero and P=Q lights. Turn switch 1 ON in WORD P: the LED goes out. Turn switch 1 ON in WORD Q as well: both words are one, and the LED lights again.
+
+Close the separate /G switch. The LED goes out because comparison is disabled. Open it to enable comparison again.
+
+<clr>
+
+#
+#
+# 688 equality comparator — Wire a byte equality detector
+#
+
+<tag:compare688-wire>
+
+<c><b>Wire a byte equality detector</b>
+
+1. Place POWER and GROUND, normally +5V and zero volts.
+2. Under ICs, open COMPARATORS and place COMPARATOR 688. Double-click it, choose SN74LS688 and check its assigned rails.
+3. Connect both bytes to P0-P7 and Q0-Q7. Bit 0 is least significant. Add pull-down resistors if you use switches, so open contacts give definite LOWs.
+4. Connect /G to a GROUND LINK for continuous comparison. For control, use a switch to POWER and a 10K pull-down, as in the example.
+5. Connect POWER LINK to LED +, then LED - through a 1K resistor to /EQ. The matching LOW output sinks LED current.
+6. Click Run. Try equal and different values, then disable comparison with /G.
+
+There is no clock or memory: /EQ follows changes after propagation delay. Double-click the device and open Logic table for its three-row function table.
+
+The output is driven HIGH or LOW, not open-collector. Do not wire several outputs together.
+
+<clr>
+
+#
+#
+# 688 equality comparator — SN74LS688 model and pins
+#
+
+<tag:compare688-device>
+
+<c><b>SN74LS688 model and pins</b>
+
+P0-P7 use pins 2,4,6,8,11,13,15,17. Q0-Q7 use 3,5,7,9,12,14,16,18. /G is pin 1; /EQ is pin 19. VCC=20 and GROUND=10 are assigned by rail name in properties.
+
+The TI SDLS008 commercial-part table specifies 4.85-5.25V. LOW is at or below 0.8V; HIGH is at or above 2V. An out-of-range supply gives unknown outputs.
+
+Data-to-output delays are 12ns rising and 17ns falling, with maxima 18ns/23ns. /G-to-output delays are 12ns/13ns, with maxima 18ns/20ns. These are 5V, 25C figures with 667 ohm and 45pF load conditions.
+
+config/defaults_logic.txt stores identity, limits and individual path delays. Execution uses typical inertial delays. Maxima are timing-estimator metadata; load, temperature, output waveforms and typical input hysteresis are simplified or unmodelled.
+
+A known mismatch keeps /EQ HIGH despite other indeterminate bits. Otherwise uncertainty is preserved. Fit pull resistors rather than relying on floating inputs.
+
+</body>
+
+#
+#
+# 684 magnitude comparator — Compare two bytes: equal, greater or less
+#
+
+<subject>684 magnitude comparator
+
+<body><cr>
+
+<c><button:"Start here":compare684-start> <button:"Wire it":compare684-wire> <button:"Timing and pins":compare684-model> <button:"Other 68x models":comp68x-family>
+
+<tag:compare684-start>
+
+<c><b>Compare two bytes: equal, greater or less</b>
+
+The 684 compares two unsigned eight-bit values, P and Q, from zero to 255. It has two outputs: /EQ for P equals Q, and /GT for P is greater than Q. Both are active LOW: a LOW voltage means the named condition is true.
+
+If P equals Q, /EQ is LOW and /GT is HIGH. If P is greater, /EQ is HIGH and /GT is LOW. If P is less, both outputs are HIGH. The 684 has no enable input, clock or memory.
+
+<cr>
+
+<b>Try Guided example 18</b>
+
+1. Open the example and click Run. Both values start at zero: P=Q lights and P>Q is off.
+2. Turn switch 1 ON in WORD P. P is now one and Q is zero: P=Q goes out and P>Q lights.
+3. Turn switch 1 ON in WORD Q as well. Both values are one: P=Q lights again.
+4. Turn Q switch 2 ON too. Q is now three and P is one: both LEDs go out, indicating P is less than Q.
+5. Try P switch 8. It adds 128, not a negative value: the comparison is unsigned.
+
+The DIP switches have weights 1,2,4,8,16,32,64,128. Each open switch is held LOW by a wired 10K pull-down.
+
+<clr>
+
+#
+#
+# 684 magnitude comparator — Build an eight-bit magnitude detector
+#
+
+<tag:compare684-wire>
+
+<c><b>Build an eight-bit magnitude detector</b>
+
+1. Place POWER and GROUND at +5V and zero volts.
+2. Under ICs, open COMPARATORS and choose COMPARATOR 682/684/685. Double-click it, select SN74LS684 and check the assigned power rails.
+3. Connect the first value to P0-P7 and the second to Q0-Q7. P0/Q0 have weight one; P7/Q7 have weight 128. Give every input a definite HIGH or LOW.
+4. To show equality, connect POWER LINK to LED +, then LED - through a 1K resistor to /EQ. Repeat with a separate LED and resistor for /GT.
+5. Click Run and try the sequence on Start here. Double-click the device and open Logic table to compare the three possible results.
+
+The LEDs light when the outputs go LOW because current flows from POWER through each LED and resistor into the sinking output. An LED connected from the output to GROUND would instead indicate HIGH, reversing the meaning.
+
+Do not join the outputs together. They are driven HIGH or LOW. Unlike the 688, pin 1 is an output, not an enable input. The two device types cannot be substituted without changing the wiring.
+
+<clr>
+
+#
+#
+# 684 magnitude comparator — Pin numbers, voltage and propagation
+#
+
+<tag:compare684-model>
+
+<c><b>Pin numbers, voltage and propagation</b>
+
+P0-P7 use pins 2,4,6,8,11,13,15,17. Q0-Q7 use 3,5,7,9,12,14,16,18. /EQ is pin 19 and /GT is pin 1. VCC=20 and GROUND=10 are assigned through properties.
+
+The named model uses the commercial SN74LS684 limits in TI SDLS008: 4.85-5.25V supply, LOW at or below 0.8V and HIGH at or above 2V.
+
+P-to-/EQ typical rising/falling delays are 15ns/17ns; maxima are 25ns/25ns. Q-to-/EQ is 16ns/15ns, with maxima 26ns/25ns.
+
+P-to-/GT typical rising/falling delays are 22ns/17ns; Q-to-/GT is 24ns/20ns. All greater-than maxima are 30ns. These figures use 5V, 25C, 667 ohm and 45pF conditions.
+
+The config file has ordinary per-input I0_Y through I15_Y timing for /EQ. Separate P_GT and Q_GT entries specify greater-than timing. Execution uses typical inertial delays; the timing tool can report maxima. Saved designs retain their timing snapshot.
+
+The model preserves uncertainty unless known bits decide the result. In particular, a known higher unequal bit decides greater-than regardless of lower unknown bits. Floating inputs still need pull resistors.
+
+Package current, current-limit failure, load/temperature-dependent delay, output waveforms and the datasheet's typical input hysteresis are not modelled.
+
+</body>
+
+#
+#
+# 192/193 up/down counters — Count in either direction
+#
+
+<subject>192/193 up/down counters
+
+<body><cr>
+
+<c><button:"Start here":counter19-start> <button:"Preset and clear":counter19-preset> <button:"Carry / borrow":counter19-cascade> <button:"Timing":counter19-timing>
+
+<tag:counter19-start>
+
+<c><b>Count in either direction</b>
+
+The 193 stores a four-bit binary count from zero to 15. The 192 stores a decimal count from zero to nine (BCD). Each has separate UP and DOWN clock inputs. A LOW-to-HIGH edge on one clock counts once, while the other clock must stay HIGH.
+
+These are not the 160-163 counters: the 192/193 has an active-HIGH clear and an asynchronous active-LOW preset input. It has no ENP/ENT enables.
+
+<cr>
+
+<b>Try Guided example 19</b>
+
+1. Open the example and click Run. DIP 8 (CLR) starts ON, keeping the count at zero.
+2. Turn DIP 8 OFF to release clear. Leave DIP 7 (/LOAD) ON.
+3. Leave DOWN (DIP 2) ON. Turn UP (DIP 1) OFF and then ON: Q advances by one.
+4. Leave UP ON. Turn DOWN OFF and then ON: Q decreases by one.
+5. Q0-Q3 show weights 1,2,4,8. The 193 wraps 15 to zero going up, and zero to 15 going down.
+
+Double-click the counter to select SN74LS192. The same circuit now wraps nine to zero and zero to nine. Do not pulse both clocks together; keep the unused clock HIGH.
+
+<clr>
+
+#
+#
+# 192/193 up/down counters — Load a starting value without a clock
+#
+
+<tag:counter19-preset>
+
+<c><b>Load a starting value without a clock</b>
+
+D0-D3 are the desired starting value, with weights 1,2,4,8. /LOAD LOW makes Q follow these inputs. Raise /LOAD to finish loading; no count edge is required. CLR HIGH overrides both loading and counting and sets Q to zero immediately.
+
+<cr>
+
+In example 19, DIP 3-6 are D0-D3. To load five, turn DIP 3 and 5 ON and the other data switches OFF. Turn DIP 7 OFF: Q shows five. Turn DIP 7 ON to finish loading, then pulse UP or DOWN as before.
+
+Turn DIP 8 ON to clear; OFF releases clear. Turn CLR OFF before loading or counting, otherwise the count stays zero.
+
+For the 192, load a valid decimal digit (0-9). Presets 10-15 can be displayed, but subsequent counting from them is uncharacterized in this model and becomes unknown. Clear or load a valid digit to recover.
+
+The model starts with unknown state until it is cleared or preset. Pause retains state; Reset depowers it. The example deliberately starts with CLR asserted.
+
+<clr>
+
+#
+#
+# 192/193 up/down counters — Carry and borrow let you chain counters
+#
+
+<tag:counter19-cascade>
+
+<c><b>Carry and borrow let you chain counters</b>
+
+/CO is an active-LOW carry pulse: it goes LOW while UP is LOW and the count is at its upper terminal value (15 for 193, nine for 192). /BO goes LOW while DOWN is LOW and the count is zero. Both are HIGH otherwise.
+
+To build a larger up counter, connect the low counter's /CO to the next counter's UP. Keep both DOWN inputs HIGH. Share clear and load controls and give each counter its own preset bits. For down counting, connect /BO to the next DOWN and keep UP HIGH.
+
+The terminal pulse returns HIGH on the counting edge. That rising edge advances the next stage. Ripple through cascaded stages takes propagation time; do not assume all digits update at exactly the same instant.
+
+Example 19's /CO and /BO LEDs are wired from POWER through a resistor to the outputs, so they light for LOW terminal pulses. The Q LEDs instead light for HIGH data bits. Keep UP or DOWN LOW at a terminal count to inspect the corresponding pulse before releasing it.
+
+<clr>
+
+#
+#
+# 192/193 up/down counters — Pin numbers and timing checks
+#
+
+<tag:counter19-timing>
+
+<c><b>Pin numbers and timing checks</b>
+
+UP=5, DOWN=4, D0-D3=15,1,10,9, /LOAD=11, CLR=14. Q0-Q3=3,2,6,7, /CO=12, /BO=13. VCC=16 and GROUND=8 are assigned through rail properties.
+
+The TI commercial models accept 4.75-5.25V, with LOW at or below 0.8V and HIGH at or above 2V. config/defaults_logic.txt stores the part identity, limits, path delays and timing checks.
+
+Typical clock-to-Q delays are 27ns rising and 30ns falling. /LOAD-to-Q is 24ns/25ns; CLR-to-Q falling is 23ns. UP-to-/CO is 17ns/18ns; DOWN-to-/BO is 16ns/15ns. These are 5V, 25C, 15pF and 2K load reference values; maxima are recorded separately.
+
+The checks enforce 20ns minimum clock/clear/load pulses, data setup 20ns before /LOAD release, data hold 5ns afterwards, and 15ns recovery after clear or load release before counting. A timing violation stops simulation and identifies the counter.
+
+Simultaneous rising edges on both clocks produce unknown state. A possible edge due to an indeterminate voltage preserves both hold and count possibilities. Clear or preset to recover.
+
+The simulator does not model switch bounce, metastability or transistor-level waveforms. Typical delays are used during execution; delay does not automatically scale with voltage, temperature or load. Non-clock carry/borrow changes use a conservative Q/carry delay envelope.
+
+</body>
+
+#
+#
+# HC comparator variants — HC and HCT versions of the comparators
+#
+
+<subject>HC comparator variants
+
+<body><cr>
+
+<c><b>HC and HCT versions of the comparators</b>
+
+Open ICs > COMPARATORS. Double-click a placed 688 to choose SN74LS688, CD74HC688 or CD74HCT688. Double-click an 85 to choose CD74HC85 or CD74HCT85. Variants of the same device share terminals, so no rewiring is needed.
+
+HC models accept 2-6V and use conservative LOW/HIGH boundaries of 25%/75% of supply across that range. HCT models accept 4.5-5.5V with TTL-compatible 0.8V/2V boundaries. The existing LS688 keeps its own 4.85-5.25V range.
+
+The HC/HCT688 datasheet calls its byte inputs A/B and enable E. The app retains the pin-compatible P/Q and /G labels used for LS688. The meaning is unchanged: pin 1 LOW enables equality detection, and pin 19 LOW indicates a match.
+
+The new 688 variants have typical 14ns data and 9ns enable propagation. HC85 uses 16ns data-to-magnitude, 14ns data-to-equality, 11ns cascade-to-magnitude and 9ns cascade-to-equality paths.
+
+These typical values are specified at 5V and 15pF. HC maximum timing values are conservative 2V/50pF/25C envelopes across the rated range; HCT688 maxima use 4.5V/50pF/25C. The existing HCT85 configuration is unchanged. See the config comments for conditions.
+
+Execution uses the configured typical value. Maximum timing is metadata for path estimates. Voltage-dependent delay interpolation, detailed output waveforms and fanout limits are not implemented.
+
+The palette groups comparators separately from ENCODERS/DECODERS. Opening one subsection closes the other subsection, as with the existing palette groups.
+
+</body>
+
+#
+#
+# 68x comparator family — Choose the right eight-bit comparator
+#
+
+<subject>68x comparator family
+
+<body><cr>
+
+<c><button:"Choose a part":comp68x-family> <button:"682 pull-ups":comp68x-pull> <button:"686/687 enables":comp68x-enable>
+
+<tag:comp68x-family>
+
+<c><b>Choose the right eight-bit comparator</b>
+
+Open ICs > COMPARATORS. The COMPARATOR 682/684/685 entry places the common 20-pin layout. Double-click it and choose a named part: SN74LS682, SN74LS684 or SN74LS685. They share pin numbers, but their electrical behaviour differs.
+
+- 682: totem-pole outputs and internal 20K pull-ups on Q0-Q7.
+- 684: totem-pole outputs without internal Q pull-ups.
+- 685: open-collector outputs without internal Q pull-ups. Fit output pull-up resistors.
+
+For two independent enable inputs, place COMPARATOR 686/687. Choose SN74LS686 for totem-pole outputs or SN74LS687 for open-collector outputs. These have a different 24-pin layout, including NC pins 7 and 18.
+
+All five compare unsigned values from zero to 255. /EQ LOW means P equals Q; /GT LOW means P is greater. When P is less, both outputs are HIGH (or released on open-collector parts).
+
+Changing a placed device's model retains its wiring. Check the bias and output resistors when switching models: pin compatibility does not guarantee that the same resistors are suitable.
+
+<clr>
+
+#
+#
+# 68x comparator family — 682: a default HIGH on each Q input
+#
+
+<tag:comp68x-pull>
+
+<c><b>682: a default HIGH on each Q input</b>
+
+The 682 contains eight 20K resistors from Q0-Q7 to its supply. An open Q input therefore tends HIGH. This is a real simulated resistor branch: an external resistor forms a divider with it.
+
+At 5V, an external 10K pull-down gives about 1.67V, which is between the LS LOW and HIGH thresholds. A 1K pull-down gives about 0.238V and is a definite LOW. A closed switch directly to GROUND also produces LOW.
+
+<cr>
+
+<b>Try Guided example 20</b>
+
+1. Open the example and click Run. P is zero; Q is 255 because all its switches are open. Both result LEDs are off.
+2. Turn all P switches ON. P and Q are now 255, so P=Q lights.
+3. Turn Q switch 1 ON. It connects Q0 to GROUND, changing Q to 254. P>Q lights instead.
+4. Open that Q switch to restore equality.
+
+The Q bank is deliberately inverted: ON=0 and OFF=1. Its resistors are internal to the chip, so no external Q pull network is drawn. P uses ordinary switches to POWER with external 10K pull-downs.
+
+Do not assume a 10K pull-down that works with a 684 will work with a 682. Inspect the resulting voltage.
+
+<clr>
+
+#
+#
+# 68x comparator family — 686/687: enable the two results separately
+#
+
+<tag:comp68x-enable>
+
+<c><b>686/687: enable the two results separately</b>
+
+/G1 controls only equality. /G2 controls only greater-than. LOW enables that comparison; HIGH disables it. Disabling does not disable the other output. The 686 drives disabled outputs HIGH; the 687 releases them so external pull-ups establish HIGH.
+
+<cr>
+
+<b>Try Guided example 21</b>
+
+1. Click Run. Both words are zero and the P=Q LED lights. The enable-bank switches start OFF, with 10K pull-downs making both enables LOW.
+2. Turn /G1 ON: only equality is disabled and its LED goes out. Turn it OFF to restore equality.
+3. Turn P switch 1 ON to make P greater than Q. P>Q lights.
+4. Turn /G2 ON: the greater output is disabled and its LED goes out. Turn it OFF to restore the indication.
+5. Double-click the device and select SN74LS686 to compare its totem-pole output behaviour with the 687. The external 4.7K pull-ups can stay fitted.
+
+Both NC pins are intentionally unconnected. They do not affect comparison and Circuit check does not report them as missing signals.
+
+Pin numbers are P0-P7=3,5,8,10,13,15,17,20; Q0-Q7=4,6,9,11,14,16,19,21; /G1=2; /G2=23; /EQ=22; /GT=1. VCC=24 and GROUND=12 are assigned by rail properties.
+
+</body>
+
+#
+#
+# Open-collector outputs — An output that can pull LOW, but cannot drive HIGH
+#
+
+<subject>Open-collector outputs
+
+<body><cr>
+
+<c><button:"What it means":collector-meaning> <button:"Wire one":collector-wire> <button:"Shared outputs":collector-share>
+
+<tag:collector-meaning>
+
+<c><b>An output that can pull LOW, but cannot drive HIGH</b>
+
+A totem-pole output actively drives HIGH or LOW. An open-collector output has a LOW-side transistor: when it turns on it sinks current to GROUND; when it turns off it releases the wire. Released is not the same as a driven HIGH.
+
+A pull-up resistor from the wire to POWER establishes HIGH while the output is released. Without a pull-up or another real bias path the wire floats, even if it feeds a powered logic input. The simulator preserves this distinction.
+
+The SN74LS685 and SN74LS687 use open-collector outputs. Their /EQ and /GT signals are active LOW. Circuit check can warn about a floating downstream logic input when the output has no bias resistor.
+
+<clr>
+
+#
+#
+# Open-collector outputs — Use a 4.7K pull-up and a separate LED current limiter
+#
+
+<tag:collector-wire>
+
+<c><b>Use a 4.7K pull-up and a separate LED current limiter</b>
+
+1. Open Guided example 22 and click Run. Equal P and Q values make /EQ sink current and light the P=Q LED.
+2. Turn P switch 1 ON: /EQ releases and /GT sinks. P>Q now lights instead.
+3. Follow the 4.7K resistors from the output junctions to POWER. They establish HIGH when the outputs release.
+4. Follow each separate LED branch. Its 1K resistor limits LED current while the output is LOW.
+5. To see a floating output, disconnect both its pull-up and its LED branch. A released output no longer has a bias path. Reconnect the pull-up to restore a definite HIGH.
+
+The LED branch can itself bias a released wire through leakage, so removing only the dedicated pull-up is not a reliable floating-wire experiment.
+
+The model uses configured propagation delays before changing between sink and release. The following wire voltage is resolved by the attached circuit. It does not calculate transistor-level output waveforms or current-limit damage.
+
+<clr>
+
+#
+#
+# Open-collector outputs — Several open-collector outputs may share a wire
+#
+
+<tag:collector-share>
+
+<c><b>Several open-collector outputs may share a wire</b>
+
+With a common ground and a suitable pull-up, several open-collector outputs may connect to the same net. If any output sinks LOW, the shared wire is LOW. It becomes HIGH only when all outputs release. For active-LOW signals, any asserted output therefore asserts the shared line.
+
+Do not do this with ordinary totem-pole outputs: one could drive HIGH while another drives LOW, creating a short circuit. Check each selected device model rather than judging by the symbol alone.
+
+The simulator resolves shared open-collector nets electrically, including the case where another sink holds LOW. Its logical observation APIs report the resolved wire level, not a fictitious HIGH drive.
+
+Real parts have output-voltage and sink-current ratings. This practical model does not enforce those damage limits or package heating; choose pull-ups appropriately when transferring a design to hardware.
+
+</body>
+
+#
+#
+# Shift registers — Send eight bits down one data wire
+#
+
+<subject>Shift registers
+
+<body><cr>
+
+<c><button:"595: serial to parallel":shift-595> <button:"165: parallel to serial":shift-165>
+
+<tag:shift-595>
+
+<c><b>Send eight bits down one data wire</b>
+
+A shift register moves its stored bits one place on each rising clock edge. The 595 has a second register for its parallel outputs, so you can send a new pattern without disturbing the pattern already displayed.
+
+1. Open Guided example 23 and click Run. Pulse /SRCLR LOW, then HIGH, to clear the shift register. Pulse RCLK to show the cleared pattern on the LEDs.
+2. Set SER to the next bit. Change SRCLK from LOW to HIGH, then return it LOW. This shifts the previous bits towards QH and puts SER into QA.
+3. Repeat for all eight bits, sending the bit for QH first. The LEDs keep their old pattern during shifting.
+4. Raise RCLK to copy all eight bits to the output register. Lower it before the next update.
+5. Raise /OE to release QA to QH. This does not clear either register. QH' remains a driven serial output for chaining another 595.
+
+If the two clocks share a wire, the output register takes the OLD shift contents on each edge, one shift behind. /SRCLR clears only the shift register; it does not erase the output register.
+
+Stored data starts unknown at power-up. Clear and clock a known pattern before relying on it. Connect POWER/GROUND through Properties and choose the SN74HC595 model there for named timing.
+
+<clr>
+
+#
+#
+# Shift registers — Read eight switches over one data wire
+#
+
+<tag:shift-165>
+
+<c><b>Read eight switches over one data wire</b>
+
+The 165 performs the reverse job. Eight parallel inputs A to H are loaded together; clock pulses then send them out through QH. /QH carries the inverse.
+
+1. Place SHIFT REGISTER 165 from ICs, SHIFT REGISTERS. Assign its power rails. Use pull-up or pull-down resistors on switch inputs so none float.
+2. Connect A to H to the eight signals. Tie SER LOW if you are not chaining registers. Hold CLK_INH LOW and CLK LOW.
+3. Pull /SH_LD LOW. Loading is asynchronous: the parallel inputs take effect without a clock pulse.
+4. Raise /SH_LD. Read H at QH before clocking, then apply seven rising CLK edges to read G through A. Later edges shift in SER.
+5. CLK_INH HIGH inhibits the clock. Change it while CLK is HIGH: raising it while CLK is LOW can itself cause a shift, just like the hardware.
+
+The models check configured setup, hold and minimum pulse times. The named 165 uses a conservative 20ns data setup allowance covering both parallel loading and serial input. Consult config/defaults_logic.txt for characterisation conditions.
+
+</body>
+
+#
+#
+# Encoders and decoders — Convert the highest-priority request into a binary number
+#
+
+<subject>Encoders and decoders
+
+<body><cr>
+
+<c><button:"148 priority encoder":encoder-148> <button:"139 decoder":decoder-139> <button:"4511 display driver":display-4511>
+
+<tag:encoder-148>
+
+<c><b>Convert the highest-priority request into a binary number</b>
+
+The 148 has eight active-LOW requests, /I0 to /I7. If several are LOW, the highest-numbered request wins. Its three code outputs are also active LOW.
+
+1. Place PRIORITY ENCODER 148 from ICs, ENCODERS/DECODERS. Assign POWER and GROUND in Properties and select SN74HC148 if wanted.
+2. Tie /EI LOW to enable it. Give every unused request a HIGH level. A switch to GROUND with a 10K pull-up is a useful request source.
+3. Pull /I5 LOW. /A2, /A1, /A0 become LOW, HIGH, LOW: the complement of binary 101.
+4. Pull /I7 LOW too. It takes priority and all three code outputs become LOW.
+5. /GS goes LOW when an enabled request is present. /EO goes LOW when enabled with NO requests, allowing a lower-priority encoder to be enabled.
+
+Disabling /EI makes all five outputs HIGH. /I0 is a valid request even though its code looks the same as no request; use /GS to tell them apart.
+
+<clr>
+
+#
+#
+# Encoders and decoders — Select one of four lines in either of two independent banks
+#
+
+<tag:decoder-139>
+
+<c><b>Select one of four lines in either of two independent banks</b>
+
+The 139 contains two decoders. Each bank has two address inputs and an active-LOW enable. Exactly one output in an enabled bank is LOW; the other three are HIGH.
+
+1. Place DUAL DECODER 139 from ICs, ENCODERS/DECODERS and assign its power rails.
+2. Tie /1E LOW. Drive 1A0 and 1A1 with switches that have defined LOW and HIGH levels.
+3. Address 00 selects /1Y0; 01 selects /1Y1; 10 selects /1Y2; 11 selects /1Y3. A0 is the least-significant bit.
+4. Raise /1E to make every bank-1 output HIGH. Bank 2 works independently using /2E and 2A0/2A1.
+
+To show a selected output on an LED, connect POWER through a current-limiting resistor and LED to that output: the selected LOW output sinks the current.
+
+<clr>
+
+#
+#
+# Encoders and decoders — Display a BCD digit with seven separate lighted segments
+#
+
+<tag:display-4511>
+
+<c><b>Display a BCD digit with seven separate lighted segments</b>
+
+Open Guided example 24 to follow the wires. The CD4511B turns four BCD bits into seven active-HIGH segment outputs. The display is common cathode: its COMMON - terminal needs a GROUND connection.
+
+1. Run the example. Set A, B, C, D with weights 1, 2, 4, 8 to choose 0 to 9. For example, A and C HIGH make 5.
+2. Keep LE LOW to follow the input. Raise LE to hold the displayed code while you change the inputs; lower it to update again.
+3. /BL LOW blanks the display. /LT LOW tests all seven segments and overrides blanking. These controls do not change the saved BCD code.
+4. Codes 10 to 15 blank the display. The datasheet's 6 and 9 glyphs leave one end open. The decimal point is a separate display input, not a 4511 output.
+
+Every segment needs its OWN series resistor. A single resistor in COMMON - causes brightness to depend on the number of lit segments. The example uses seven 1K resistors in an isolated network.
+
+</body>
+
+#
+#
+# Bus transceivers and Schmitt inputs — Transfer eight signals in either direction
+#
+
+<subject>Bus transceivers and Schmitt inputs
+
+<body><cr>
+
+<c><button:"245 bidirectional bus":bus-245> <button:"14 Schmitt inverters":schmitt-14>
+
+<tag:bus-245>
+
+<c><b>Transfer eight signals in either direction</b>
+
+The 245 connects two eight-bit buses through controlled drivers. It does not permanently join the buses together. Its A and B terminals are bidirectional: attach wires directly to the labelled I/O pins.
+
+1. Place BUS TRANSCEIVER 245 in ICs and assign POWER/GROUND. Select SN74HC245 in Properties for its named model.
+2. Start with /OE HIGH: both banks are released. Set DIR HIGH for A to B or LOW for B to A.
+3. Connect a defined signal source to each pin of the source bank. Unused source pins need a defined level too.
+4. Pull /OE LOW. Each destination pin follows the matching source after the configured delay.
+5. Raise /OE and allow the disable delay to pass before changing the direction or enabling another driver on the same bus.
+
+Released means high impedance, not LOW. Pull resistors can define an idle bus. Two enabled drivers demanding different voltages on one wire cause a short circuit. Do not leave a strong source connected to a bank that becomes the destination.
+
+<clr>
+
+#
+#
+# Bus transceivers and Schmitt inputs — Clean up a slowly changing input
+#
+
+<tag:schmitt-14>
+
+<c><b>Clean up a slowly changing input</b>
+
+The hex Schmitt inverter has six independent channels. It inverts like NOT, but changes state at different voltages on rising and falling inputs. Between those thresholds it remembers its last input state, avoiding repeated switching near one threshold.
+
+1. Place HEX SCHMITT 14 in ICs and assign POWER/GROUND. Choose SN74HCT14 in Properties.
+2. Connect one input to a potentiometer wiper and observe its matching output with a meter or scope. Define unused inputs with a rail connection.
+3. Move the voltage slowly upwards. The output becomes LOW when the rising threshold is reached.
+4. Move it downwards. The output stays LOW until the lower falling threshold is reached.
+
+The configured vil_max and vih_min fields are the falling and rising switching thresholds for this component. The named HCT14 uses typical 0.9V and 1.5V at the documented 4.5V characterisation point; they are not guaranteed thresholds for every real chip. An unknown power-up input between the thresholds remains unknown until it reaches one side.
+
+</body>
+
+#
+#
+# Potentiometer, SPDT and LED arrays — A resistor with an adjustable contact
+#
+
+<subject>Potentiometer, SPDT and LED arrays
+
+<body><cr>
+
+<c><button:"Potentiometer":pot-how> <button:"SPDT switch":spdt-how> <button:"Array and display":array-how>
+
+<tag:pot-how>
+
+<c><b>A resistor with an adjustable contact</b>
+
+The potentiometer has end terminals A and B and a WIPER. Its total resistance is divided into A-to-wiper and wiper-to-B portions. It is useful for an adjustable voltage divider or variable resistance.
+
+1. Open Guided example 25 and click Run. Double-click the potentiometer.
+2. Enter the TOTAL resistance using the value and R/K/M controls. Click the wiper scale to choose its position, then press Enter to apply. Escape cancels both changes.
+3. At 0% the wiper touches A; at 100% it touches B. At 50% the two resistances are equal.
+4. Changing resistance or wiper position applies live. With one potentiometer selected and increment control enabled, +/- moves the wiper by 1 percentage point, Shift +/- by 10, and Ctrl +/- by 100. The position stops at 0% and 100%. Home restores the starting position; Enter accepts it. Clicking elsewhere with an unaccepted preview opens the discard prompt. Edit total resistance in Properties.
+
+A load on the wiper changes the divider voltage. The example's LED draws current, so the meter will not necessarily show the ideal unloaded fraction. Use a separate current-limiting resistor with an LED.
+
+<clr>
+
+#
+#
+# Potentiometer, SPDT and LED arrays — Connect a common contact to one of two destinations
+#
+
+<tag:spdt-how>
+
+<c><b>Connect a common contact to one of two destinations</b>
+
+SPDT means single pole, double throw. COM connects to NC in the first position and NO in the second. The two throws are never directly joined by the switch.
+
+1. Find SPDT SWITCH under MISC, SWITCHES. Connect your signal to COM and the two alternate destinations to NC and NO.
+2. Run, then click the switch's control or select it and press T to change position. The text shows COM - NC or COM - NO.
+3. For a definite digital control, connect NC to GROUND, NO to a suitable POWER link and COM to the digital input. This produces LOW or HIGH without a pull resistor.
+
+This is an ideal changeover contact: mechanical bounce, contact resistance and the brief travel time between contacts are not modelled.
+
+<clr>
+
+#
+#
+# Potentiometer, SPDT and LED arrays — Eight independent LEDs, one shared cathode
+#
+
+<tag:array-how>
+
+<c><b>Eight independent LEDs, one shared cathode</b>
+
+The 8 LED array has D0 to D7 and a COMMON - pin. The common-cathode seven-segment display similarly has a to g, dp and COMMON -. These are electrical LED junctions, not logic probes.
+
+1. Connect COMMON - to a GROUND link. Merely placing the GROUND rail block does not make this physical return connection.
+2. Feed each used channel through its own resistor. For a 5V source and a red LED, 1K is a useful starting example, giving about 3mA.
+3. Brightness follows current. A HIGH input with no complete return path does not light the channel. Too much current or reversed polarity produces a component fault.
+4. Leave unused channels unwired or tie them LOW. The generic red junction is 1.8V with a 10mA rating; defaults_diodes.txt contains the array/display defaults.
+
+Both seven-segment displays are under PASSIVES > DIODES > LEDs. The common-anode version has COMMON +: connect this pin to a POWER link. Connect each used segment through its own resistor to an output or switch that can pull it towards GROUND. A LOW segment pin lights that segment; a HIGH pin near the common supply turns it off. Leave unused segments unwired or hold them at the common supply voltage. The CD4511 example uses the common-cathode version; the common-anode display needs a suitable sinking driver.
+
+Existing designs containing an older eight-input array load with the new common pin left unconnected. Wire it to GROUND before expecting those LEDs to light.
+
+</body>
+
+#
+#
+# AC sources and transformers
+#
+<subject>AC sources and transformers
+<body><cr>
+<c><b>Start with low-voltage AC</b>
+AC voltage changes with time and can reverse polarity. Place AC SINE SOURCE from POWER. Double-click it to set frequency, amplitude, DC offset, phase and source resistance. Select Peak or RMS; switching units converts the pending value and preserves the waveform. Apply saves the selected unit with the design. The 240V RMS / 50Hz preset fills in those values with zero DC offset and phase; it keeps the source resistance you selected. Positive output is measured relative to the negative terminal. Keep offset zero for ordinary AC.
+<cr>
+<b>Peak, peak-to-peak and RMS are different</b>
+Amplitude can be entered as volts PEAK or RMS. A 10V peak sine wave swings from -10V to +10V: 20V peak-to-peak and about 7.07V RMS. For a sine wave, AC RMS = peak / sqrt(2). A DC offset moves the whole waveform; it does not change its AC amplitude. Source resistance causes voltage drop under load. The source supports up to 1000V peak (about 707.1V RMS) and a DC offset of up to +/-1000V. A 240V RMS sine wave has a peak of about 339.4V and a peak-to-peak voltage of about 678.8V. The preset specifies a simulated waveform, not a model of a utility supply or its fault current.
+<cr>
+<b>A transformer has two separate windings</b>
+Find TRANSFORMER in PASSIVES. P1/P2 are primary terminals; S1/S2 are secondary terminals. Dots mark matching instantaneous polarity. The turns ratio is primary:secondary n:1. A ratio of 2 means approximately half the voltage at the secondary. A loaded secondary draws additional primary current; the transformer does not create power. Winding losses and magnetic leakage reduce the output.
+<cr>
+Double-click to set primary inductance in H, turns ratio, both winding resistances in ohms, coupling and secondary reversal (0 or 1). Secondary inductance is Lp / ratio squared. Coupling 0 means no magnetic coupling; .995 is a useful starting value. The maximum .9999 avoids a singular perfect-coupling model. Extremely stiff combinations are rejected.
+<cr>
+This is a LINEAR coupled-inductor model. It includes winding resistance and leakage, but not core saturation, core losses, heating, insulation breakdown or component ratings. DC does not produce continuous secondary voltage after the transient; primary current is limited by winding resistance in this model. Do not use it to predict real transformer damage or mains safety.
+<cr>
+<b>Use both scope inputs for isolated circuits</b>
+Connect SIG + to the voltage being observed and REF - to its local return. The scope measures their difference, including negative voltages. Connecting it does not ground an isolated secondary. Leaving REF - unconnected keeps the older single-ended measurement relative to circuit GROUND. Old designs load automatically with this behaviour.
+<cr>
+In Auto vertical scale, the scope fits the captured voltage range and draws a zero line when visible. Manual vertical scale keeps your chosen voltage range fixed. Set trigger voltage to 0V and choose rising edge for a sine wave; use a time span containing several complete cycles. Its window RMS includes DC offset and is an estimate from the displayed samples, not an AC-only meter reading. A short or incomplete capture can give a misleading RMS value. Frequency shows --- if there are insufficient cycles or inadequate solver resolution. Digital scopes retain their frequency tracking with short capture windows. If a fast waveform is undersampled, shorten the capture span; frequency is measured from solver observations and shows --- rather than an aliased trace frequency. Voltage/current meters default to instantaneous values. Double-click a meter to select mode 1 for AC-only RMS (DC removed) or mode 2 for AC+DC RMS. Mode 0 restores instantaneous readings. Set a measurement window containing whole cycles: 0.1 second contains five 50Hz cycles. WAIT means the first full window is still accumulating; AC labels AC-only RMS and A+D labels total RMS. These settings are saved with the design.
+<cr>
+An isolated secondary can legitimately have no GROUND connection. Its wires may show the floating colour. A complete analogue loop with its own source or transformer winding gets an information message about its floating reference. Check still warns about possible missing returns, unconnected terminals and devices that require a ground reference. This does not mean its differential AC voltage is zero. Keep both sides of the load connected and use both scope leads. The warning remains available so an unintended missing connection is still visible.
+<cr>
+Open HELP > Guided examples for examples 28 and 29: the low-voltage transformer and bridge rectifier. The bridge changes AC into pulsing DC; a capacitor smooths it but does not regulate its voltage. A polarised smoothing capacitor belongs AFTER the rectifier. Do not connect it straight across an AC winding: the negative half-cycle reverses its polarity. For AC capacitor experiments use a non-polarised capacitor. Polarity protection also applies to an isolated secondary.
+</body>
+
+#
+#
+# Voltage regulators and rail markers
+#
+<subject>Voltage regulators and rail markers
+<body><cr>
+<c><b>Make a steady DC supply</b>
+A linear voltage regulator takes a higher DC voltage and supplies a lower, steadier voltage relative to its GND pin. It cannot boost a low input voltage. Find the six fixed parts under POWER > VOLTAGE REGULATORS: 7805 (+5V), 7809 (+9V), 7812 (+12V), 7905 (-5V), 7909 (-9V) and 7912 (-12V).
+<cr>
+1. Connect the DC supply to IN and its return to GND. Connect the load between OUT and the same return.
+2. A 7805 needs about +7V or more at IN to regulate near +5V. A 7905 needs about -7V or more negative at IN to regulate near -5V. Use a voltmeter across IN and GND to check.
+3. For an AC supply, put a bridge rectifier and smoothing capacitor BEFORE the regulator. The lowest point of the input ripple must stay above the dropout requirement; the transformer alone does not provide DC.
+4. Fit bypass capacitors between IN/GND and OUT/GND. For a positive regulator, typical starting values are 0.33uF at IN and 0.1uF at OUT. Negative regulator capacitor requirements depend on the particular manufacturer; consult its datasheet. Polarised capacitors on a negative rail have their positive end towards GND.
+5. Click Run and measure OUT relative to GND. Reduce IN towards the required output to see dropout. Increase the load to see current limiting.
+<cr>
+The numbered labels represent a TO-220 style pinout: 78xx IN=1, GND=2, OUT=3; 79xx GND=1, IN=2, OUT=3. Always read the labels when wiring the negative family. Double-click a regulator to see its model limits and edit its designator.
+<cr>
+<b>What the model includes</b>
+These are simplified 78xx/79xx family models, not manufacturer-specific precision models. They use 2V dropout, a 1A current limit, 0.1-ohm output slope and 5mA ground current. Output current is drawn from IN; the regulator does not contain a hidden power source. Excess input magnitude (over 35V) or wrong input polarity produces a fault. Temperature, thermal shutdown, safe operating area, capacitor stability, noise, reverse-current protection and startup delay are not simulated. Fit appropriate capacitors and follow a real part's datasheet for hardware.
+<cr>
+<c><b>Use a circuit-produced supply elsewhere</b>
+POWER creates an ideal voltage source. A POWER MARKER identifies a voltage already produced by your circuit. It does not force the wire to the value in its label. GROUND MARKER identifies the connected return as the local zero-volt reference.
+<cr>
+1. Place POWER MARKER from POWER. Enter a rail label such as REG_5V and tick Default rail if new components should use it. Connect its one pin to the regulator's OUT wire.
+2. Place GROUND MARKER, label it RETURN and connect its one pin to the regulator's return wire. Tick Default rail if this should be the default ground.
+3. Add a logic gate or IC. Its rail assignments use your defaults. Existing components keep their assignments; change these in their rail properties if needed.
+4. Read the voltage on the POWER MARKER. A label such as REG_5V remains a name even when dropout makes the measured voltage lower. OFF means the design is unpowered; No reference means a reliable ground-relative value is unavailable.
+5. POWER LINK and GROUND LINK can refer to marker-defined rails just as they refer to POWER and GROUND blocks.
+<cr>
+Markers have the same label, default selection, assignment and deletion warning behaviour as other rail definitions. Placement returns to SELECT/MOVE; Cancel aborts it. Labels must be unique; links select a rail explicitly. Giving two rail definitions similar names does not connect them. A GROUND MARKER references only the island wired to its pin: it does not join transformer windings. Check reports disconnected marker pins and missing regulator connections.
+</body>
+
+#
+#
+# Op-amps and audio
+#
+<subject>Op-amps and audio
+<body><cr>
+<c><b>Try the original sound demos</b>
+1. Open HELP > Guided examples and choose SN76489AN sound player and LM386 amplifier (#30).
+2. Click Run. You should hear the channel test. Start with a low computer volume.
+3. Double-click PSG PLAYER. Choose Simple melody, Sound effects or Three-part demo, then Play. Selecting a demo resets the circuit. Loop repeats it; Start on Run controls automatic playback after reset.
+4. Double-click AUDIO OUTPUT to adjust listening volume or mute it. Pause silences the sound immediately while preserving the circuit state.
+5. Try disconnecting CLK or READY: the player cannot complete its physical transfer. Reconnect and reset to restart cleanly.
+<cr>
+<b>The signal path</b>
+PSG PLAYER sends timed bytes over D0 to D7, /CE and /WE. The chip needs a wired CLK signal and returns READY after 32 clock cycles. Its AUDIO output passes through an input coupling capacitor and volume pot into the LM386N-1. The amplifier's OUT rests near half its supply; the large output coupling capacitor blocks that DC from AUDIO OUTPUT's 8-ohm load. The small supply and BYPASS capacitors are also wired in the example. GAIN pins 1 and 8 are deliberately open for gain 20. An external capacitor between them increases AC gain towards 200.
+<cr>
+<b>Where to find the parts</b>
+ICs > OP-AMPS contains OP-AMP. Place it, then double-click its triangle to choose LM358, MCP6002, LM324 or TL072. Each triangle is one amplifier section with + and - inputs and one output; it has its own IC designator. Supply rails are assigned in Properties, like logic gates. ICs > OP-AMPS also contains LM386N-1, a separate audio amplifier with GAIN and BYPASS pins. ICs > AUDIO contains SN76489AN, PSG PLAYER and SPEAKER. AUDIO OUTPUT remains in MEASUREMENTS. Double-click any of them for its settings or model information.
+<cr>
+<b>Load a sound file</b>
+PSG PLAYER accepts a limited, uncompressed VGM command stream for a single TI SN76489AN, with 15-bit noise and feedback 0003. It does not play recorded WAV or MP3 audio through the chip. Sega PSG variants, VGZ, stereo, PCM and other sound-chip commands are rejected. Use one of the four bundled original files to start. Valid imported files are embedded in the design when saved, so the original external path is no longer needed. Limit: 64KiB, 16384 writes and one hour of logged time. Stop sends mute commands through the bus; if paused, they finish when simulation resumes.
+<cr>
+<b>Op-amps need negative feedback</b>
+Open guided example 31 for two voltage followers. Each output connects to its minus input; the pot drives its plus input. The feedback makes the output follow the input, within the device's supply, input-range and output limits. LM358 works near ground but cannot accept inputs near its positive supply. MCP6002 accepts inputs near both rails, though its output still needs some headroom. Change the pot and compare the meters.
+<cr>
+Older designs keep their LM358/MCP6002 dual blocks and both channels. New triangles represent one section, not an entire dual or quad package. LM386 uses a triangular amplifier symbol. Its + input is pin 3, - input pin 2 and output pin 5. GAIN pins 1 and 8 are above the triangle; BYPASS pin 7 is below. Use wired supply pins in Properties to expose VS pin 6 above and GND pin 4 below. Supply rails can also be assigned in Properties.
+<cr>
+Amplifiers use the usual supply-rail assignments. Use wired supply pins in their properties exposes the supply pins for explicit connections; this also allows a split supply on the op-amps. LM358 operates from 3..30V total supply, MCP6002 from 1.8..6V, LM324 from 3..30V, TL072 from 7..30V and LM386N-1 from 4..12V. The classic TL072 needs inputs at least 3V above V-; it is not suitable for ground-level signals on a single 5V supply. LM386 inputs must stay within approximately +/-0.4V of its GND pin; attenuate and AC-couple the sound chip output as shown. Do not connect an LM386 output directly to a grounded speaker without its coupling capacitor.
+<cr>
+<b>What the simulation does and does not predict</b>
+The op-amps include a dominant pole, representative bandwidth and slew rate, input range, saturation and output-current limits. LM386 includes a feedback/gain network, half-supply output bias and approximate bandwidth/current limit. These are behavioural models: thermal shutdown, noise, precision distortion, parasitic oscillation and detailed capacitive-load stability are not modelled. See docs/AUDIO.md for numeric assumptions. Do not use the simulation to claim those real-world behaviours are safe or stable.
+<cr>
+SPEAKER has two pins, + and -, an 8-ohm electrical load and a 0.5W rating. Place it from ICs > AUDIO. Wire it to an amplifier output and return, then click Run: the voltage difference across its pins produces audible playback. With an LM386, retain the output coupling capacitor. Double-click the speaker for listening volume and mute. These controls do not change its electrical load or power measurement.
+<cr>
+The speaker shows its smoothed power beneath the symbol and turns amber with an OVER warning above its rating. Properties also show OVERLOAD. Power is calculated from the actual voltage across the speaker as V squared / 8, including DC, with a 100ms smoothing time constant and slight hysteresis to prevent flicker. The 0.5W rating is a limit, not a fixed output level. A 2V RMS signal across 8 ohms delivers 0.5W. Excess power warns but does not stop playback or simulate permanent damage. Steady DC draws current and counts toward power, but gives no continuous tone. A solved isolated AC, battery or transformer circuit can drive the speaker without an absolute GROUND reference. An open return gives no load current or continuous tone. Stopping power silences playback. Pause also silences computer audio.
+<cr>
+Like AUDIO OUTPUT, SPEAKER is a resistive electrical approximation; it does not model a cone, coil inductance, frequency response or thermal damage.
+<cr>
+AUDIO OUTPUT is an 8-ohm resistive load, not a mechanical speaker model. Volume and mute only affect listening; the electrical load remains. Its differential signal is sampled at 48kHz, DC removed and soft-limited for playback. Scope voltages are the unprocessed electrical signal. Pause and Reset clear queued computer audio. If the simulation runs slower than real time, playback can have gaps. An unavailable computer audio device does not prevent electrical simulation.
+</body>
+
+
+# Recovery — Titles and emergency saves
+#
+<subject>Recovery
+<body><cr>
+<c><b>Circuit titles</b>
+New asks for a title. An empty title is allowed. FILE > Rename title edits it later. Use OK to accept or Cancel to keep the current circuit unchanged. Titles allow at most 72 printable ASCII characters; pasted text is checked too. Older files without a title open with an empty title.
+<cr>
+<c><b>Auto save frequency</b>
+FILE > Auto save > Frequency is under the Auto save submenu. Choose On or Off and a whole number from 5 to 30 minutes, then OK. Cancel keeps the old settings. The default is On, every 10 minutes. The compact frequency field is greyed and locked when Off is selected. Recovery settings are remembered in settings.ini.
+<cr>
+FILE > Auto save > Location lets you choose Same location as original file (the default), or uncheck it to enter or browse for a custom folder. Checked locks the path field and folder icon. OK saves; Cancel keeps the previous location. Unnamed circuits use the app data folder until saved.
+<cr>
+A fresh empty design does not start the recovery timer until something is added. When an interval is due, the recovery disk is checked even if the circuit is already saved. Below 5% free, a warning is shown and recovery pauses. Checks continue so recovery can resume automatically when space is freed.
+<cr>
+The editor saves a separate emergency copy while the design has unsaved changes. Keep saving normally with Ctrl+S. Successful normal exit clears this session's emergency files.
+<cr>
+After an unexpected exit, startup lists the title and original filename of each abandoned recovery. Open & Save opens the circuit unpowered and asks where to save it. Discard removes that recovery. Cancel keeps it for later. Cancelling Save As leaves recovered work open and unsaved.
+<cr>
+Recovery includes design data and persistent memory, not the live simulation state or unapplied text. Up to one autosave interval can be lost; long drags, dialogs or failed writes can extend this interval. Other running editors have separate recovery copies. Failed writes retain the previous complete copy and show a notice.
+</body>
+
+# Buses — Named bundles and the logic analyser
+#
+<subject>Buses and logic analyser
+<body><cr>
+<c><b>Bus lines and connectors</b>
+In MISC, choose BUS LINE. Click two endpoints, then enter a name and last index: D and 7 make D0..7. This is eight independent nets, not one conductor. Ordinary wires cannot connect directly to a trunk; crossings do not connect.
+<cr>
+Choose BUS CONNECTOR and click a trunk. Select a member index. The diagonal entry gets its label automatically (D4, for example). Wire the ordinary end to your circuit. The side button flips it across the bus. Drag entries to slide them; they follow trunk movement and routing.
+<cr>
+Double-click a trunk to rename or change range. All same-named sections share a declaration. A shrink that excludes an attached member is refused and selects the offending connector. Renaming updates member aliases and analyser references. Undo restores bus edits.
+<cr>
+<c><b>Eight-channel logic analyser (F4)</b>
+Choose LOGIC ANALYSER under MEASUREMENTS or press F4. Click a slot name to enter a net name or Pick wire/pin for a discrete signal. Bus range assigns a subset such as D4..7; drop a trunk onto a slot to assign its full range. Replacing occupied slots asks first. You can mix bus members and discrete signals.
+<cr>
+Arm starts capture and runs the circuit. Stop freezes capture only. Free rolls; Rise/Fall wait for an edge on the Trig slot and then capture half a span after it. Span is in seconds. Left/right graph clicks set cursors A/B; wheel zooms, Shift+wheel pans. Drag the title to move the window.
+<cr>
+Traces show LOW/HIGH/X/Z and missing references. Declared but unwired bus members show Z. Capture records solver observations, not UI frames. The 4096-event buffer warns on overflow. High clock rates may slow simulation. Save keeps assignments/settings, not live capture history.
+<cr>
+Open examples/bus-logic-analyser.lg to try an eight-member bus with a separate 1kHz clock. See docs/BUSES_AND_ANALYSER.md for details.
+</body>

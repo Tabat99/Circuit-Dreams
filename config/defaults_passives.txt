@@ -1,0 +1,97 @@
+# SI units or R/K/M and F/uF/nF/pF for value. Every device retains a generic model.
+# Type-wide keyboard capability (0=off, 1=on). F2 reloads it for all placed parts.
+[RESISTOR.generic]
+value=10K
+increment_control=1
+[CAPACITOR.generic]
+value=100nF
+increment_control=1
+[CAPACITOR_POL.generic]
+value=100nF
+increment_control=1
+[SWITCH.generic]
+initial=0
+[SWITCH2.generic]
+initial=0
+[SWITCH3.generic]
+initial=0
+[VOLTMETER.generic]
+[AMMETER.generic]
+# Inductors will need a simulation model before they can be added here.
+
+# Equal-value bussed resistor networks: pin 1 common, N+1 total pins.
+
+[RNET4.generic]
+value=10K
+increment_control=1
+
+[RNET5.generic]
+value=10K
+increment_control=1
+
+[RNET6.generic]
+value=10K
+increment_control=1
+
+[RNET7.generic]
+value=10K
+increment_control=1
+
+[RNET8.generic]
+value=10K
+increment_control=1
+
+# Independent DIP contacts. value is the initial ON bitmask (bit 0 = position 1).
+[DIP2.generic]
+value=0
+[DIP4.generic]
+value=0
+[DIP8.generic]
+value=0
+
+# Battery stays connected when the simulator is stopped. Voltage is in volts.
+[BATTERY.generic]
+value=3
+
+# Linear BVD resonator. Representative 32.768kHz ABS07-120 typical values.
+# Use the actual crystal datasheet for other parts; CL is effective rated load.
+[CRYSTAL.generic]
+value=32768
+rm_ohms=55000
+cm_ff=3.7
+c0_pf=1.2
+cl_pf=6
+# Legacy fields are retained for compatibility, not oscillator gating.
+capacitor_min_pf=10
+capacitor_max_pf=16
+
+# Generic ideal inductor; Henries, mH, uH and nH accepted. Initial current zero.
+[INDUCTOR.generic]
+value=10mH
+increment_control=1
+
+# Isolated equal-value resistor networks, two independent terminals per element.
+# These are generic topologies, not asserted Bourns ordering codes.
+[RISO4.generic]
+value=10K
+increment_control=1
+[RISO5.generic]
+value=10K
+increment_control=1
+[RISO6.generic]
+value=10K
+increment_control=1
+[RISO7.generic]
+value=10K
+increment_control=1
+[RISO8.generic]
+value=10K
+increment_control=1
+
+[POTENTIOMETER.generic]
+value=10K
+wiper_percent=50
+increment_control=1
+
+[SPDT.generic]
+initial=0

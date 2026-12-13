@@ -1,0 +1,61 @@
+# Microchip DS20002270F, industrial-temperature operating ranges.
+# All models: 128 KiB, 128-byte pages, two 64 KiB banks, erased byte FF.
+# A2/A1 select device; control-byte B0 selects bank. There is NO A0 pin.
+# Typical write time 3 ms (datasheet max 5 ms); TAA uses datasheet max.
+# Output LOW uses a fixed 100 ohm approximation, not a transistor model.
+[EEPROM1026.generic]
+part=Generic_1026
+manufacturer=Generic
+vmin=2.5
+vmax=5.5
+write_ms=3
+max_hz=400000
+low_hz=100000
+taa_ns=900
+low_taa_ns=3500
+
+[EEPROM1026.24LC1026]
+part=24LC1026
+manufacturer=Microchip
+vmin=2.5
+vmax=5.5
+write_ms=3
+max_hz=400000
+low_hz=100000
+taa_ns=900
+low_taa_ns=3500
+
+[EEPROM1026.24AA1026]
+part=24AA1026
+manufacturer=Microchip
+vmin=1.7
+vmax=5.5
+write_ms=3
+max_hz=400000
+low_hz=100000
+taa_ns=900
+low_taa_ns=3500
+
+[EEPROM1026.24FC1026]
+part=24FC1026
+manufacturer=Microchip
+vmin=1.8
+vmax=5.5
+write_ms=3
+max_hz=1000000
+low_hz=400000
+taa_ns=400
+low_taa_ns=900
+
+# Microchip MCP7940N, DS20005010J. Register/SRAM address 0x6F.
+# Not an EEPROM: SRAM/register writes are immediate, with no write-cycle delay.
+# These fields describe I2C operating voltage/frequency and data-valid delay.
+[MCP7940N.generic]
+part=MCP7940N
+manufacturer=Microchip
+vmin=1.8
+vmax=5.5
+max_hz=400000
+low_hz=100000
+taa_ns=900
+low_taa_ns=3500
