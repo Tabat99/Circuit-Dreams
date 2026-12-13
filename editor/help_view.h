@@ -106,9 +106,11 @@ static void help_flush(App *a, float x, float y, float width, float used,
         float left = fmaxf(px, scissor.x), top = fmaxf(py, scissor.y);
         float right = fminf(px + item->w, scissor.x + scissor.w);
         float bottom = fminf(py + 24, scissor.y + scissor.h);
-        if (right > left && bottom > top)
+        if (right > left && bottom > top) {
           help_hit[help_hits++] =
               (HelpHit){{left, top, right - left, bottom - top}, t->target};
+          child_control(a, left, top, right - left, bottom - top, false);
+        }
       }
     } else if (t->kind == HF_SYMBOL)
       help_symbol(a, t->text, px, py, item->w, item->h, true);
@@ -370,6 +372,7 @@ static void draw_help(App *a) {
     else
       border(a, x + 10, yy, menuwidth, 26, 71, 91, 113);
     help_subject_label(a, x + 16, yy + 6, menuwidth, help_file.subject[i]);
+    child_control(a, x + 10, yy, menuwidth, 26, false);
   }
   SDL_SetRenderClipRect(a->renderer, NULL);
   float hh = help_flow(a, content, y + 54, cw, false, true);

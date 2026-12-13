@@ -153,7 +153,7 @@ static bool designator_property_bounds(App *a,float *x,float *y,float *w) {
     case 18: *w=fminf(660,WIDTH-24);h=504;break;
     case 19: case 20: *w=fminf(660,WIDTH-24);h=a->modal==19?300:430;break;
     case 21: *w=fminf(900,WIDTH-24);h=fminf(650,HEIGHT-24);break;
-    case ED_MODAL_AC: *w=fminf(720,WIDTH-24);h=440;break;
+    case ED_MODAL_AC: *w=fminf(720,WIDTH-24);h=ac_window_height(a);break;
     case ED_MODAL_REGULATOR: *w=fminf(720,WIDTH-24);h=360;break;
     case ED_MODAL_AUDIO: *w=fminf(780,WIDTH-24);h=fminf(500,HEIGHT-24);break;
     default:return false;
@@ -281,7 +281,7 @@ static void draw_designators_window(App *a) {
     float x,y,w,h;designators_box(a,&x,&y,&w,&h);fill(a,x,y,w,h,27,40,55);border(a,x,y,w,h,69,192,167);
     const char *heading=a->modal==27?"COMPONENT DESIGNATOR":a->modal==28?"RENUMBER DESIGNATORS":a->modal==29?"DESIGNATOR PREFIX SETTINGS":a->modal==30?"DESIGNATORS IN THIS DESIGN":"CONFIRM PREFIX CHANGE";
     text(a,x+24,y+24,heading);
-    if(a->modal==27){int c=ed_ref_category(a->doc.node[a->selected].type);char line[128];snprintf(line,sizeof line,"%s: use %s followed by a positive number",ed_prefix_label(c),ed_prefix_current()->value[c]);text(a,x+24,y+64,line);button(a,x+24,y+96,180,a->designator_text,true);
+    if(a->modal==27){int c=ed_ref_category(a->doc.node[a->selected].type);char line[128];snprintf(line,sizeof line,"%s: use %s followed by a positive number",ed_prefix_label(c),ed_prefix_current()->value[c]);text(a,x+24,y+64,line);child_field(a,x+24,y+96,180,a->designator_text,true);
         if((SDL_GetTicks()/500)%2==0){float xx=x+33+8*strlen(a->designator_text);color(a,240,240,240);SDL_RenderLine(a->renderer,xx,y+101,xx,y+119);}
         text(a,x+24,y+144,"Ctrl+A: replace. Empty clears the designator. Enter: apply.");
         button(a,x+24,y+h-48,112,"Apply",false);button(a,x+152,y+h-48,112,"Cancel",false);
@@ -290,7 +290,7 @@ static void draw_designators_window(App *a) {
         for(int i=-1;i<ED_REF_FILTER_COUNT;i++){int k=i+1;button(a,x+16+(k%3)*(w/3),y+66+(k/3)*36,w/3-24,ed_ref_filter_label(i),false);}
         text(a,x+24,y+h-90,"Top to bottom, then left to right. The whole change can be undone.");button(a,x+24,y+h-48,144,"Edit selected",false);button(a,x+w-136,y+h-48,112,"Cancel",false);
     }else if(a->modal==29){
-        for(unsigned c=0;c<ED_PREFIX_COUNT;c++){float xx=x+24+(c%2)*(w/2),yy=y+66+(c/2)*fminf(38,fmaxf(28,(h-200)/7));text(a,xx,yy+8,ed_prefix_label(c));button(a,xx+212,yy,64,a->designator_draft.value[c],a->designator_field==c);
+        for(unsigned c=0;c<ED_PREFIX_COUNT;c++){float xx=x+24+(c%2)*(w/2),yy=y+66+(c/2)*fminf(38,fmaxf(28,(h-200)/7));text(a,xx,yy+8,ed_prefix_label(c));child_field(a,xx+212,yy,64,a->designator_draft.value[c],a->designator_field==c);
             if(a->designator_field==c&&(SDL_GetTicks()/500)%2==0){float cx=xx+221+8*strlen(a->designator_draft.value[c]);color(a,240,240,240);SDL_RenderLine(a->renderer,cx,yy+5,cx,yy+23);}}
         text(a,x+24,y+h-120,"1-2 letters A-Z. Prefixes must be unique. Tab changes fields.");
         char path[96];snprintf(path,sizeof path,"File: ...%.75s",strlen(a->designator_settings_path)>75?a->designator_settings_path+strlen(a->designator_settings_path)-75:a->designator_settings_path);text(a,x+24,y+h-96,path);

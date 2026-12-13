@@ -167,7 +167,7 @@ static bool block_event(App *a, SDL_Event *e) {
       note_apply(a);
     else if (k == SDLK_RETURN || k == SDLK_KP_ENTER)
       block_insert(a, "\n");
-    else if (k == SDLK_TAB)
+    else if (ctrl && k == SDLK_TAB)
       block_insert(a, "    ");
     else if (ctrl && k == SDLK_A) {
       a->block_anchor = 0;
@@ -323,12 +323,13 @@ static void draw_block_note(App *a) {
     button(a, x + 88 + 90 * (float)align, y + 50, 84, alignments[align],
            a->block_alignment == align);
   if (w > 720)
-    text(a, x + 380, y + 60, "Enter: line. Ctrl+Enter: apply.");
+    text(a, x + 380, y + 60, "Enter: new line. Ctrl+Enter: apply.");
   text(a,x+24,y+90,a->doc.node[a->selected].text_overbars
        ? "Canvas: /word or /{phrase} bars text. // shows a slash."
        : "Literal text mode. Enable overbars using PREFS > Text overbars.");
   fill(a, x + 24, y + 110, w - 48, h - 182, 14, 24, 36);
   border(a, x + 24, y + 110, w - 48, h - 182, 69, 192, 167);
+  child_control(a, x + 24, y + 110, w - 48, h - 182, true);
   EdTextRow rows[ED_NOTE_TEXT + 1];
   size_t visible, count = block_layout(a, rows, &visible);
   size_t lo = a->caret < a->block_anchor ? a->caret : a->block_anchor,

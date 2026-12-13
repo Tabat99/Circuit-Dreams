@@ -344,6 +344,7 @@ static void draw_eeprom_window(App *a) {
     SDL_RenderLine(a->renderer, x + 136 + 8 * a->caret, y + 133,
                    x + 136 + 8 * a->caret, y + 151);
   }
+  child_control(a, x + 128, y + 128, 104, 28, true);
   button(a, x + 248, y + 128, 64, "Go", false);
   text(a, x + 328, y + 136, a->memory_error);
   text(a, x + 16, y + 172,
@@ -379,5 +380,5 @@ static void draw_eeprom_window(App *a) {
   button(a, x + 184, y + 444, 152, "Export binary...", false);
   text(a,x+352,y+452,cd_is_parallel(n->type)?"Import at 00000":"Import at highlighted byte");
   text(a, x + 16, y + 486,
-       "J/Tab: address   Enter: Go   PgUp/PgDn: page   Esc: close");
+       "J: address   Tab: move focus   PgUp/PgDn: page   Esc: close");
 }

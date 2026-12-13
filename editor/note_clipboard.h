@@ -84,8 +84,9 @@ static bool note_clipboard_event(App *a, SDL_Event *e) {
     if (a->note_paste_menu) {
         if (e->type == SDL_EVENT_KEY_DOWN) {
             if(e->key.key==SDLK_ESCAPE)a->note_paste_menu=false;
-            else if(e->key.key==SDLK_UP||e->key.key==SDLK_DOWN) {
-                int direction=e->key.key==SDLK_UP?-1:1;
+            else if(e->key.key==SDLK_UP||e->key.key==SDLK_DOWN||e->key.key==SDLK_TAB) {
+                int direction=(e->key.key==SDLK_UP ||
+                    (e->key.key==SDLK_TAB && (e->key.mod&SDL_KMOD_SHIFT)))?-1:1;
                 if(a->note_menu_item<0)a->note_menu_item=direction>0?NOTE_MENU_COUNT-1:0;
                 for(int n=0;n<NOTE_MENU_COUNT;n++) {
                     a->note_menu_item=(a->note_menu_item+direction+NOTE_MENU_COUNT)%NOTE_MENU_COUNT;

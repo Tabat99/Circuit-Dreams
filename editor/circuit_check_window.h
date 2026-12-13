@@ -183,6 +183,7 @@ static void draw_check_window(App *a) {
       snprintf(line, sizeof line, "%.*s", (int)chars, f->text + offset);
       text(a, x + 28, fy + 24 + part * 16, line);
     }
+    child_control(a, x + 20, fy, w - 40, 76, false);
   }
   button(a, x + 20, y + h - 48, 120, "Recheck", false);
   button(a, x + w - 140, y + h - 48, 120, "Close", false);

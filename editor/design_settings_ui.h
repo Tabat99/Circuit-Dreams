@@ -163,10 +163,6 @@ static bool design_settings_event(App *a,SDL_Event *e) {
     if (e->key.key==SDLK_ESCAPE) design_dialog_close(a);
     else if (e->key.key==SDLK_RETURN || e->key.key==SDLK_KP_ENTER) {
       if(a->modal==ED_MODAL_TITLE)title_accept(a);else if(a->modal==ED_MODAL_AUTOSAVE)autosave_accept(a);else recovery_location_accept(a);
-    } else if(e->key.key==SDLK_TAB && a->modal!=ED_MODAL_TITLE) {
-      if(a->modal==ED_MODAL_AUTOSAVE)a->autosave_draft_enabled=!a->autosave_draft_enabled;
-      else a->recovery_same_draft=!a->recovery_same_draft;
-      design_input_state(a);
     } else if(!design_field_enabled(a))return true;
     else if (ctrl && e->key.key==SDLK_A) { a->design_replace=true;a->design_caret=length; }
     else if (ctrl && e->key.key==SDLK_V) {
@@ -220,6 +216,8 @@ static void draw_design_settings(App *a) {
   if(editing_title)text(a,x+24,y+62,"Title (optional, 0-72 printable ASCII characters)");
   else if(frequency){text(a,x+24,y+62,"Automatic recovery");text(a,x+w-160,y+62,"Minutes (5-30)");}
   else text(a,x+24,y+62,a->recovery_same_draft?"[x] Same location as original file":"[ ] Same location as original file");
+  if(!editing_title&&!frequency)
+    child_control(a,x+24,y+54,w-48,30,false);
   float fx=x+24,fy=y+88,fw=w-48;
   if(frequency){fx=x+w-104;fw=64;button(a,x+24,y+88,80,"On",a->autosave_draft_enabled);button(a,x+116,y+88,80,"Off",!a->autosave_draft_enabled);}
   if(!editing_title&&!frequency){fy=y+102;fw=w-104;}
@@ -228,11 +226,13 @@ static void draw_design_settings(App *a) {
   size_t offset=design_field_offset(a,fw);char shown[ED_PATH_MAX];
   snprintf(shown,sizeof shown,"%.*s",(int)((fw-24)/8),design_field(a)+offset);
   text(a,fx+12,fy+12,shown);
+  if(enabled)child_control(a,fx,fy,fw,34,true);
   if(enabled)fill(a,fx+12+8*(a->design_caret-offset),fy+6,2,20,110,245,206);
   if(!editing_title&&!frequency) {
     float bx=x+w-64;fill(a,bx,y+102,40,34,enabled?13:55,40,55);
     border(a,bx+9,y+114,23,13,enabled?69:85,enabled?217:85,enabled?167:85);
     fill(a,bx+9,y+110,10,4,enabled?69:85,enabled?217:85,enabled?167:85);
+    if(enabled)child_control(a,bx,y+102,40,34,false);
     text(a,x+24,y+146,"Unnamed designs use the app data folder until saved.");
   }
   button(a,x+w-232,y+166,96,"OK",false);button(a,x+w-120,y+166,96,"Cancel",false);

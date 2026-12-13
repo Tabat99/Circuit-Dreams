@@ -69,6 +69,13 @@ typedef struct {
   unsigned invaders_word, invaders_release;
   Uint64 invaders_deadline, invaders_last;
   int about_page, about_scroll;
+  int child_owner, child_page, child_focus;
+  unsigned child_count;
+  bool child_collecting, child_activating;
+  struct {
+    SDL_FRect bounds;
+    bool field, dismiss;
+  } child_controls[256];
   SDL_Texture *about_cat_texture;
   Uint64 about_cat_started;
   unsigned about_cat_frame;
@@ -135,6 +142,7 @@ typedef struct {
   int increment_node;
   int64_t increment_steps;
   SDL_Event increment_deferred;
+  unsigned increment_choice;
   unsigned char *history_data, *undo[ED_HISTORY], *redo[ED_HISTORY];
   EdLimits pending_limits;
   char limit_draft[2][5], limit_error[96];
@@ -383,10 +391,20 @@ static void speed_key(App *a, SDL_Keycode key, bool ctrl) {
     speed_apply_text(a);
   }
 }
+/* The transformer properties can observe the running simulation. */
+static bool transformer_window(const App *a) {
+  return a->modal == ED_MODAL_AC && a->selected >= 0 &&
+         (unsigned)a->selected < a->doc.nodes &&
+         a->doc.node[a->selected].type == CD_TRANSFORMER;
+}
+/* Keep hit testing and the designator strip aligned with the AC dialog. */
+static float ac_window_height(const App *a) {
+  return transformer_window(a) ? 500 : 440;
+}
 /* Paused windows sleep until input or scheduled UI activity. */
 static bool simulation_active(const App *a) {
   return !a->invaders.active && !a->splash_visible && a->running && a->doc.nodes && !a->help &&
-         (!a->modal || a->modal == ED_MODAL_SECTION || a->modal == 16 || a->modal == 14 || a->modal == 12 ||
+         (!a->modal || transformer_window(a) || a->modal == ED_MODAL_SECTION || a->modal == 16 || a->modal == 14 || a->modal == 12 ||
           a->modal == 6 || a->modal == 7 || a->modal == 18 || a->modal == 20 ||
           a->modal == 21 || (a->modal >= 27 && a->modal <= 32) ||
           (a->modal == 3 && a->selected >= 0 &&
@@ -1903,6 +1921,23 @@ static void title(App *a, float x, float y, const char *s) {
   text(a, x / 2, y / 2, s);
   SDL_SetRenderScale(a->renderer, a->pixel_scale, a->pixel_scale);
 }
+/* Register a visible child-window control and draw its keyboard focus. */
+static void child_control(App *a, float x, float y, float w, float h,
+                          bool field) {
+  if (!a->child_collecting || a->child_count == SDL_arraysize(a->child_controls) ||
+      w <= 0 || h <= 0 || x + w / 2 < 0 || x + w / 2 >= WIDTH ||
+      y + h / 2 < 0 || y + h / 2 >= HEIGHT)
+    return;
+  unsigned index = a->child_count++;
+  a->child_controls[index].bounds = (SDL_FRect){x, y, w, h};
+  a->child_controls[index].field = field;
+  a->child_controls[index].dismiss = false;
+  if ((int)index == a->child_focus) {
+    border(a, x, y, w, h, 255, 225, 137);
+    if (w > 4 && h > 4)
+      border(a, x + 1, y + 1, w - 2, h - 2, 255, 225, 137);
+  }
+}
 /* Draw a toolbar or dialog button with its selected state. */
 static void button(App *a, float x, float y, float w, const char *label,
                    bool active) {
@@ -1920,6 +1955,21 @@ static void button(App *a, float x, float y, float w, const char *label,
   border(a, x, y, w, 28, active ? 68 : 63, active ? 208 : 79,
          active ? 185 : 100);
   text(a, x + 9, y + 10, label);
+  unsigned count = a->child_count;
+  child_control(a, x, y, w, 28, false);
+  if (a->child_count > count)
+    a->child_controls[count].dismiss =
+        !strcmp(label, "Close") || !strcmp(label, "Back");
+}
+
+/* Reuse the button appearance for editable fields. */
+static void child_field(App *a, float x, float y, float w, const char *value,
+                        bool active) {
+  bool collecting = a->child_collecting;
+  a->child_collecting = false;
+  button(a, x, y, w, value, active);
+  a->child_collecting = collecting;
+  child_control(a, x, y, w, 28, true);
 }
 /* I/O is descriptive text in built-in pin captions, not an active-LOW O. */
 static const char *pin_markup(const char *source,bool enabled,char out[128]) {
@@ -3015,7 +3065,7 @@ static void increment_message(App *a) {
   EdNode *n = &a->doc.node[a->increment_node];
   if (n->type == CD_POTENTIOMETER) {
     snprintf(message, sizeof message,
-             "PREVIEW wiper %.2f%% (original %.2f%%) | step 1%% | Enter: set  Home: restore",
+             "Space: apply | Home: restore | Wiper preview %.2f%% (original %.2f%%) | step 1%%",
              n->pot_position * 100,
              a->increment_before.node[a->increment_node].pot_position * 100);
     notice(a, message);
@@ -3025,7 +3075,7 @@ static void increment_message(App *a) {
   ed_format_value(n->type, a->increment_before.node[a->increment_node].rate,
                   original, sizeof original);
   snprintf(message, sizeof message,
-           "PREVIEW %s (original %s) | step 1%s | Enter: set  Home: restore",
+           "Space: apply | Home: restore | Preview %s (original %s) | step 1%s",
            current, original, value_units[n->increment_unit]);
   notice(a, message);
 }
@@ -3123,7 +3173,7 @@ static void increment_set(App *a) {
   checkpoint(a, &a->increment_before);
   a->increment_active = false;
   a->increment_steps = 0;
-  notice(a, "Adjusted value set; Enter again to open properties");
+  notice(a, "Adjusted value set; Enter opens properties");
 }
 /* Apply a property adjustment to the active selection. */
 static void change_property(App *a, int which, int delta) {
@@ -4326,7 +4376,7 @@ static void draw_note_window(App *a) {
   border(a, x, y, w, h, 69, 192, 167);
   text(a, x + 24, y + 24, header ? "PIN HEADER NOTES" : "NOTE BLOCK");
   text(a, x + 24, y + 50,
-       "One line per field. Tab/Enter: next line. Ctrl+Enter: apply.");
+       "Tab: move focus. Enter in a field: next line. Ctrl+Enter: apply.");
   for (unsigned row = 0; row < note_rows(a); row++) {
     char label[24];
     snprintf(label, sizeof label, header ? "Pin %u" : "Line %u", row + 1);
@@ -4344,7 +4394,7 @@ static void draw_note_window(App *a) {
     }
     char b[ED_NOTE_BYTES + 1];
     snprintf(b, sizeof b, "%.*s", (int)(end - start), s + start);
-    button(a, x + 80, y + 74 + 32 * row, w - 104, b, row == a->note_line);
+    child_field(a, x + 80, y + 74 + 32 * row, w - 104, b, row == a->note_line);
     if (row == a->note_line && (SDL_GetTicks() / 500) % 2 == 0) {
       color(a, 240, 240, 240);
       unsigned caret_columns = 0;
@@ -4698,7 +4748,7 @@ static bool scope_event(App *a, SDL_Event *e) {
       SDL_StopTextInput(a->window);
     } else if (e->key.key == SDLK_SPACE && !a->scope_edit)
       action(a, 4);
-    else if (e->key.key == SDLK_RETURN) {
+    else if (e->key.key == SDLK_RETURN || e->key.key == SDLK_KP_ENTER) {
       if(a->scope_field)scope_scale_apply(a,true);else scope_apply(a, info.mode, info.falling, info.span);
     } else if(e->key.key==SDLK_TAB)scope_focus_field(a,(a->scope_field+1)%3);
     else if (e->key.key == SDLK_BACKSPACE && a->scope_edit && *a->input) {
@@ -4899,7 +4949,7 @@ static void draw_timing_window(App *a) {
     snprintf(line, sizeof line, "FROM line voltage: floating / unavailable");
   text(a, x + 24, y + 136, line);
   button(a, x + 24, y + 168, 144, "Auto supply", !a->timing_manual);
-  button(a, x + 184, y + 168, 144, "Override V",
+  child_field(a, x + 184, y + 168, 144, "Override V",
          a->timing_manual || a->timing_edit);
   EdTimingResult *r = &a->timing_result;
   if (a->timing_edit)
@@ -5474,7 +5524,10 @@ static void draw_bjt_window(App *a) {
   text(a, x + w / 2 - 4 * strlen(line), y + 74, line);
   snprintf(line, sizeof line, "Nominal gain (hFE):");
   text(a, x + 20, y + 122, line);
-  button(a, x + 224, y + 112, 90, a->bjt_beta, a->bjt_edit);
+  if (bjt_generic(a))
+    child_field(a, x + 224, y + 112, 90, a->bjt_beta, a->bjt_edit);
+  else
+    text(a, x + 233, y + 122, a->bjt_beta);
   if (a->bjt_edit && (SDL_GetTicks() / 500) % 2 == 0) {
     float cx = x + 233 + 8 * strlen(a->bjt_beta);
     color(a, 240, 240, 240);
@@ -6587,6 +6640,114 @@ static bool rail_delete_event(App *a, SDL_Event *e) {
 
 #include "palette_search.h"
 /* Route an SDL event to the active dialog, tool, or canvas handler. */
+/* Identify the child window that owns keyboard navigation. */
+static int child_window(const App *a) {
+  if (a->modal)
+    return a->modal;
+  if (a->help)
+    return -1;
+  if (a->analyser_open)
+    return -2;
+  return 0;
+}
+
+/* Distinguish pages whose visible controls can be replaced. */
+static int child_window_page(const App *a, int owner) {
+  switch (owner) {
+  case -1: return a->help_tab;
+  case 24: return a->check_scroll;
+  case 12: return a->about_page;
+  case 25: return a->example_page;
+  default: return 0;
+  }
+}
+
+/* These windows already manage their own highlighted control. */
+static bool child_uses_local_focus(const App *a) {
+  return a->modal == 14 || a->modal == 26 ||
+         (a->modal == 16 && a->note_paste_menu);
+}
+
+static void event(App *a, SDL_Event *e);
+
+/* Route keyboard button activation through the same hit tests as a click. */
+static void child_activate(App *a, const SDL_Event *key, int index) {
+  SDL_FRect control = a->child_controls[index].bounds;
+  SDL_Event pointer = {0};
+  pointer.type = SDL_EVENT_MOUSE_BUTTON_DOWN;
+  pointer.button.windowID = key->key.windowID;
+  pointer.button.button = SDL_BUTTON_LEFT;
+  pointer.button.down = true;
+  pointer.button.clicks = 1;
+  pointer.button.x = control.x + control.w / 2;
+  pointer.button.y = control.y + control.h / 2;
+  float mx = a->mx, my = a->my;
+  a->child_activating = true;
+  event(a, &pointer);
+  pointer.type = SDL_EVENT_MOUSE_BUTTON_UP;
+  pointer.button.down = false;
+  /* Text fields can start selection on mouse-down. Finish only if still open. */
+  if (a->child_owner == 16 && a->block_drag &&
+      a->child_controls[index].field && child_window(a) == a->child_owner)
+    event(a, &pointer);
+  a->child_activating = false;
+  a->mx = mx;
+  a->my = my;
+  a->child_focus = child_window(a) == a->child_owner &&
+                           child_window_page(a, a->child_owner) == a->child_page
+                       ? index : -1;
+  if (a->child_focus < 0)
+    a->child_count = 0;
+}
+
+/* Handle child-window traversal before any canvas shortcuts. */
+static bool child_keys(App *a, SDL_Event *e) {
+  if (a->child_activating)
+    return false;
+  if (e->type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
+      e->type == SDL_EVENT_MOUSE_WHEEL) {
+    a->child_focus = -1;
+    a->child_count = 0;
+    return false;
+  }
+  if (a->dialog_pending || a->file_menu || a->speed_edit)
+    return false;
+  int owner = child_window(a);
+  if (!owner || owner != a->child_owner ||
+      child_window_page(a, owner) != a->child_page || !a->child_count)
+    return false;
+  int focus = a->child_focus;
+  int count = (int)a->child_count;
+  if (e->type == SDL_EVENT_TEXT_INPUT)
+    return focus >= 0 && focus < count && !a->child_controls[focus].field;
+  if (e->type != SDL_EVENT_KEY_DOWN || child_uses_local_focus(a))
+    return false;
+  SDL_Keycode key = e->key.key;
+  SDL_Keymod mod = e->key.mod;
+  if (mod & (SDL_KMOD_CTRL | SDL_KMOD_ALT | SDL_KMOD_GUI))
+    return false;
+  if (key == SDLK_TAB) {
+    focus = (mod & SDL_KMOD_SHIFT)
+                ? (focus <= 0 ? count - 1 : focus - 1)
+                : (focus + 1) % count;
+    if (a->child_controls[focus].field)
+      child_activate(a, e, focus);
+    else
+      a->child_focus = focus;
+    return true;
+  }
+  if (key == SDLK_RETURN || key == SDLK_KP_ENTER) {
+    if (focus < 0 && count == 1 && a->child_controls[0].dismiss)
+      focus = 0;
+    if (focus >= 0 && focus < count && !a->child_controls[focus].field) {
+      if (!e->key.repeat)
+        child_activate(a, e, focus);
+      return true;
+    }
+  }
+  return false;
+}
+
 static void event(App *a, SDL_Event *e) {
   if(e->type==SDL_EVENT_MOUSE_MOTION){a->mx=e->motion.x;a->my=e->motion.y;}
   if(e->type==SDL_EVENT_MOUSE_BUTTON_DOWN||e->type==SDL_EVENT_MOUSE_BUTTON_UP){a->mx=e->button.x;a->my=e->button.y;}
@@ -6600,7 +6761,7 @@ static void event(App *a, SDL_Event *e) {
     change_ui_scale(a, DEFAULT_UI_SCALE);
     return;
   }
-  if (palette_search_event(a,e)) return;
+  if (!a->child_activating && palette_search_event(a,e)) return;
   if (invaders_event(a,e)) return;
   if (a->splash_visible) {
     /* Consume a complete gesture, including repeats/text and release. An up
@@ -6634,6 +6795,7 @@ static void event(App *a, SDL_Event *e) {
         return;
     }
   }
+  if (child_keys(a, e)) return;
   if (limits_event(a, e)) return;
   if (overbar_event(a,e)) return;
   if (rail_delete_event(a, e)) return;
@@ -6778,6 +6940,8 @@ static void event(App *a, SDL_Event *e) {
     a->speed_drag = false;
     SDL_CaptureMouse(false);
     update_view(a);
+    a->child_count = 0;
+    a->child_focus = -1;
     return;
   }
   if(file_dialog_event&&e->type==file_dialog_event&&e->user.code==40){
@@ -7087,9 +7251,10 @@ static void event(App *a, SDL_Event *e) {
         open_rate(a);
     } else if (k == SDLK_V)
       open_clock_voltage(a);
-    else if (k == SDLK_SPACE)
-      action(a, 4);
-    else if (k == SDLK_F1)
+    else if (k == SDLK_SPACE) {
+      if (!e->key.repeat)
+        action(a, 4);
+    } else if (k == SDLK_F1)
       a->help = true;
     else if (k == SDLK_F2)
       load_defaults(a);
@@ -7589,7 +7754,7 @@ static void draw_scope_window(App *a) {
     button(a, x + 20 + 100 * k, y + 56, 92, modes[k],
            info.mode == (cd_scope_mode)k);
   text(a, x + 20, y + 92, "Trigger voltage (V)");
-  button(a, x + 20, y + 108, 160, scope_field_text(a,0), a->scope_edit&&a->scope_field==0);
+  child_field(a, x + 20, y + 108, 160, scope_field_text(a,0), a->scope_edit&&a->scope_field==0);
   if (a->scope_edit && a->scope_field==0 && (SDL_GetTicks() / 500) % 2 == 0) {
     color(a, 240, 240, 240);
     float cx = x + 28 + 8 * strlen(a->input);
@@ -7615,8 +7780,8 @@ static void draw_scope_window(App *a) {
   text(a,x+20,y+246,"Vertical scale");text(a,x+204,y+246,"Volts/div");text(a,x+340,y+246,"Centre (V)");
   button(a,x+20,y+264,80,"Auto",!node->scope_manual);
   button(a,x+108,y+264,80,"Manual",node->scope_manual);
-  button(a,x+204,y+264,120,scope_field_text(a,1),a->scope_edit&&a->scope_field==1);
-  button(a,x+340,y+264,120,scope_field_text(a,2),a->scope_edit&&a->scope_field==2);
+  child_field(a, x + 204, y + 264, 120, scope_field_text(a,1),a->scope_edit&&a->scope_field==1);
+  child_field(a, x + 340, y + 264, 120, scope_field_text(a,2),a->scope_edit&&a->scope_field==2);
   button(a,x+480,y+264,100,"Apply scale",false);
   text(a,x+20,y+306,"Four vertical divisions. Manual scale clips out-of-range values.");
   snprintf(b, sizeof b,
@@ -7627,7 +7792,7 @@ static void draw_scope_window(App *a) {
     scope_plot(a, a->scope_node, x + 20, y + 356, w - 40, h - 406, true);
   else if(large)text(a,x+20,y+350,"Increase window height to view the trace.");
   text(a, x + 20, y + h - 24,
-       "Space: Run/Pause. Tab: field. Enter: apply field. Esc: close.");
+       "Space: Run/Pause. Tab: move focus. Enter in a field: apply. Esc: close.");
 }
 /* Draw the logic window. */
 static void draw_logic_window(App *a) {
@@ -7935,12 +8100,12 @@ static void draw_rail_window(App *a) {
   char b[128], name[48];
   if (n->rail_id) {
     text(a, x + 20, y + 52, "Rail label (letters, digits, + - _ .)");
-    button(a, x + 20, y + 68, w - 40, a->rail_text[0], a->rail_field == 0);
+    child_field(a, x + 20, y + 68, w - 40, a->rail_text[0], a->rail_field == 0);
     text(a, x + 20, y + 108,
          n->type == CD_POWER_MARKER ? "Voltage comes from the attached wire" : n->type == CD_PWR ? "Voltage (-20 to +20 V)"
                            : "Ground reference: 0 V");
     if (n->type == CD_PWR) {
-      button(a, x + 20, y + 124, w - 40, a->rail_text[1], a->rail_field == 1);
+      child_field(a, x + 20, y + 124, w - 40, a->rail_text[1], a->rail_field == 1);
       button(a, x + 20, y + 164, w - 40,
              a->rail_external ? "Externally fed net (voltage above is nominal)"
                               : "Ideal voltage source [click to change]",
@@ -8575,6 +8740,7 @@ static void draw_nodes(App *a, SDL_Rect clip) {
                py - (cd_dip_positions(n->type)       ? 12 * a->zoom
                      : cd_resistor_elements(n->type) ? 12 * a->zoom
                      : cd_header_pins(n->type)       ? 14 * a->zoom
+                     : n->type == CD_POTENTIOMETER   ? 16
                      : (n->type==CD_TRANSFORMER || n->type==CD_AC_SOURCE || n->type==CD_SCOPE || is_logic_gate(n->type) || n->type == CD_MUX2 ||
                         n->type == CD_HCT573 || n->type == CD_DECODER138 || n->type == CD_DECODER42 || n->type == CD_COMPARATOR85 || n->type == CD_COMPARATOR684 || n->type == CD_COMPARATOR686 || n->type == CD_COMPARATOR688 || (n->type == CD_COUNTER16X || n->type == CD_COUNTER19X))
                          ? 12
@@ -9722,7 +9888,7 @@ static void render(App *a) {
           snprintf(line, sizeof line, "Increment: OFF");
         text(a, RIGHT + 24, 384, line);
         text(a, RIGHT + 24, 404,
-             a->increment_active ? "PREVIEW: Enter / Home"
+             a->increment_active ? "PREVIEW: Space / Home"
                                  : "Shift: 10  Ctrl: 100");
       }
       if (n->type == CD_UNUSED7 || is_switch(n->type) || n->type == CD_LATCH ||
@@ -9906,9 +10072,18 @@ static void render(App *a) {
     snprintf(line, sizeof line, "t=%.3gs Actual %.2fx%s", a->elapsed,
              a->actual_speed, a->actual_speed < a->speed * .9 ? " LIMIT" : "");
   text(a, WIDTH - 350, BOTTOM + 14, line);
+  int owner = child_window(a), page = child_window_page(a, owner);
+  if (owner != a->child_owner || page != a->child_page)
+    a->child_focus = -1;
+  a->child_owner = owner;
+  a->child_page = page;
+  a->child_count = 0;
+  a->child_collecting = owner == -1;
   if (a->help)
     draw_help(a);
+  a->child_collecting = owner == -2;
   analyser_draw(a);
+  a->child_collecting = a->modal != 0;
   if(bu_form_active(a)) {
     draw_bus_form(a);
   } else if(a->modal==ED_MODAL_TITLE || a->modal==ED_MODAL_AUTOSAVE || a->modal==ED_MODAL_RECOVERY_LOCATION) {
@@ -9951,23 +10126,28 @@ static void render(App *a) {
     text(a, x + 20, y + 24, "UNSAVED CIRCUIT");
     text(a, x + 20, y + 62, "This circuit has unsaved changes. Discard them?");
     button(a, x + 20, y + 104, 168, "Discard changes", false);
-    button(a, x + w - 132, y + 104, 112, "Cancel", true);
-    text(a, x + 20, y + 152, "Y / D: discard   Enter / Escape: cancel");
+    button(a, x + w - 132, y + 104, 112, "Cancel", a->child_focus < 0);
+    text(a, x + 20, y + 152, "Tab: choose   Enter: confirm   Escape: cancel");
   } else if (a->modal == 16) {
     draw_note_window(a);
   } else if (a->modal == 15) {
     draw_header_window(a);
   } else if (a->modal == 14) {
-    float w = fminf(600, WIDTH - 24), x = (WIDTH - w) / 2,
-          y = (HEIGHT - 200) / 2;
-    fill(a, x, y, w, 200, 27, 40, 55);
-    border(a, x, y, w, 200, 69, 192, 167);
-    text(a, x + 20, y + 24, "Discard the unaccepted value change?");
-    text(a, x + 20, y + 56, "Yes restores the original value and continues.");
-    text(a, x + 20, y + 80, "Cancel keeps the preview and selection.");
-    button(a, x + w / 2 - 112, y + 116, 96, "Yes", false);
-    button(a, x + w / 2 + 16, y + 116, 96, "Cancel", true);
-    text(a, x + 20, y + 166, "Y: discard   Esc / Enter: cancel");
+    float x, y, w;
+    increment_box(a, &x, &y, &w);
+    fill(a, x, y, w, 252, 27, 40, 55);
+    border(a, x, y, w, 252, 69, 192, 167);
+    text(a, x + 20, y + 24, "Apply the previewed value?");
+    text(a, x + 20, y + 56, "Apply keeps the new value. Discard restores the original.");
+    text(a, x + 20, y + 80, "Both continue with the action you just tried.");
+    text(a, x + 20, y + 104, "Keep adjusting stays with the current preview.");
+    static const char *const labels[] = {
+        "Apply & continue", "Discard & continue", "Keep adjusting"};
+    for (unsigned choice = 0; choice < INCREMENT_CHOICES; choice++)
+      button(a, increment_button_x(x, w, choice), y + 144, increment_button_width(w),
+             labels[choice], a->increment_choice == choice);
+    text(a, x + 20, y + 188, "Tab / arrows: focus   Enter: activate   Space: apply");
+    text(a, x + 20, y + 212, "Esc: keep adjusting   Home restores the value while adjusting.");
   } else if (a->modal == 13) {
     draw_bjt_window(a);
   } else if (a->modal == 12) {
@@ -10002,6 +10182,7 @@ static void render(App *a) {
       fill(a, x, dy + 224, 144, 32, active ? 35 : 13, active ? 88 : 23,
            active ? 100 : 33);
       border(a, x, dy + 224, 144, 32, 69, active ? 217 : 100, 167);
+      child_control(a, x, dy + 224, 144, 32, true);
       const char *value = active ? a->input : a->led_text[field];
       text(a, x + 12, dy + 236, value);
       if (active && (SDL_GetTicks() / 500) % 2 == 0)
@@ -10009,7 +10190,7 @@ static void render(App *a) {
     }
     button(a, dx + 400, dy + 224, 120, "Apply", false);
     button(a, dx + 400, dy + 264, 120, "Cancel", false);
-    text(a, dx + 24, dy + 282, "Tab: field / colour / model");
+    text(a, dx + 24, dy + 282, "Tab: move focus");
     text(a, dx + 24, dy + 306,
          "Enter applies. Escape cancels. F2 reloads config.");
     snprintf(line, sizeof line, "%.*s", 64, a->message);
@@ -10046,6 +10227,7 @@ static void render(App *a) {
     char shown[ED_PATH_MAX];
     snprintf(shown, sizeof shown, "%.*s", (int)visible, a->input + offset);
     text(a, dx + 38, dy + 112, shown);
+    child_control(a, dx + 26, dy + 98, field_w, 36, true);
     if (power_value(a))
       text(a, dx + 150, dy + 112, "V");
     if (!a->unit_focus && (SDL_GetTicks() / 500) % 2 == 0)
@@ -10061,6 +10243,7 @@ static void render(App *a) {
              active ? 100 : 33);
         border(a, ux, dy + 98, 46, 36, 69, active ? 217 : 100, 167);
         text(a, ux + 8, dy + 112, value_units[first + u]);
+        child_control(a, ux, dy + 98, 46, 36, false);
       }
     }
     bool passive_value = a->modal == 3 && a->selected >= 0 &&
@@ -10076,22 +10259,29 @@ static void render(App *a) {
            ed_increment_supported(a->doc.node[a->selected].type)
                ? "Increment keys enabled by type config"
                : "Increment keys disabled by type config");
-      text(a, dx + 26, dy + 192, "Enter: apply  Esc: cancel  Tab: unit");
+      text(a, dx + 26, dy + 192, "Enter: apply  Esc: cancel  Tab: move focus");
     } else if (frequency_value(a)) {
       button(a, dx + 26, dy + 150, 88, "Apply", false);
       button(a, dx + 128, dy + 150, 88, "Cancel", false);
-      text(a, dx + 26, dy + 190, "Enter: apply  Esc: cancel  Tab: unit");
+      text(a, dx + 26, dy + 190, "Enter: apply  Esc: cancel  Tab: move focus");
     } else
       text(a, dx + 26, dy + 158,
            power_value(a)
                ? "Enter: apply   Esc: cancel"
-               : "Enter: confirm   Escape: cancel   Tab: value / unit");
+               : "Enter: confirm   Escape: cancel   Tab: move focus");
     char message[256];
     snprintf(message, sizeof message, "%.*s", (int)(dw - 52) / 8, a->message);
     text(a, dx + 26, dy + ((frequency_value(a) || passive_value) ? 216 : 194),
          message);
   }
   draw_designator_property(a);
+  a->child_collecting = false;
+  if (a->child_focus >= (int)a->child_count)
+    a->child_focus = -1;
+  if (a->child_focus < 0 && a->child_count == 1 && a->child_controls[0].dismiss) {
+    SDL_FRect b = a->child_controls[0].bounds;
+    border(a, b.x, b.y, b.w, b.h, 255, 225, 137);
+  }
   draw_power_hint(a);
   draw_file_menu(a);
   if (a->splash_visible)
@@ -10263,7 +10453,16 @@ int main(int argc, char **argv) {
       if (received) {
         do {
           SDL_ConvertEventToRenderCoordinates(a->renderer, &e);
+          int owner_before = child_window(a);
+          int page_before = child_window_page(a, owner_before);
+          int guide_scroll_before = a->help_scroll;
           event(a, &e);
+          if (owner_before != child_window(a) ||
+              page_before != child_window_page(a, owner_before) ||
+              (owner_before == -1 && guide_scroll_before != a->help_scroll)) {
+            a->child_count = 0;
+            a->child_focus = -1;
+          }
           dirty_frame = true;
         } while (SDL_PollEvent(&e));
       }
@@ -10276,6 +10475,7 @@ int main(int argc, char **argv) {
           ticks / 500 != blink_phase)
         dirty_frame = true;
       blink_phase = ticks / 500;
+      cd_transformer_monitor(a->runtime, transformer_window(a) ? a->selected : -1);
       active = simulation_active(a);
       Uint64 now = SDL_GetPerformanceCounter();
       invaders_tick(a,now);

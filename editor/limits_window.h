@@ -167,7 +167,7 @@ static void draw_limits_window(App *a) {
   for (unsigned i = 0; i < 2; i++) {
     float fx = x + LIMIT_FIELD_X, fy = y + 55 + 34 * i;
     bool focused = a->limit_field == i;
-    button(a, fx, fy, LIMIT_FIELD_WIDTH, "", focused);
+    child_field(a, fx, fy, LIMIT_FIELD_WIDTH, "", focused);
     if (focused && a->limit_replace)
       fill(a, fx + LIMIT_FIELD_INSET, fy + 5, 8 * strlen(a->limit_draft[i]),
            18, 38, 89, 105);

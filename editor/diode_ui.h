@@ -172,6 +172,7 @@ static void draw_diode_window(App *a) {
         fill(a, fx, fy + 18, 140, 28, 13, 23, 33);
         border(a, fx, fy + 18, 140, 28, 69, editable && a->diode_field == i ? 217 : 100, 167);
         text(a, fx + 8, fy + 28, a->diode_text[i]);
+        if (editable)child_control(a, fx, fy + 18, 140, 28, true);
         if (editable && a->diode_field == i && (SDL_GetTicks() / 500) % 2 == 0)
             fill(a, fx + 8 + 8 * strlen(a->diode_text[i]), fy + 24, 2, 16, 110, 245, 206);
     }
