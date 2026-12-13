@@ -1,0 +1,29 @@
+Circuit Dreams
+Copyright (C) 2026 mjd
+
+The original Circuit Dreams program is licensed under the GNU General Public
+License, version 3 or (at your option) any later version. See LICENSE.
+
+Additional attribution and origin terms under GPLv3 section 7(b) and 7(c)
+
+Original Circuit Dreams project by mjd. Under sections 7(b) and 7(c) of
+GPLv3, redistributors must preserve this attribution in the project's
+copyright notices and must not misrepresent the origin of the original
+work. Contributors may credit themselves for their own changes.
+
+These terms apply to the original Circuit Dreams material identified by
+a reference to this notice. Third-party material retains its own terms.
+
+Third-party material and separately licensed assets
+
+- SDL3 is distributed under the zlib license. See the upstream archive's
+  notices and assets/about/SDL3-LICENSE.txt.
+- The DejaVu Sans Mono font and its embedded atlas carry the font notices
+  in assets/fonts/LICENSE-DejaVu.txt.
+- The original VGM demos are dedicated under CC0 1.0. See
+  audio-examples/README.txt.
+- About cat artwork credit is mjd. See assets/about/README.txt.
+- Device datasheets and other externally sourced material retain their
+  original rights. This notice grants no redistribution rights in them.
+- Additional libraries included in binary distributions retain their
+  own licenses and notices.

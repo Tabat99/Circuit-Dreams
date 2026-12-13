@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-circuitdreams-design">
+    <icon name="application-x-circuitdreams-design"/>
+    <comment>Circuit Dreams circuit design</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.lg"/>
+  </mime-type>
+</mime-info>

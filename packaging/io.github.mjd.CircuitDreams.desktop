@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Circuit Dreams
+GenericName=Logic Circuit Editor
+Comment=Build and simulate logic and RC circuits
+Exec=circuit-dreams-editor %f
+Icon=io.github.mjd.CircuitDreams
+Terminal=false
+Categories=Education;Electronics;Engineering;
+Keywords=logic;circuit;gates;electronics;simulation;
+StartupNotify=true
+StartupWMClass=io.github.mjd.CircuitDreams
+MimeType=application/x-circuitdreams-design;
