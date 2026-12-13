@@ -2,6 +2,9 @@
 
 Circuit Dreams is a desktop schematic editor and mixed-signal simulator for experimenting with electronics. Build a circuit, apply power, and watch signals change as you adjust inputs. The built-in guide and worked examples introduce wiring, logic, analogue components, and measurement.
 
+<a href="CircuitDreams01.png"><img src="CircuitDreams01.png" alt="Main Circuit Dreams window" width="760"></a>
+
+
 ## What you can do
 
 - Draw schematics with power rails, named nets, multi-bit buses, and annotations. Save designs as `.lg` files.
