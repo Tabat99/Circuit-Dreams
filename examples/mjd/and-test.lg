@@ -1,0 +1,277 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 240.000 32.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 352.000 32.000
+node AND 6 0 1
+logic-device 2 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-latch 2 0 0 0 0
+logic-relative 2 0
+logic-nominal 2 5
+logic-path 2 0 10 10 -1 -1
+logic-path 2 1 10 10 -1 -1
+logic-path 2 2 10 10 -1 -1
+logic-path 2 3 10 10 -1 -1
+logic-path 2 4 10 10 -1 -1
+logic-path 2 5 10 10 -1 -1
+logic-path 2 6 10 10 -1 -1
+logic-path 2 7 10 10 -1 -1
+logic-path 2 8 10 10 -1 -1
+logic-path 2 9 10 10 -1 -1
+logic-path 2 10 10 10 -1 -1
+logic-path 2 11 10 10 -1 -1
+logic-path 2 12 10 10 -1 -1
+logic-path 2 13 10 10 -1 -1
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 544.000 288.000
+node RNET8 1 0 10000
+# editor-model 3 generic
+# editor-value-unit 3 1
+# editor-mirror 3 0
+# editor-rotation 3 1
+# editor-pos 3 384.000 208.000
+node GROUND_TAP 0 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 384.000 144.000
+node DIP8 8 0 15
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 160.000 288.000
+node SUPPLY_TAP 0 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 96.000 256.000
+node JUNCTION 1 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 112.000 332.000
+node JUNCTION 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 112.000 524.000
+node JUNCTION 1 0 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 112.000 492.000
+node JUNCTION 1 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 112.000 460.000
+node JUNCTION 1 0 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 112.000 428.000
+node JUNCTION 1 0 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 112.000 396.000
+node JUNCTION 1 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 112.000 364.000
+node JUNCTION 1 0 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 432.000 332.000
+node JUNCTION 1 0 1
+# editor-model 15 generic
+# editor-mirror 15 0
+# editor-rotation 15 0
+# editor-pos 15 416.000 364.000
+node JUNCTION 1 0 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 400.000 396.000
+node JUNCTION 1 0 1
+# editor-model 17 generic
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 384.000 428.000
+node LED2 1 0 0
+# editor-model 18 generic
+led-model 18 1.8 0.01 20
+# editor-mirror 18 0
+# editor-rotation 18 0
+# editor-pos 18 784.000 336.000
+node RESISTOR 1 0 1200
+# editor-model 19 generic
+# editor-value-unit 19 1
+# editor-mirror 19 0
+# editor-rotation 19 0
+# editor-pos 19 656.000 336.000
+node GROUND_TAP 0 0 1
+# editor-model 20 generic
+# editor-mirror 20 0
+# editor-rotation 20 0
+# editor-pos 20 896.000 416.000
+node OR 6 0 1
+logic-device 21 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-latch 21 0 0 0 0
+logic-relative 21 0
+logic-nominal 21 5
+logic-path 21 0 10 10 -1 -1
+logic-path 21 1 10 10 -1 -1
+logic-path 21 2 10 10 -1 -1
+logic-path 21 3 10 10 -1 -1
+logic-path 21 4 10 10 -1 -1
+logic-path 21 5 10 10 -1 -1
+logic-path 21 6 10 10 -1 -1
+logic-path 21 7 10 10 -1 -1
+logic-path 21 8 10 10 -1 -1
+logic-path 21 9 10 10 -1 -1
+logic-path 21 10 10 10 -1 -1
+logic-path 21 11 10 10 -1 -1
+logic-path 21 12 10 10 -1 -1
+logic-path 21 13 10 10 -1 -1
+# editor-model 21 generic
+# editor-mirror 21 0
+# editor-rotation 21 0
+# editor-pos 21 544.000 432.000
+node JUNCTION 1 0 1
+# editor-model 22 generic
+# editor-mirror 22 0
+# editor-rotation 22 0
+# editor-pos 22 368.000 460.000
+node JUNCTION 1 0 1
+# editor-model 23 generic
+# editor-mirror 23 0
+# editor-rotation 23 0
+# editor-pos 23 352.000 492.000
+node JUNCTION 1 0 1
+# editor-model 24 generic
+# editor-mirror 24 0
+# editor-rotation 24 0
+# editor-pos 24 336.000 524.000
+node JUNCTION 1 0 1
+# editor-model 25 generic
+# editor-mirror 25 0
+# editor-rotation 25 0
+# editor-pos 25 320.000 556.000
+node LED2 1 0 0
+# editor-model 26 generic
+led-model 26 1.8 0.01 20
+# editor-mirror 26 0
+# editor-rotation 26 0
+# editor-pos 26 784.000 480.000
+node RESISTOR 1 0 1200
+# editor-model 27 generic
+# editor-value-unit 27 1
+# editor-mirror 27 0
+# editor-rotation 27 0
+# editor-pos 27 656.000 480.000
+node GROUND_TAP 0 0 1
+# editor-model 28 generic
+# editor-mirror 28 0
+# editor-rotation 28 0
+# editor-pos 28 896.000 560.000
+node JUNCTION 1 0 1
+# editor-model 29 generic
+# editor-mirror 29 0
+# editor-rotation 29 0
+# editor-pos 29 528.000 476.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GND
+# editor-rail-default 1
+rail-bind 2 1 2
+rail-bind 4 0 2
+rail-bind 6 1 0
+rail-bind 20 0 2
+rail-bind 21 1 2
+rail-bind 28 0 2
+rail-next 3
+wire 4 0 3 0
+# editor-wire-route 1 2 332
+wire 5 0 14 0
+# editor-wire-route 2 2 364
+wire 5 1 15 0
+# editor-wire-route 3 2 396
+wire 5 2 16 0
+# editor-wire-route 4 2 428
+wire 5 3 17 0
+# editor-wire-point 5 0 112 332
+join 5 0 0 7 0 0
+join 7 1 0 6 1 0
+# editor-wire-route 7 1 112
+wire 7 0 13 0
+# editor-wire-point 8 0 112 556
+wire 8 0 5 7
+join 5 0 6 8 0 0
+# editor-wire-route 10 1 112
+wire 9 0 8 0
+join 5 0 5 9 0 0
+# editor-wire-route 12 1 112
+wire 10 0 9 0
+join 5 0 4 10 0 0
+# editor-wire-route 14 1 112
+wire 11 0 10 0
+join 5 0 3 11 0 0
+# editor-wire-route 16 1 112
+wire 12 0 11 0
+join 5 0 2 12 0 0
+# editor-wire-route 18 1 112
+wire 13 0 12 0
+join 5 0 1 13 0 0
+# editor-wire-route 20 2 332
+wire 14 0 2 0
+wire 3 0 14 0
+# editor-wire-route 22 2 364
+wire 15 0 2 1
+# editor-wire-point 23 0 416 364
+wire 3 1 15 0
+# editor-wire-route 24 2 396
+wire 16 0 2 2
+wire 3 2 16 0
+# editor-wire-route 26 2 428
+wire 17 0 2 3
+wire 3 3 17 0
+wire 19 0 18 0
+join 19 0 0 2 1 0
+join 20 1 0 18 1 0
+join 21 0 0 29 0 0
+# editor-wire-route 32 2 492
+wire 5 5 23 0
+# editor-wire-route 33 2 524
+wire 5 6 24 0
+# editor-wire-route 34 2 556
+wire 5 7 25 0
+# editor-wire-route 35 2 460
+join 22 1 0 5 1 4
+wire 3 4 22 0
+# editor-wire-route 37 2 492
+wire 23 0 21 1
+wire 3 5 23 0
+# editor-wire-route 39 2 524
+wire 24 0 21 2
+wire 3 6 24 0
+# editor-wire-route 41 2 556
+wire 25 0 21 3
+wire 3 7 25 0
+wire 27 0 26 0
+join 28 1 0 26 1 0
+# editor-wire-point 45 0 528 460
+wire 22 0 29 0
+wire 21 0 27 0

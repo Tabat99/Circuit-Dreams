@@ -1,0 +1,97 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 0.000 256.000
+node CLOCK 3 0 10
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 192.000 0.000
+node MUX2 12 0 1
+logic-device 3 CD74HCT157 CD74HCT157 Texas_Instruments SCHS153C 4.5 5.5 0.80000000000000004 2
+logic-relative 3 0
+logic-nominal 3 5
+logic-path 3 0 12 12 -1 -1
+logic-path 3 1 12 12 -1 -1
+logic-path 3 2 12 12 -1 -1
+logic-path 3 3 12 12 -1 -1
+logic-path 3 4 12 12 -1 -1
+logic-path 3 5 12 12 -1 -1
+logic-path 3 6 12 12 -1 -1
+logic-path 3 7 12 12 -1 -1
+logic-path 3 8 15 15 -1 -1
+logic-path 3 9 12 12 -1 -1
+logic-path 3 10 10 10 -1 -1
+logic-path 3 11 10 10 -1 -1
+logic-path 3 12 10 10 -1 -1
+logic-path 3 13 10 10 -1 -1
+# editor-model 3 CD74HCT157
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 448.000 0.000
+node SCOPE 1 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 720.000 0.000
+node SUPPLY_TAP 0 0 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 128.000 -64.000
+node GROUND_TAP 0 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 352.000 256.000
+node SCOPE 1 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 720.000 160.000
+node SCOPE 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 720.000 320.000
+node SCOPE 1 0 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 720.000 480.000
+rail 0 1 +5V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-bind 3 1 2
+rail-bind 5 1 0
+rail-bind 6 0 2
+rail-next 3
+wire 5 0 2 0
+# editor-wire-point 1 0 416 -20
+wire 5 0 3 0
+wire 6 0 3 1
+wire 2 0 3 8
+wire 6 0 3 9
+# editor-wire-route 5 1 656
+wire 3 0 4 0
+wire 6 0 3 2
+wire 5 0 3 3
+# editor-wire-route 8 1 672
+wire 3 1 7 0
+wire 5 0 3 4
+wire 5 0 3 5
+# editor-wire-route 11 1 688
+wire 3 2 8 0
+wire 6 0 3 6
+wire 6 0 3 7
+# editor-wire-route 14 1 704
+wire 3 3 9 0

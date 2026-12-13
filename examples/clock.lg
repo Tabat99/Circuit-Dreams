@@ -1,0 +1,22 @@
+LG1
+node PWR 0 0 1.00
+node CLOCK 3 0 2.00
+node JK 3 0 1.00
+node SCOPE 1 0 1.00
+wire 0 0 1 0
+wire 1 0 2 0
+wire 0 0 2 1
+wire 0 0 2 2
+wire 2 0 3 0
+
+# Explicit ground return for the digital circuit.
+node RESISTOR 1 0 10000
+# editor-pos 4 720 256
+node GND 0 0 1
+# editor-pos 5 928 256
+wire 2 0 4 0
+join 4 1 0 5 1 0
+
+# Explicit CLOCK supply rails: EN=0, V+=1, GND=2.
+wire 0 0 1 1
+wire 5 0 1 2

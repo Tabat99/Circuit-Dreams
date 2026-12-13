@@ -1,0 +1,83 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 0.000 160.000
+node EEPROM1026 8 0 1
+eeprom 2 part 24LC1026
+eeprom 2 manufacturer Microchip
+eeprom 2 vmin 2.5
+eeprom 2 vmax 5.5
+eeprom 2 write_ms 3
+eeprom 2 max_hz 400000
+eeprom 2 low_hz 100000
+eeprom 2 taa_ns 900
+eeprom 2 low_taa_ns 3500
+# editor-model 2 24LC1026
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 480.000 64.000
+node DIP2 2 0 0
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 192.000 64.000
+node RESISTOR 1 0 4700
+# editor-model 4 generic
+# editor-value-unit 4 1
+# editor-mirror 4 0
+# editor-rotation 4 1
+# editor-pos 4 352.000 -128.000
+node RESISTOR 1 0 4700
+# editor-model 5 generic
+# editor-value-unit 5 1
+# editor-mirror 5 0
+# editor-rotation 5 1
+# editor-pos 5 416.000 -128.000
+node GROUND_TAP 0 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 96.000 80.000
+node SUPPLY_TAP 0 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 384.000 -240.000
+node NOTE 0 0 1
+# editor-note-align 8 0
+# editor-note-border 8 1
+# editor-note-size 8 1
+# editor-note-text 8 0 49324320454550524f4d20627573202d2032344c43313032360a44495020706f6c6520313a2053434c3b20706f6c6520323a205344412e204f4e2070756c6c73204c4f573b204f46462072656c656173657320484947482e0a426f7468206c69
+# editor-note-text 8 96 6e6573206e6565642074686520342e374b2070756c6c2d7570732e2041312f41322f5750206172652067726f756e6465642e0a416464726573732030783530203d2062616e6b20303b2030783531203d2062616e6b20312e2042797465732073
+# editor-note-text 8 192 746172742065726173656420284646292e0a446f75626c652d636c69636b2074686520454550524f4d20666f722061206c697665206d656d6f7279207669657765722e0a54686973206578616d706c6520737570706c696573206d616e75616c
+# editor-note-text 8 288 206f70656e2d647261696e20636f6e74616374732c206e6f7420616e206175746f6d61746963206d61737465722e0a53656520646f63732f4932435f454550524f4d2e6d6420666f7220746865206275732073657175656e63652e
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 128.000 416.000
+rail 0 1 +5V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-bind 6 0 2
+rail-bind 7 1 0
+rail-next 3
+wire 6 0 3 0
+wire 3 0 2 0
+wire 7 0 4 0
+wire 4 0 2 0
+wire 6 0 3 1
+wire 3 1 2 1
+wire 7 0 5 0
+wire 5 0 2 1
+wire 6 0 2 2
+wire 6 0 2 3
+wire 6 0 2 4

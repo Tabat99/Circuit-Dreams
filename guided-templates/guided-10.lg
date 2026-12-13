@@ -1,0 +1,205 @@
+LG1
+# circuit-title: D flip-flop frequency divider
+# guided-title: D flip-flop frequency divider
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 4420464c49502d464c4f50204449564944452042592054574f0a312e20436c69636b2052756e2e20546865206f7363696c6c61746f7220666565647320612032487a20636c6f636b20696e746f2074686520706f7369746976652d6564676520
+# editor-note-text 2 96 4420666c69702d666c6f702e0a322e20496e7665727465642051202851422920666565647320442e204561636820726973696e6720656467652073746f72657320746865206f70706f73697465206f66207468652070726576696f757320512e
+# editor-note-text 2 192 0a332e20436f6d706172652074686520434c4b20616e6420512073636f7065733a2051206d616b6573206f6e65206379636c6520666f722065766572792074776f20636c6f636b206379636c6573202831487a292e0a342e204368616e676520
+# editor-note-text 2 288 746865206f7363696c6c61746f7220746f2034487a3a2051206265636f6d65732032487a2e20416c6c6f77207468652073636f706520746f2061637175697265206379636c65732e0a352e20546865206d657465722073686f77732051277320
+# editor-note-text 2 384 70726573656e7420766f6c746167652e20506175736520667265657a657320612073746174653b20526573657420636c65617273207468652064656d6f2e0a362e2054686973206c6573736f6e2075736573206e6f6d696e616c2031306e7320
+# editor-note-text 2 480 636c6f636b2d746f2d512064656c61792c20356e7320736574757020616e6420326e7320686f6c642e0a54686520666565646261636b207769726520636f6e6e6563747320514220746f20443b205120616e642051422061726520636f6d706c
+# editor-note-text 2 576 656d656e74617279206f7574707574732e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 0.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 0.000 336.000
+node GROUND_TAP 0 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 912.000 384.000
+node CLOCK 3 0 2
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 80.000 352.000
+node JUNCTION 1 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 240.000 396.000
+node DFF 2 0 1
+flipflop 7 async_active_low 0
+flipflop 7 k_inverted 0
+flipflop 7 reject_both_async 0
+flipflop 7 vcc_min 4.5
+flipflop 7 vcc_max 5.5
+flipflop 7 vil_max 2.5
+flipflop 7 vih_min 2.5
+flipflop 7 clock_pulse_ns 0
+flipflop 7 async_pulse_ns 0
+flipflop 7 clock_q_ns 10
+flipflop 7 async_ns 0
+flipflop 7 setup_ns 5
+flipflop 7 hold_ns 2
+flipflop 7 recovery_ns 0
+flipflop 7 removal_ns 0
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 464.000 352.000
+node JUNCTION 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 336.000 396.000
+node SCOPE 1 0 1
+# editor-scope 9 0 2.5 0 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 256.000 496.000
+node SCOPE 1 0 1
+# editor-scope 10 0 2.5 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 736.000 496.000
+node VOLTMETER 1 0 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 768.000 352.000
+node JUNCTION 1 0 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 720.000 396.000
+node JUNCTION 1 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 928.000 396.000
+node NET_LABEL 1 0 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 48.000 352.000
+node NET_LABEL 1 0 1
+# editor-model 15 generic
+# editor-mirror 15 0
+# editor-rotation 15 0
+# editor-pos 15 896.000 352.000
+node NET_LABEL 1 0 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 240.000 352.000
+node NET_LABEL 1 0 1
+# editor-model 17 generic
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 624.000 352.000
+node NET_LABEL 1 0 1
+# editor-model 18 generic
+# editor-mirror 18 0
+# editor-rotation 18 0
+# editor-pos 18 624.000 384.000
+node JUNCTION 1 0 1
+# editor-model 19 generic
+# editor-mirror 19 0
+# editor-rotation 19 0
+# editor-pos 19 48.000 396.000
+node JUNCTION 1 0 1
+# editor-model 20 generic
+# editor-mirror 20 0
+# editor-rotation 20 0
+# editor-pos 20 896.000 396.000
+node JUNCTION 1 0 1
+# editor-model 21 generic
+# editor-mirror 21 0
+# editor-rotation 21 0
+# editor-pos 21 224.000 396.000
+node JUNCTION 1 0 1
+# editor-model 22 generic
+# editor-mirror 22 0
+# editor-rotation 22 0
+# editor-pos 22 704.000 396.000
+node JUNCTION 1 0 1
+# editor-model 23 generic
+# editor-mirror 23 0
+# editor-rotation 23 0
+# editor-pos 23 624.000 428.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 0
+rail-bind 4 0 2
+rail-bind 5 1 2
+rail-bind 7 1 2
+net-label 14 VCC
+# editor-net-tag 14 0
+net-label 15 GREF
+# editor-net-tag 15 0
+net-label 16 CLK
+# editor-net-tag 16 0
+net-label 17 Q
+# editor-net-tag 17 0
+net-label 18 QB
+# editor-net-tag 18 0
+rail-next 3
+# editor-wire-route 0 2 396
+wire 5 0 21 0
+join 7 0 0 8 0 0
+# editor-wire-route 2 2 395.999969
+join 11 0 0 12 0 0
+# editor-wire-route 3 2 396
+wire 11 0 20 0
+join 6 0 0 16 0 0
+join 6 0 0 8 0 0
+# editor-wire-route 6 2 396
+wire 3 0 19 0
+# editor-wire-route 7 2 396
+wire 19 0 5 0
+join 14 0 0 19 1 0
+wire 4 0 13 0
+# editor-wire-route 10 2 396
+wire 20 0 13 0
+join 15 0 0 20 1 0
+# editor-wire-route 12 2 396
+wire 21 0 6 0
+# editor-wire-route 13 2 396
+wire 22 0 12 0
+# editor-wire-point 14 0 720 540
+join 10 0 0 22 0 0
+# editor-wire-point 15 0 240 540
+join 9 0 0 21 0 0
+wire 7 1 23 0
+# editor-wire-point 17 0 640 428
+# editor-wire-point 17 1 640 524
+# editor-wire-point 17 2 432 524
+# editor-wire-point 17 3 432 428
+wire 23 0 7 1
+join 18 0 0 23 1 0
+wire 7 0 22 0

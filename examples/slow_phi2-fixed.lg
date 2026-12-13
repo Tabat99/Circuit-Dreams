@@ -1,0 +1,244 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 48.000 -0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 144.000 0.000
+node CLOCK 3 0 20
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 208.000 176.000
+node DFF 2 0 1
+flipflop 3 clock_q_ns 0
+flipflop 3 async_ns 0
+flipflop 3 setup_ns 0
+flipflop 3 hold_ns 0
+flipflop 3 recovery_ns 0
+flipflop 3 removal_ns 0
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 496.000 336.000
+node SUPPLY_TAP 0 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 144.000 128.000
+node JUNCTION 1 0 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 400.000 220.000
+node JUNCTION 1 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 432.000 316.000
+node JUNCTION 1 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 1056.000 220.000
+node JK 3 0 1
+flipflop 8 clock_q_ns 0
+flipflop 8 async_ns 0
+flipflop 8 setup_ns 0
+flipflop 8 hold_ns 0
+flipflop 8 recovery_ns 0
+flipflop 8 removal_ns 0
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 496.000 560.000
+node JK 3 0 1
+flipflop 9 clock_q_ns 0
+flipflop 9 async_ns 0
+flipflop 9 setup_ns 0
+flipflop 9 hold_ns 0
+flipflop 9 recovery_ns 0
+flipflop 9 removal_ns 0
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 496.000 800.000
+node JUNCTION 1 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 432.000 604.000
+node JUNCTION 1 0 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 448.000 876.000
+node JUNCTION 1 0 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 736.000 636.000
+node JUNCTION 1 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 304.000 668.000
+node SWITCH 1 1 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 192.000 624.000
+node RESISTOR 1 0 10000
+# editor-model 15 generic
+# editor-increment 15 0 0
+# editor-mirror 15 0
+# editor-rotation 15 1
+# editor-pos 15 304.000 528.000
+node JUNCTION 1 0 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 352.000 668.000
+node GROUND_TAP 0 0 1
+# editor-model 17 generic
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 128.000 704.000
+node SUPPLY_TAP 0 0 1
+# editor-model 18 generic
+# editor-mirror 18 0
+# editor-rotation 18 0
+# editor-pos 18 336.000 480.000
+node LED2 1 0 0
+# editor-model 19 generic
+led-model 19 1.8 0.01 20
+# editor-mirror 19 0
+# editor-rotation 19 0
+# editor-pos 19 1168.000 176.000
+node RESISTOR 1 0 1200
+# editor-model 20 generic
+# editor-increment 20 0 1
+# editor-mirror 20 0
+# editor-rotation 20 0
+# editor-pos 20 1056.000 176.000
+node GROUND_TAP 0 0 1
+# editor-model 21 generic
+# editor-mirror 21 0
+# editor-rotation 21 0
+# editor-pos 21 1264.000 208.000
+node SCOPE 1 0 1
+# editor-model 22 generic
+# editor-mirror 22 0
+# editor-rotation 22 0
+# editor-pos 22 864.000 48.000
+node JUNCTION 1 0 1
+# editor-model 23 generic
+# editor-mirror 23 0
+# editor-rotation 23 0
+# editor-pos 23 816.000 220.000
+node DFFA 4 0 1
+flipflop 24 clock_q_ns 0
+flipflop 24 async_ns 0
+flipflop 24 setup_ns 0
+flipflop 24 hold_ns 0
+flipflop 24 recovery_ns 0
+flipflop 24 removal_ns 0
+# editor-model 24 generic
+# editor-mirror 24 0
+# editor-rotation 24 0
+# editor-pos 24 496.000 112.000
+node JUNCTION 1 0 1
+# editor-model 25 generic
+# editor-mirror 25 0
+# editor-rotation 25 0
+# editor-pos 25 432.000 412.000
+node JUNCTION 1 0 1
+# editor-model 26 generic
+# editor-mirror 26 0
+# editor-rotation 26 0
+# editor-pos 26 816.000 156.000
+node SUPPLY_TAP 0 0 1
+# editor-model 27 generic
+# editor-mirror 27 0
+# editor-rotation 27 0
+# editor-pos 27 336.000 240.000
+rail 0 1 +5V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-bind 3 1 2
+rail-bind 4 1 0
+rail-bind 8 1 2
+rail-bind 9 1 2
+rail-bind 17 0 2
+rail-bind 18 1 0
+rail-bind 21 0 2
+rail-bind 24 1 2
+rail-bind 27 1 0
+rail-next 5
+# editor-wire-route 0 2 220
+wire 2 0 5 0
+# editor-wire-point 1 0 160 204
+# editor-wire-point 1 1 160 220
+wire 4 0 2 0
+# editor-wire-point 2 0 400 380
+join 3 0 0 5 0 0
+wire 6 0 25 0
+# editor-wire-point 4 0 432 603.999939
+join 8 0 0 10 0 0
+# editor-wire-point 5 0 432 508
+# editor-wire-point 5 1 736 508
+# editor-wire-point 5 2 736 380
+join 10 1 0 3 1 0
+# editor-wire-point 6 0 432 844
+join 9 0 0 10 0 0
+# editor-wire-point 7 0 447.999939 908
+# editor-wire-point 7 1 447.999939 876
+join 9 0 2 11 0 0
+wire 11 0 9 1
+# editor-wire-point 9 0 448 780
+join 11 1 0 12 1 0
+join 12 1 0 8 1 1
+# editor-wire-point 11 0 448 636
+# editor-wire-point 11 1 448 748
+# editor-wire-point 11 2 704 748
+# editor-wire-point 11 3 704 844
+join 8 0 1 9 1 0
+join 8 0 2 16 0 0
+join 16 1 0 13 1 0
+wire 15 0 16 0
+# editor-wire-point 15 0 144 668
+join 14 0 0 17 1 0
+wire 18 0 15 0
+join 20 0 0 7 0 0
+join 20 0 0 7 1 0
+join 19 0 0 20 1 0
+join 21 1 0 19 1 0
+join 23 1 0 7 1 0
+# editor-wire-point 22 0 816 92
+join 22 0 0 26 0 0
+# editor-wire-point 23 0 432 188
+wire 6 0 24 1
+# editor-wire-point 24 0 432 492
+# editor-wire-point 24 1 672 492
+# editor-wire-point 24 2 672 412
+join 25 1 0 3 1 1
+join 3 0 1 25 0 0
+# editor-wire-point 26 0 400 156
+join 24 0 0 5 0 0
+wire 26 0 23 0
+wire 24 0 26 0
+# editor-wire-point 29 0 464 220
+# editor-wire-point 29 1 464 316
+# editor-wire-point 29 2 768 316
+# editor-wire-point 29 3 768 604
+join 24 0 2 8 1 0
+# editor-wire-point 30 0 480 284
+# editor-wire-point 30 1 480 252
+wire 27 0 24 3
+join 14 1 0 13 1 0

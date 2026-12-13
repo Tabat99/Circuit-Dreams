@@ -1,0 +1,28 @@
+LG1
+node PWR 0 0 1
+node GND 0 0 1
+node SWITCH 1 0 1
+node SWITCH 1 0 1
+node AND 4 0 1
+node SCOPE 1 0 1
+node RESISTOR 1 0 10000
+node RESISTOR 1 0 10000
+wire 0 0 2 0
+wire 0 0 3 0
+wire 2 0 4 0
+wire 3 0 4 1
+wire 0 0 4 2
+wire 1 0 4 3
+wire 4 0 5 0
+wire 2 0 6 0
+join 6 1 0 1 1 0
+wire 3 0 7 0
+join 7 1 0 1 1 0
+# editor-pos 0 16 32
+# editor-pos 1 16 352
+# editor-pos 2 192 32
+# editor-pos 3 192 192
+# editor-pos 4 448 32
+# editor-pos 5 672 32
+# editor-pos 6 192 352
+# editor-pos 7 352 352

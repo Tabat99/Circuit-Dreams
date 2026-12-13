@@ -1,0 +1,185 @@
+LG1
+# circuit-title: LM358 and MCP6002 voltage followers
+# Layout comments are ignored by the CLI.
+# guided-title: LM358 and MCP6002 voltage followers
+node PWR 0 0 1
+# editor-overbars 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-overbars 1 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-overbars 2 1
+# editor-note-align 2 0
+# editor-note-border 2 1
+# editor-note-size 2 1
+# editor-note-text 2 0 54574f20564f4c5441474520464f4c4c4f57455253202d20425546464552494e47204120504f54454e54494f4d455445520a4120766f6c7461676520666f6c6c6f77657220636f7069657320616e20696e70757420766f6c7461676520776869
+# editor-note-text 2 96 6c6520737570706c79696e6720746865206c6f61642063757272656e7420697473656c662e0a54686520706f742066656564732065616368202b20696e7075742e2045616368206f7574707574206973207769726564206261636b20746f2069
+# editor-note-text 2 192 7473206f776e202d20696e7075743a2074686973206973206e6567617469766520666565646261636b2e0a312e20436c69636b2052756e2e20426f7468206f7574707574732073686f756c6420626520636c6f736520746f2074686520706f74
+# editor-note-text 2 288 277320696e697469616c20315620776970657220766f6c746167652e0a322e20446f75626c652d636c69636b2074686520706f7420616e64206368616e67652069747320776970657220706f736974696f6e2e20436f6d706172652074686520
+# editor-note-text 2 384 6f7574707574206d65746572732e0a332e2045616368206f75747075742064726976657320612031304b206c6f61642e2054686520706f7420646f6573206e6f74206469726563746c792064726976652074686f7365206c6f6164732e0a342e
+# editor-note-text 2 480 204c4d33353820776f726b73206e6561722047524f554e442c206275742069747320696e707574206d7573742073746179206174206c6561737420312e35562062656c6f77202b35562e0a352e204d435036303032206163636570747320696e
+# editor-note-text 2 576 70757473206e65617220626f7468207261696c733b206f75747075742068656164726f6f6d207374696c6c206c696d6974732069747320726573756c742e0a362e20446f75626c652d636c69636b206120747269616e676c6520746f2063686f
+# editor-note-text 2 672 6f7365204c4d3335382c204d4350363030322c204c4d333234206f7220544c30373220616e642061737369676e20737570706c6965732e0a372e20544c303732206e65656473206174206c6561737420375620737570706c7920616e6420696e
+# editor-note-text 2 768 70757473206174206c656173742033562061626f766520562d2e2049742077696c6c206e6f7420776f726b206f6e207468697320355620737570706c792e0a4561636820747269616e676c65206973206f6e6520616d706c6966696572207365
+# editor-note-text 2 864 6374696f6e2e2054726163652074686520776972656420666565646261636b206c6f6f70732e204d6f64656c7320696e636c7564652062616e6477696474682c20736c657720616e642063757272656e74206c696d6974732e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 320.000 -96.000
+node POTENTIOMETER 2 0 10000
+# editor-overbars 3 1
+# editor-designator 3 R1
+# editor-model 3 generic
+# editor-value-unit 3 1
+pot-position 3 0.80000000000000004
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 160.000 256.0
+node SUPPLY_TAP 0 0 1
+# editor-overbars 4 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 64.000 256.0
+node GROUND_TAP 0 0 1
+# editor-overbars 5 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 64.000 352.0
+node JUNCTION 1 0 1
+# editor-overbars 6 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 416.000 300.0
+node OPAMP_LM358 4 0 1
+# editor-overbars 7 1
+# editor-designator 7 IC1
+audio-config 7 0.14999999999999999 0 0 1 0
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 576.000 256.0
+node JUNCTION 1 0 1
+# editor-overbars 8 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 944.000 316.0
+node RESISTOR 1 0 10000
+# editor-overbars 9 1
+# editor-designator 9 R2
+# editor-model 9 generic
+# editor-value-unit 9 1
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 1056.000 256.0
+node GROUND_TAP 0 0 1
+# editor-overbars 10 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 1216.000 256.0
+node VOLTMETER 1 0 1
+# editor-overbars 11 1
+# editor-designator 11 M1
+meter-mode 11 0 0.10000000000000001
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 1056.000 384.0
+node GROUND_TAP 0 0 1
+# editor-overbars 12 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 1216.000 384.0
+node OPAMP_MCP6002 4 0 1
+# editor-overbars 13 1
+# editor-designator 13 IC2
+audio-config 13 0.14999999999999999 0 0 1 0
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 576.000 640.0
+node JUNCTION 1 0 1
+# editor-overbars 14 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 944.000 700.0
+node RESISTOR 1 0 10000
+# editor-overbars 15 1
+# editor-designator 15 R3
+# editor-model 15 generic
+# editor-value-unit 15 1
+# editor-mirror 15 0
+# editor-rotation 15 0
+# editor-pos 15 1056.000 640.0
+node GROUND_TAP 0 0 1
+# editor-overbars 16 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 1216.000 640.0
+node VOLTMETER 1 0 1
+# editor-overbars 17 1
+# editor-designator 17 M2
+meter-mode 17 0 0.10000000000000001
+# editor-model 17 generic
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 1056.000 768.0
+node GROUND_TAP 0 0 1
+# editor-overbars 18 1
+# editor-model 18 generic
+# editor-mirror 18 0
+# editor-rotation 18 0
+# editor-pos 18 1216.000 768.0
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 4 1 0
+rail-bind 5 0 2
+rail-bind 7 1 2
+rail-bind 10 0 2
+rail-bind 12 0 2
+rail-bind 13 1 2
+rail-bind 16 0 2
+rail-bind 18 0 2
+rail-next 3
+wire 4 0 3 0
+join 3 0 1 5 1 0
+wire 3 0 6 0
+wire 6 0 7 0
+wire 7 0 8 0
+# editor-wire-point 5 0 976 300.0
+# editor-wire-point 5 1 976 464.0
+# editor-wire-point 5 2 544 464.0
+# editor-wire-point 5 3 544 332.0
+wire 8 0 7 1
+wire 8 0 9 0
+join 9 1 0 10 1 0
+wire 8 0 11 0
+join 11 1 0 12 1 0
+wire 6 0 13 0
+wire 13 0 14 0
+# editor-wire-point 12 0 976 684.0
+# editor-wire-point 12 1 976 848.0
+# editor-wire-point 12 2 544 848.0
+# editor-wire-point 12 3 544 716.0
+wire 14 0 13 1
+wire 14 0 15 0
+join 15 1 0 16 1 0
+wire 14 0 17 0
+join 17 1 0 18 1 0

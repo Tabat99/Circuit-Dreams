@@ -1,0 +1,460 @@
+LG1
+# circuit-title: 138 decoder - active-low outputs
+# guided-title: 138 decoder - active-low outputs
+# Guided template: tidied layout; component parameters retained.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 313338204445434f444552202d204f4e45204143544956452d4c4f57204f55545055540a312e20436c69636b2052756e2e204c45442030206c69676874732062656361757365202f5930206973204c4f5720616e642073696e6b732063757272
+# editor-note-text 2 96 656e742e0a322e2044495020313d412c20323d422c20333d432e204f4e3d313b204f46463d30207468726f756768207468652031304b2070756c6c2d646f776e206e6574776f726b2e0a332e204120697320746865206c656173742d7369676e
+# editor-note-text 2 192 69666963616e74206269743a20413d312073656c65637473204c454420313b20423d312073656c65637473204c454420322e0a342e2044495020343d2f47324120616e6420353d2f473242206d757374206265204f46462e2044495020363d47
+# editor-note-text 2 288 31206d757374206265204f4e2e0a352e204368616e676520616e7920656e61626c6520746f2064697361626c653a20616c6c206f757470757473206265636f6d65204849474820616e6420616c6c204c45447320676f206f75742e0a362e2044
+# editor-note-text 2 384 495020372f382061726520756e757365642e2045616368204c454420686173206120314b2063757272656e742d6c696d6974696e67207265736973746f722e0a372e20446f75626c652d636c69636b20746865206465636f64657220746f2063
+# editor-note-text 2 480 686f6f736520534e3734484354313338206f7220534e37344c5331333820616e64207669657720697473207461626c652e0a57697265732063726f7373696e6720776974686f75742061206a756e6374696f6e20646f74206172652073657061
+# editor-note-text 2 576 72617465206e6574732e20504f5745522f47524f554e44206172652061737369676e6564206279206e616d652e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 0.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 16.000 512.000
+node DIP8 8 0 32
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 96.000 512.000
+node DECODER138 8 0 1
+logic-device 5 SN74HCT138 SN74HCT138 Texas_Instruments SCLS171F 4.5 5.5 0.80000000000000004 2
+logic-latch 5 0 0 0 0
+logic-relative 5 0
+logic-nominal 5 4.5
+logic-path 5 0 23 23 45 45
+logic-path 5 1 23 23 45 45
+logic-path 5 2 23 23 45 45
+logic-path 5 3 22 22 42 42
+logic-path 5 4 22 22 42 42
+logic-path 5 5 22 22 42 42
+logic-path 5 6 23 23 45 45
+logic-path 5 7 23 23 45 45
+logic-path 5 8 23 23 45 45
+logic-path 5 9 23 23 45 45
+logic-path 5 10 23 23 45 45
+logic-path 5 11 23 23 45 45
+logic-path 5 12 23 23 45 45
+logic-path 5 13 23 23 45 45
+logic-path 5 14 23 23 45 45
+logic-path 5 15 23 23 45 45
+logic-path 5 16 23 23 45 45
+logic-path 5 17 23 23 45 45
+logic-path 5 18 23 23 45 45
+logic-path 5 19 23 23 45 45
+logic-path 5 20 23 23 45 45
+logic-path 5 21 23 23 45 45
+logic-path 5 22 23 23 45 45
+logic-path 5 23 23 23 45 45
+logic-path 5 24 23 23 45 45
+logic-path 5 25 23 23 45 45
+logic-path 5 26 23 23 45 45
+logic-path 5 27 23 23 45 45
+logic-path 5 28 23 23 45 45
+logic-path 5 29 23 23 45 45
+# editor-model 5 SN74HCT138
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 768.000 512.000
+node RNET6 1 0 10000
+# editor-model 6 generic
+# editor-value-unit 6 1
+# editor-mirror 6 0
+# editor-rotation 6 1
+# editor-pos 6 432.000 384.000
+node GROUND_TAP 0 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 272.000 368.000
+node RESISTOR 1 0 1000
+# editor-model 8 generic
+# editor-value-unit 8 1
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 1200.000 512.000
+node LED2 1 0 0
+# editor-model 9 generic
+led-model 9 1.8 0.01 20
+# editor-mirror 9 1
+# editor-rotation 9 0
+# editor-pos 9 1376.000 512.000
+node SUPPLY_TAP 0 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 1536.000 512.000
+node RESISTOR 1 0 1000
+# editor-model 11 generic
+# editor-value-unit 11 1
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 1200.000 624.000
+node LED2 1 0 0
+# editor-model 12 generic
+led-model 12 1.8 0.01 20
+# editor-mirror 12 1
+# editor-rotation 12 0
+# editor-pos 12 1376.000 624.000
+node SUPPLY_TAP 0 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 1536.000 624.000
+node RESISTOR 1 0 1000
+# editor-model 14 generic
+# editor-value-unit 14 1
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 1200.000 736.000
+node LED2 1 0 0
+# editor-model 15 generic
+led-model 15 1.8 0.01 20
+# editor-mirror 15 1
+# editor-rotation 15 0
+# editor-pos 15 1376.000 736.000
+node SUPPLY_TAP 0 0 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 1536.000 736.000
+node RESISTOR 1 0 1000
+# editor-model 17 generic
+# editor-value-unit 17 1
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 1200.000 848.000
+node LED2 1 0 0
+# editor-model 18 generic
+led-model 18 1.8 0.01 20
+# editor-mirror 18 1
+# editor-rotation 18 0
+# editor-pos 18 1376.000 848.000
+node SUPPLY_TAP 0 0 1
+# editor-model 19 generic
+# editor-mirror 19 0
+# editor-rotation 19 0
+# editor-pos 19 1536.000 848.000
+node RESISTOR 1 0 1000
+# editor-model 20 generic
+# editor-value-unit 20 1
+# editor-mirror 20 0
+# editor-rotation 20 0
+# editor-pos 20 1200.000 960.000
+node LED2 1 0 0
+# editor-model 21 generic
+led-model 21 1.8 0.01 20
+# editor-mirror 21 1
+# editor-rotation 21 0
+# editor-pos 21 1376.000 960.000
+node SUPPLY_TAP 0 0 1
+# editor-model 22 generic
+# editor-mirror 22 0
+# editor-rotation 22 0
+# editor-pos 22 1536.000 960.000
+node RESISTOR 1 0 1000
+# editor-model 23 generic
+# editor-value-unit 23 1
+# editor-mirror 23 0
+# editor-rotation 23 0
+# editor-pos 23 1200.000 1072.000
+node LED2 1 0 0
+# editor-model 24 generic
+led-model 24 1.8 0.01 20
+# editor-mirror 24 1
+# editor-rotation 24 0
+# editor-pos 24 1376.000 1072.000
+node SUPPLY_TAP 0 0 1
+# editor-model 25 generic
+# editor-mirror 25 0
+# editor-rotation 25 0
+# editor-pos 25 1536.000 1072.000
+node RESISTOR 1 0 1000
+# editor-model 26 generic
+# editor-value-unit 26 1
+# editor-mirror 26 0
+# editor-rotation 26 0
+# editor-pos 26 1200.000 1184.000
+node LED2 1 0 0
+# editor-model 27 generic
+led-model 27 1.8 0.01 20
+# editor-mirror 27 1
+# editor-rotation 27 0
+# editor-pos 27 1376.000 1184.000
+node SUPPLY_TAP 0 0 1
+# editor-model 28 generic
+# editor-mirror 28 0
+# editor-rotation 28 0
+# editor-pos 28 1536.000 1184.000
+node RESISTOR 1 0 1000
+# editor-model 29 generic
+# editor-value-unit 29 1
+# editor-mirror 29 0
+# editor-rotation 29 0
+# editor-pos 29 1200.000 1296.000
+node LED2 1 0 0
+# editor-model 30 generic
+led-model 30 1.8 0.01 20
+# editor-mirror 30 1
+# editor-rotation 30 0
+# editor-pos 30 1376.000 1296.000
+node SUPPLY_TAP 0 0 1
+# editor-model 31 generic
+# editor-mirror 31 0
+# editor-rotation 31 0
+# editor-pos 31 1536.000 1296.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 0
+rail-bind 5 1 2
+rail-bind 7 0 2
+rail-bind 10 1 0
+rail-bind 13 1 0
+rail-bind 16 1 0
+rail-bind 19 1 0
+rail-bind 22 1 0
+rail-bind 25 1 0
+rail-bind 28 1 0
+rail-bind 31 1 0
+rail-next 3
+node JUNCTION 1 0 1
+# editor-pos 32 480.000 556.000
+node JUNCTION 1 0 1
+# editor-pos 33 464.000 588.000
+node JUNCTION 1 0 1
+# editor-pos 34 448.000 620.000
+node JUNCTION 1 0 1
+# editor-pos 35 432.000 652.000
+node JUNCTION 1 0 1
+# editor-pos 36 416.000 684.000
+node JUNCTION 1 0 1
+# editor-pos 37 224.000 716.000
+node JUNCTION 1 0 1
+# editor-pos 38 80.000 572.000
+node JUNCTION 1 0 1
+# editor-pos 39 80.000 588.000
+node JUNCTION 1 0 1
+# editor-pos 40 80.000 620.000
+node JUNCTION 1 0 1
+# editor-pos 41 80.000 652.000
+node JUNCTION 1 0 1
+# editor-pos 42 80.000 684.000
+node JUNCTION 1 0 1
+# editor-pos 43 80.000 716.000
+node JUNCTION 1 0 1
+# editor-pos 44 80.000 748.000
+join 7 1 0 6 0 0
+# editor-wire-point 0 0 288 380
+# editor-wire-point 0 1 288 364
+# editor-wire-point 0 2 480 364
+# editor-wire-point 0 3 480 380
+join 5 1 0 8 0 0
+# editor-wire-point 1 0 1088 556
+# editor-wire-point 1 1 1200 556
+join 8 1 0 9 1 0
+# editor-wire-point 2 0 1312 556
+# editor-wire-point 2 1 1360 556
+join 10 1 0 9 0 0
+# editor-wire-point 3 0 1552 556
+# editor-wire-point 3 1 1552 572
+# editor-wire-point 3 2 1488 572
+# editor-wire-point 3 3 1488 556
+# editor-wire-point 3 4 1472 556
+join 5 1 1 11 0 0
+# editor-wire-point 4 0 1088 588
+# editor-wire-point 4 1 1184 588
+# editor-wire-point 4 2 1184 668
+# editor-wire-point 4 3 1200 668
+join 11 1 0 12 1 0
+# editor-wire-point 5 0 1312 668
+# editor-wire-point 5 1 1360 668
+join 13 1 0 12 0 0
+# editor-wire-point 6 0 1552 668
+# editor-wire-point 6 1 1552 684
+# editor-wire-point 6 2 1488 684
+# editor-wire-point 6 3 1488 668
+# editor-wire-point 6 4 1472 668
+join 5 1 2 14 0 0
+# editor-wire-point 7 0 1088 620
+# editor-wire-point 7 1 1120 620
+# editor-wire-point 7 2 1120 780
+# editor-wire-point 7 3 1200 780
+join 14 1 0 15 1 0
+# editor-wire-point 8 0 1312 780
+# editor-wire-point 8 1 1360 780
+join 16 1 0 15 0 0
+# editor-wire-point 9 0 1552 780
+# editor-wire-point 9 1 1552 796
+# editor-wire-point 9 2 1488 796
+# editor-wire-point 9 3 1488 780
+# editor-wire-point 9 4 1472 780
+join 5 1 3 17 0 0
+# editor-wire-point 10 0 1088 652
+# editor-wire-point 10 1 1136 652
+# editor-wire-point 10 2 1136 892
+# editor-wire-point 10 3 1200 892
+join 17 1 0 18 1 0
+# editor-wire-point 11 0 1312 892
+# editor-wire-point 11 1 1360 892
+join 19 1 0 18 0 0
+# editor-wire-point 12 0 1552 892
+# editor-wire-point 12 1 1552 908
+# editor-wire-point 12 2 1488 908
+# editor-wire-point 12 3 1488 892
+# editor-wire-point 12 4 1472 892
+join 5 1 4 20 0 0
+# editor-wire-point 13 0 1088 684
+# editor-wire-point 13 1 1152 684
+# editor-wire-point 13 2 1152 1004
+# editor-wire-point 13 3 1200 1004
+join 20 1 0 21 1 0
+# editor-wire-point 14 0 1312 1004
+# editor-wire-point 14 1 1360 1004
+join 22 1 0 21 0 0
+# editor-wire-point 15 0 1552 1004
+# editor-wire-point 15 1 1552 1020
+# editor-wire-point 15 2 1488 1020
+# editor-wire-point 15 3 1488 1004
+# editor-wire-point 15 4 1472 1004
+join 5 1 5 23 0 0
+# editor-wire-point 16 0 1088 716
+# editor-wire-point 16 1 1168 716
+# editor-wire-point 16 2 1168 1116
+# editor-wire-point 16 3 1200 1116
+join 23 1 0 24 1 0
+# editor-wire-point 17 0 1312 1116
+# editor-wire-point 17 1 1360 1116
+join 25 1 0 24 0 0
+# editor-wire-point 18 0 1552 1116
+# editor-wire-point 18 1 1552 1132
+# editor-wire-point 18 2 1488 1132
+# editor-wire-point 18 3 1488 1116
+# editor-wire-point 18 4 1472 1116
+join 5 1 6 26 0 0
+# editor-wire-point 19 0 1088 748
+# editor-wire-point 19 1 1104 748
+# editor-wire-point 19 2 1104 732
+# editor-wire-point 19 3 1488 732
+# editor-wire-point 19 4 1488 700
+# editor-wire-point 19 5 1600 700
+# editor-wire-point 19 6 1600 1148
+# editor-wire-point 19 7 1504 1148
+# editor-wire-point 19 8 1504 1180
+# editor-wire-point 19 9 1184 1180
+# editor-wire-point 19 10 1184 1228
+# editor-wire-point 19 11 1200 1228
+join 26 1 0 27 1 0
+# editor-wire-point 20 0 1312 1228
+# editor-wire-point 20 1 1360 1228
+join 28 1 0 27 0 0
+# editor-wire-point 21 0 1552 1228
+# editor-wire-point 21 1 1552 1244
+# editor-wire-point 21 2 1488 1244
+# editor-wire-point 21 3 1488 1228
+# editor-wire-point 21 4 1472 1228
+join 5 1 7 29 0 0
+# editor-wire-point 22 0 1088 780
+# editor-wire-point 22 1 1104 780
+# editor-wire-point 22 2 1104 1340
+# editor-wire-point 22 3 1200 1340
+join 29 1 0 30 1 0
+# editor-wire-point 23 0 1312 1340
+# editor-wire-point 23 1 1360 1340
+join 31 1 0 30 0 0
+# editor-wire-point 24 0 1552 1340
+# editor-wire-point 24 1 1552 1356
+# editor-wire-point 24 2 1488 1356
+# editor-wire-point 24 3 1488 1340
+# editor-wire-point 24 4 1472 1340
+join 32 0 0 4 1 0
+# editor-wire-point 25 0 208 556
+join 32 0 0 5 0 0
+# editor-wire-point 26 0 768 556
+join 32 0 0 6 1 0
+# editor-wire-point 27 0 480 476
+join 33 0 0 4 1 1
+# editor-wire-point 28 0 208 588
+join 33 0 0 5 0 1
+# editor-wire-point 29 0 768 588
+join 33 0 0 6 1 1
+# editor-wire-point 30 0 464 476
+join 34 0 0 4 1 2
+# editor-wire-point 31 0 208 620
+join 34 0 0 6 1 2
+# editor-wire-point 32 0 448 476
+join 34 0 0 5 0 2
+# editor-wire-point 33 0 768 620
+join 35 0 0 4 1 3
+# editor-wire-point 34 0 208 652
+join 35 0 0 5 0 3
+# editor-wire-point 35 0 768 652
+join 35 0 0 6 1 3
+# editor-wire-point 36 0 432 476
+join 36 0 0 4 1 4
+# editor-wire-point 37 0 208 684
+join 36 0 0 5 0 4
+# editor-wire-point 38 0 768 684
+join 36 0 0 6 1 4
+# editor-wire-point 39 0 416 476
+join 37 0 0 5 0 5
+# editor-wire-point 40 0 768 716
+join 37 0 0 6 1 5
+# editor-wire-point 41 0 224 844
+# editor-wire-point 41 1 -16 844
+# editor-wire-point 41 2 -16 476
+# editor-wire-point 41 3 80 476
+# editor-wire-point 41 4 80 492
+# editor-wire-point 41 5 400 492
+# editor-wire-point 41 6 400 476
+join 37 0 0 4 1 5
+# editor-wire-point 42 0 208 716
+join 38 0 0 4 0 0
+# editor-wire-point 43 0 80 556
+# editor-wire-point 43 1 96 556
+join 38 0 0 39 0 0
+join 38 0 0 3 1 0
+# editor-wire-point 45 0 32 572
+# editor-wire-point 45 1 32 556
+join 39 0 0 40 0 0
+join 39 0 0 4 0 1
+# editor-wire-point 47 0 96 588
+join 40 0 0 41 0 0
+join 40 0 0 4 0 2
+# editor-wire-point 49 0 96 620
+join 41 0 0 4 0 3
+# editor-wire-point 50 0 96 652
+join 41 0 0 42 0 0
+join 42 0 0 43 0 0
+join 42 0 0 4 0 4
+# editor-wire-point 53 0 96 684
+join 43 0 0 44 0 0
+join 43 0 0 4 0 5
+# editor-wire-point 55 0 96 716
+join 44 0 0 4 0 7
+# editor-wire-point 56 0 80 780
+# editor-wire-point 56 1 96 780
+join 44 0 0 4 0 6
+# editor-wire-point 57 0 96 748

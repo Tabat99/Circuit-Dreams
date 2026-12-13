@@ -1,0 +1,62 @@
+LG1
+# Press switch closed then open promptly (before 110ms); OUT stays high about 110ms. Holding TRIG low holds output high.
+node PWR 0 0 1
+# editor-pos 0 32 32
+power-voltage 0 5
+node GND 0 0 1
+# editor-pos 1 32 192
+node NE555 6 0 1
+# editor-pos 2 416 160
+timer 2 vmin 4.5
+timer 2 vmax 16
+timer 2 divider 5000
+timer 2 reset 0.7
+timer 2 drop 1.2
+timer 2 rsource 5
+timer 2 rsink 20
+timer 2 rdischarge 20
+timer 2 imax 0.2
+timer 2 iquiescent 0.003
+# editor-model 2 TI_NE555
+node RESISTOR 1 0 100000
+# editor-pos 3 224 32
+node CAPACITOR 1 0 1e-06
+# editor-pos 4 224 352
+node RESISTOR 1 0 10000
+# editor-pos 5 32 352
+node SWITCH 1 0 1
+# editor-pos 6 32 480
+node CAPACITOR 1 0 1e-08
+# editor-pos 7 416 416
+node RESISTOR 1 0 1000
+# editor-pos 8 640 160
+node LED2 1 0 0
+# editor-pos 9 800 160
+led-model 9 1.8 0.01 20
+node SCOPE 1 0 1
+# editor-pos 10 800 352
+rail 0 1 +5V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-next 3
+join 0 1 0 3 0 0
+join 3 1 0 4 0 0
+join 4 0 0 2 0 2
+join 4 0 0 2 1 1
+join 4 1 0 1 1 0
+join 0 1 0 2 0 1
+join 0 1 0 5 0 0
+join 5 1 0 2 0 0
+join 2 0 0 6 0 0
+join 6 1 0 1 1 0
+join 2 0 3 7 0 0
+join 7 1 0 1 1 0
+join 2 1 0 8 0 0
+join 8 1 0 9 0 0
+join 9 1 0 1 1 0
+join 2 1 0 10 0 0
+# editor-wire-route 4 2 592
+# editor-wire-route 5 2 112
+# editor-wire-route 9 2 624
+# editor-wire-route 11 2 608
+# editor-wire-route 14 2 640

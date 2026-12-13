@@ -1,0 +1,157 @@
+LG1
+# circuit-title: Low-voltage AC and a transformer
+# Layout comments are ignored by the CLI.
+# guided-title: Low-voltage AC and a transformer
+node PWR 0 0 1
+# editor-overbars 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 32.000 0.000
+node GND 0 0 1
+# editor-overbars 1 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 176.000 0.000
+node NOTE 0 0 1
+# editor-overbars 2 0
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 4c4f572d564f4c5441474520414320414e442041205452414e53464f524d45520a0a312e20436c69636b2052756e2e20583120737570706c6965732061203530487a2073696e6520776176653a20313056207065616b2c20323056207065616b
+# editor-note-text 2 96 2d746f2d7065616b2e0a20202049747320756e6c6f616465642073696e6520524d5320766f6c74616765206973203130202f20737172742832292c2061626f757420372e3037562e0a322e20543120686173206120323a31207475726e732072
+# editor-note-text 2 192 6174696f2e20497473207365636f6e646172792069732061626f7574203556207065616b202f20332e355620524d532e0a332e20446f75626c652d636c69636b206569746865722073636f706520616e6420566965772074726163652e204f62
+# editor-note-text 2 288 736572766520626f74682068616c766573206f66207468652073696e652e0a202020534947202b20616e6420524546202d206d656173757265206163726f737320746861742077696e64696e672e204e6569746865722073636f70652067726f
+# editor-note-text 2 384 756e64732069742e0a342e204368616e676520746865206c6f61642066726f6d203130305220746f20314b2e2057696e64696e67206c6f73736573206361757365206120736d616c6c20766f6c74616765206368616e67652e0a352e20496e20
+# editor-note-text 2 480 54312070726f70657274696573207265766572736520746865207365636f6e64617279202831292e2049747320646f747320616e6420706861736520726576657273652e0a362e204368616e676520726174696f20746f20343a312e20536563
+# editor-note-text 2 576 6f6e6461727920766f6c7461676520697320726f7567686c79206f6e652071756172746572206f66207072696d6172792e0a372e204d3320726561647320414320524d53206163726f737320746865206c6f61642e20446f75626c652d636c69
+# editor-note-text 2 672 636b20746f206368616e676520697473206d6f64652f77696e646f772e0a546865207365636f6e6461727920696e74656e74696f6e616c6c7920666c6f6174733b20436865636b206964656e746966696573207468697320617320666c6f6174
+# editor-note-text 2 768 696e672e0a504f5745522069732074686520656469746f7227732064656661756c74204443207261696c206f6e6c793b206974206973206e6f7420776972656420696e746f207468697320414320636972637569742e0a4c696e656172207472
+# editor-note-text 2 864 616e73666f726d65723a206e6f20636f72652073617475726174696f6e2c2068656174696e67206f7220696e73756c6174696f6e2f736166657479206d6f64656c6c696e672e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 32.000 144.000
+node AC_SOURCE 1 0 1
+# editor-overbars 3 1
+# editor-designator 3 X1
+ac-source 3 50 10 0 0 1
+# editor-ac-rms 3 0
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 64.000 592.000
+node TRANSFORMER 2 0 1
+# editor-overbars 4 1
+# editor-designator 4 T1
+transformer 4 2 1 1 0.25 0.995 0
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 432.000 592.000
+node GROUND_TAP 0 0 1
+# editor-overbars 5 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 16.000 864.000
+node JUNCTION 1 0 1
+# editor-overbars 6 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 272.000 636.000
+node JUNCTION 1 0 1
+# editor-overbars 7 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 32.000 796.000
+node SCOPE 2 0 1
+# editor-overbars 8 1
+# editor-designator 8 M1
+# editor-scope 8 0 0 0 0.10000000000000001
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 64.000 1040.000
+node SCOPE 2 0 1
+# editor-overbars 9 1
+# editor-designator 9 M2
+# editor-scope 9 0 0 0 0.10000000000000001
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 1200.000 1040.000
+node RESISTOR 1 0 100
+# editor-overbars 10 1
+# editor-designator 10 R1
+# editor-model 10 generic
+# editor-value-unit 10 1
+# editor-mirror 10 0
+# editor-rotation 10 1
+# editor-pos 10 784.000 592.000
+node JUNCTION 1 0 1
+# editor-overbars 11 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 656.000 636.000
+node JUNCTION 1 0 1
+# editor-overbars 12 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 688.000 700.000
+node VOLTMETER 1 0 1
+# editor-overbars 13 1
+# editor-designator 13 M3
+meter-mode 13 1 0.10000000000000001
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 960.000 512.000
+rail 0 1 +5V
+rail 1 2 GROUND
+rail-bind 5 1 2
+rail-next 3
+wire 3 0 6 0
+# editor-wire-point 1 0 32 636
+join 3 0 0 7 0 0
+# editor-wire-point 2 0 272 556
+# editor-wire-point 2 1 400 556
+# editor-wire-point 2 2 400 636
+wire 6 0 4 0
+# editor-wire-point 3 0 400 796
+# editor-wire-point 3 1 400 668
+wire 7 0 4 1
+join 7 1 0 5 1 0
+wire 4 0 11 0
+# editor-wire-point 6 0 656 588
+wire 11 0 10 0
+# editor-wire-point 7 0 688 668
+wire 4 1 12 0
+join 12 1 0 10 1 0
+# editor-wire-point 9 0 272 976
+# editor-wire-point 9 1 32 976
+# editor-wire-point 9 2 32 1084
+wire 6 0 8 0
+# editor-wire-point 10 0 16 796
+# editor-wire-point 10 1 16 1116
+wire 7 0 8 1
+# editor-wire-point 11 0 656 944
+# editor-wire-point 11 1 1168 944
+# editor-wire-point 11 2 1168 1084
+wire 11 0 9 0
+# editor-wire-point 12 0 688 960
+# editor-wire-point 12 1 1152 960
+# editor-wire-point 12 2 1152 1116
+wire 12 0 9 1
+# editor-wire-point 13 0 928 588
+# editor-wire-point 13 1 928 556
+join 10 0 0 13 0 0
+# editor-wire-point 14 0 1072 700
+# editor-wire-point 14 1 1072 556
+join 10 1 0 13 1 0

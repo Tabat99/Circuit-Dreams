@@ -1,0 +1,339 @@
+LG1
+# circuit-title: Transformer, bridge rectifier and smoothing capacitor
+# Layout comments are ignored by the CLI.
+# guided-title: Transformer, bridge rectifier and smoothing capacitor
+node PWR 0 0 1
+# editor-overbars 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 32.000 0.000
+node GND 0 0 1
+# editor-overbars 1 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 176.000 0.000
+node NOTE 0 0 1
+# editor-overbars 2 0
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 46524f4d20414320544f20534d4f4f544845442044430a0a312e20436c69636b2052756e2e20583120737570706c696573203530487a20617420313256207065616b202861626f757420382e34395620524d5320756e6c6f61646564292e0a32
+# editor-note-text 2 96 2e205431207374657073207468697320646f776e2061626f757420323a312e2054686520627269646765207573657320626f74682068616c766573206f6620746865204143206379636c652e0a332e2045616368206368617267696e67207061
+# editor-note-text 2 192 746820706173736573207468726f7567682074776f2064696f6465732c206c6f73696e6720736f6d6520766f6c746167652e0a342e2054686520343730754620636170616369746f722063686172676573206e65617220746865207365636f6e
+# editor-note-text 2 288 64617279207065616b206d696e75732074686f73652064726f70732e0a202020497420737570706c6965732074686520314b206c6f6164206265747765656e207065616b732e20416c6c6f772061626f75742032207365636f6e647320746f20
+# editor-note-text 2 384 736574746c652e0a352e20546865206c6566742073636f70652073686f7773207365636f6e646172792041433b207468652072696768742073686f777320636170616369746f722f6c6f616420766f6c746167652e0a202020446f75626c652d
+# editor-note-text 2 480 636c69636b2c207468656e20566965772074726163652e20426f74682073636f7065206c656164732061726520726571756972656420686572652e0a362e205472792031303075462c207468656e203130303075462e2041206c617267657220
+# editor-note-text 2 576 636170616369746f7220726564756365732074686520313030487a20726970706c652e0a372e20412068656176696572206c6f616420696e6372656173657320726970706c6520616e6420766f6c746167652064726f702e2054686973206973
+# editor-note-text 2 672 206e6f74206120726567756c61746f722e0a546865207365636f6e646172792f4443206f757470757420696e74656e74696f6e616c6c7920666c6f61743b20436865636b206964656e746966696573207468697320617320666c6f6174696e67
+# editor-note-text 2 768 2e0a504f5745522069732074686520656469746f7227732064656661756c74204443207261696c206f6e6c793b206974206973206e6f7420776972656420696e746f2074686520414320636972637569742e0a546869732069732061206c6f77
+# editor-note-text 2 864 2d766f6c74616765206c696e656172206d6f64656c2c206e6f742061206d61696e7320636f6e737472756374696f6e206578616d706c652e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 32.000 144.000
+node AC_SOURCE 1 0 1
+# editor-overbars 3 1
+# editor-designator 3 X1
+ac-source 3 50 12 0 0 1
+# editor-ac-rms 3 0
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 64.000 592.000
+node TRANSFORMER 2 0 1
+# editor-overbars 4 1
+# editor-designator 4 T1
+transformer 4 2 1 1 0.25 0.995 0
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 432.000 592.000
+node GROUND_TAP 0 0 1
+# editor-overbars 5 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 16.000 864.000
+node JUNCTION 1 0 1
+# editor-overbars 6 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 272.000 636.000
+node JUNCTION 1 0 1
+# editor-overbars 7 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 32.000 796.000
+node SCOPE 2 0 1
+# editor-overbars 8 1
+# editor-designator 8 M1
+# editor-scope 8 0 0 0 0.10000000000000001
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 64.000 1040.000
+node SCOPE 2 0 1
+# editor-overbars 9 1
+# editor-designator 9 M2
+# editor-scope 9 0 0 0 0.10000000000000001
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 1200.000 1040.000
+node RECTIFIER 1 0 1
+# editor-overbars 10 1
+# editor-designator 10 D1
+diode 10 id generic
+diode 10 part Generic
+diode 10 manufacturer Generic
+diode 10 revision 1
+diode 10 url unspecified
+diode 10 conditions Generic_assumptions;_piecewise_linear;_capacitance/recovery_unspecified
+diode 10 vf 0.69999999999999996
+diode 10 rs 1
+diode 10 imax 1
+diode 10 vr 1000
+diode 10 pmax -1
+diode 10 cj -1
+diode 10 trr_ns -1
+diode 10 vz 0
+diode 10 rz 7
+diode 10 izt 0.049000000000000002
+diode 10 vf_max -1
+diode 10 vf_test_a -1
+diode 10 cj_bias -1
+diode 10 cj_hz -1
+diode 10 leak_a -1
+diode 10 leak_test_v -1
+diode 10 tj_max -1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 960.000 528.000
+node RECTIFIER 1 0 1
+# editor-overbars 11 1
+# editor-designator 11 D2
+diode 11 id generic
+diode 11 part Generic
+diode 11 manufacturer Generic
+diode 11 revision 1
+diode 11 url unspecified
+diode 11 conditions Generic_assumptions;_piecewise_linear;_capacitance/recovery_unspecified
+diode 11 vf 0.69999999999999996
+diode 11 rs 1
+diode 11 imax 1
+diode 11 vr 1000
+diode 11 pmax -1
+diode 11 cj -1
+diode 11 trr_ns -1
+diode 11 vz 0
+diode 11 rz 7
+diode 11 izt 0.049000000000000002
+diode 11 vf_max -1
+diode 11 vf_test_a -1
+diode 11 cj_bias -1
+diode 11 cj_hz -1
+diode 11 leak_a -1
+diode 11 leak_test_v -1
+diode 11 tj_max -1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 960.000 720.000
+node RECTIFIER 1 0 1
+# editor-overbars 12 1
+# editor-designator 12 D3
+diode 12 id generic
+diode 12 part Generic
+diode 12 manufacturer Generic
+diode 12 revision 1
+diode 12 url unspecified
+diode 12 conditions Generic_assumptions;_piecewise_linear;_capacitance/recovery_unspecified
+diode 12 vf 0.69999999999999996
+diode 12 rs 1
+diode 12 imax 1
+diode 12 vr 1000
+diode 12 pmax -1
+diode 12 cj -1
+diode 12 trr_ns -1
+diode 12 vz 0
+diode 12 rz 7
+diode 12 izt 0.049000000000000002
+diode 12 vf_max -1
+diode 12 vf_test_a -1
+diode 12 cj_bias -1
+diode 12 cj_hz -1
+diode 12 leak_a -1
+diode 12 leak_test_v -1
+diode 12 tj_max -1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 720.000 528.000
+node RECTIFIER 1 0 1
+# editor-overbars 13 1
+# editor-designator 13 D4
+diode 13 id generic
+diode 13 part Generic
+diode 13 manufacturer Generic
+diode 13 revision 1
+diode 13 url unspecified
+diode 13 conditions Generic_assumptions;_piecewise_linear;_capacitance/recovery_unspecified
+diode 13 vf 0.69999999999999996
+diode 13 rs 1
+diode 13 imax 1
+diode 13 vr 1000
+diode 13 pmax -1
+diode 13 cj -1
+diode 13 trr_ns -1
+diode 13 vz 0
+diode 13 rz 7
+diode 13 izt 0.049000000000000002
+diode 13 vf_max -1
+diode 13 vf_test_a -1
+diode 13 cj_bias -1
+diode 13 cj_hz -1
+diode 13 leak_a -1
+diode 13 leak_test_v -1
+diode 13 tj_max -1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 720.000 720.000
+node JUNCTION 1 0 1
+# editor-overbars 14 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 1168.000 572.000
+node JUNCTION 1 0 1
+# editor-overbars 15 1
+# editor-model 15 generic
+# editor-mirror 15 0
+# editor-rotation 15 0
+# editor-pos 15 688.000 864.000
+node JUNCTION 1 0 1
+# editor-overbars 16 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 896.000 572.000
+node JUNCTION 1 0 1
+# editor-overbars 17 1
+# editor-model 17 generic
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 896.000 764.000
+node JUNCTION 1 0 1
+# editor-overbars 18 1
+# editor-model 18 generic
+# editor-mirror 18 0
+# editor-rotation 18 0
+# editor-pos 18 688.000 572.000
+node JUNCTION 1 0 1
+# editor-overbars 19 1
+# editor-model 19 generic
+# editor-mirror 19 0
+# editor-rotation 19 0
+# editor-pos 19 688.000 764.000
+node JUNCTION 1 0 1
+# editor-overbars 20 1
+# editor-model 20 generic
+# editor-mirror 20 0
+# editor-rotation 20 0
+# editor-pos 20 640.000 636.000
+node JUNCTION 1 0 1
+# editor-overbars 21 1
+# editor-model 21 generic
+# editor-mirror 21 0
+# editor-rotation 21 0
+# editor-pos 21 896.000 828.000
+node CAPACITOR_POL 1 0 0.00046999999999999999
+# editor-overbars 22 1
+# editor-designator 22 C1
+# editor-model 22 generic
+# editor-value-unit 22 5
+# editor-mirror 22 0
+# editor-rotation 22 1
+# editor-pos 22 1248.000 592.000
+node RESISTOR 1 0 1000
+# editor-overbars 23 1
+# editor-designator 23 R1
+# editor-model 23 generic
+# editor-value-unit 23 1
+# editor-mirror 23 0
+# editor-rotation 23 1
+# editor-pos 23 1440.000 592.000
+node JUNCTION 1 0 1
+# editor-overbars 24 1
+# editor-model 24 generic
+# editor-mirror 24 0
+# editor-rotation 24 0
+# editor-pos 24 1296.000 572.000
+node JUNCTION 1 0 1
+# editor-overbars 25 1
+# editor-model 25 generic
+# editor-mirror 25 0
+# editor-rotation 25 0
+# editor-pos 25 1296.000 864.000
+rail 0 1 +5V
+rail 1 2 GROUND
+rail-bind 5 1 2
+rail-next 3
+wire 3 0 6 0
+# editor-wire-point 1 0 32 636
+join 3 0 0 7 0 0
+# editor-wire-point 2 0 272 556
+# editor-wire-point 2 1 400 556
+# editor-wire-point 2 2 400 636
+wire 6 0 4 0
+# editor-wire-point 3 0 400 796
+# editor-wire-point 3 1 400 668
+wire 7 0 4 1
+join 7 1 0 5 1 0
+wire 4 0 20 0
+# editor-wire-point 6 0 656 636
+# editor-wire-point 6 1 656 480
+# editor-wire-point 6 2 896 480
+wire 20 0 16 0
+# editor-wire-point 7 0 672 668
+# editor-wire-point 7 1 672 828
+wire 4 1 21 0
+wire 21 0 17 0
+wire 16 0 10 0
+join 16 1 0 12 1 0
+wire 17 0 11 0
+join 17 1 0 13 1 0
+wire 18 0 12 0
+wire 19 0 13 0
+wire 18 0 19 0
+wire 19 0 15 0
+wire 10 0 14 0
+# editor-wire-point 18 0 1120 764
+# editor-wire-point 18 1 1120 572
+wire 11 0 14 0
+wire 14 0 24 0
+wire 24 0 22 0
+# editor-wire-point 21 0 1488 572
+wire 24 0 23 0
+wire 22 0 25 0
+wire 25 0 15 0
+# editor-wire-point 24 0 1488 864
+wire 23 0 25 0
+# editor-wire-point 25 0 640 928
+# editor-wire-point 25 1 32 928
+# editor-wire-point 25 2 32 1084
+wire 20 0 8 0
+# editor-wire-point 26 0 896 976
+# editor-wire-point 26 1 16 976
+# editor-wire-point 26 2 16 1116
+wire 21 0 8 1
+# editor-wire-point 27 0 1168 1084
+wire 14 0 9 0
+# editor-wire-point 28 0 688 1116
+wire 15 0 9 1

@@ -1,0 +1,180 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 9
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 -32.000 -224.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 80.000 -224.000
+node NE555 6 0 1
+timer 2 vmin 4.5
+timer 2 vmax 16
+timer 2 divider 5000
+timer 2 reset 0.69999999999999996
+timer 2 drop 1.2
+timer 2 rsource 5
+timer 2 rsink 20
+timer 2 rdischarge 20
+timer 2 imax 0.20000000000000001
+timer 2 iquiescent 0.0030000000000000001
+timer 2 trigger_ns 0
+timer 2 threshold_ns 0
+timer 2 reset_ns 0
+timer 2 discharge_on_ns 0
+timer 2 discharge_off_ns 0
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 16.000 -80.000
+node RESISTOR 1 0 1000
+# editor-model 3 generic
+# editor-value-unit 3 1
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 208.000 -80.000
+node LED2 1 0 0
+# editor-model 4 generic
+led-model 4 1.8 0.01 20
+# editor-mirror 4 0
+# editor-rotation 4 1
+# editor-pos 4 288.000 0.000
+node SUPPLY_TAP 0 0 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 -48.000 -32.000
+node RESISTOR 1 0 470000
+# editor-model 6 generic
+# editor-value-unit 6 1
+# editor-mirror 6 0
+# editor-rotation 6 1
+# editor-pos 6 -144.000 -80.000
+node RESISTOR 1 0 1000
+# editor-model 7 generic
+# editor-value-unit 7 1
+# editor-mirror 7 0
+# editor-rotation 7 1
+# editor-pos 7 -144.000 -240.000
+node SUPPLY_TAP 0 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 -112.000 -288.000
+node CAPACITOR 1 0 9.9999999999999995e-07
+# editor-model 9 generic
+# editor-value-unit 9 4
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 176.000 96.000
+node GROUND_TAP 0 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 320.000 128.000
+node JUNCTION 1 0 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 336.000 140.000
+node VOLTMETER 1 0 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 2
+# editor-pos 12 -176.000 48.000
+node GROUND_TAP 0 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 -208.000 80.000
+node VOLTMETER 1 0 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 208.000 -144.000
+node GROUND_TAP 0 0 1
+# editor-model 15 generic
+# editor-mirror 15 0
+# editor-rotation 15 0
+# editor-pos 15 304.000 -112.000
+node JUNCTION 1 0 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 -96.000 -100.000
+node JUNCTION 1 0 1
+# editor-model 17 generic
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 192.000 -36.000
+node JUNCTION 1 0 1
+# editor-model 18 generic
+# editor-mirror 18 0
+# editor-rotation 18 0
+# editor-pos 18 -64.000 44.000
+node JUNCTION 1 0 1
+# editor-model 19 generic
+# editor-mirror 19 0
+# editor-rotation 19 0
+# editor-pos 19 -64.000 92.000
+node JUNCTION 1 0 1
+# editor-model 20 generic
+# editor-mirror 20 0
+# editor-rotation 20 0
+# editor-pos 20 -64.000 140.000
+node JUNCTION 1 0 1
+# editor-model 21 generic
+# editor-mirror 21 0
+# editor-rotation 21 1
+# editor-pos 21 -32.000 44.000
+rail 0 1 9V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-bind 5 1 0
+rail-bind 8 1 0
+rail-bind 10 0 2
+rail-bind 13 0 2
+rail-bind 15 0 2
+rail-next 4
+# editor-wire-route 0 1 -96.0000076
+wire 7 0 16 0
+join 11 1 0 4 1 0
+wire 10 0 11 0
+join 14 1 0 15 1 0
+wire 9 0 11 0
+join 13 1 0 12 1 0
+# editor-wire-route 6 1 -96.0000076
+wire 16 0 6 0
+# editor-wire-point 7 0 176 -4
+# editor-wire-point 7 1 176 -100
+wire 2 1 16 0
+# editor-wire-route 8 2 -36.0000038
+wire 2 0 17 0
+# editor-wire-route 9 2 -36.0000038
+wire 17 0 3 0
+# editor-wire-point 10 0 0 -36
+# editor-wire-point 10 1 0 -20
+# editor-wire-point 10 2 -64 -20
+join 2 0 0 18 0 0
+wire 18 0 21 0
+wire 6 0 18 0
+# editor-wire-point 13 0 -64 44
+wire 19 0 18 0
+join 12 0 0 19 0 0
+# editor-wire-route 15 2 140
+join 9 0 0 20 0 0
+# editor-wire-point 16 0 -64 140
+wire 20 0 19 0
+join 4 0 0 3 1 0
+join 14 0 0 3 0 0
+# editor-wire-point 19 0 0 44
+# editor-wire-point 19 1 0 28
+wire 21 0 2 2
+wire 8 0 7 0
+# editor-wire-point 21 0 -0 12
+# editor-wire-point 21 1 -0 -4
+wire 5 0 2 1

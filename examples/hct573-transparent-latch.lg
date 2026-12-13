@@ -1,0 +1,88 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 0.000 240.000
+node CLOCK 3 0 3
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 160.000 0.000
+node CLOCK 3 0 10
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 160.000 160.000
+node HCT573 12 0 1
+logic-device 4 SN74HCT573N SN74HCT573N Texas_Instruments SCLS176G_2022-07 4.5 5.5 0.80000000000000004 2
+logic-latch 4 13 5 25 23
+logic-relative 4 0
+logic-nominal 4 4.5
+logic-path 4 0 25 25 44 44
+logic-path 4 1 25 25 44 44
+logic-path 4 2 25 25 44 44
+logic-path 4 3 25 25 44 44
+logic-path 4 4 25 25 44 44
+logic-path 4 5 25 25 44 44
+logic-path 4 6 25 25 44 44
+logic-path 4 7 25 25 44 44
+logic-path 4 8 28 28 44 44
+logic-path 4 9 26 26 44 44
+logic-path 4 10 25 25 44 44
+logic-path 4 11 25 25 44 44
+logic-path 4 12 25 25 44 44
+logic-path 4 13 25 25 44 44
+# editor-model 4 SN74HCT573N
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 384.000 0.000
+node SCOPE 1 0 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 720.000 0.000
+node SCOPE 1 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 720.000 176.000
+node SUPPLY_TAP 0 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 96.000 -64.000
+node GROUND_TAP 0 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 320.000 368.000
+rail 0 1 +5V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-bind 3 1 2
+rail-bind 4 1 2
+rail-bind 7 1 0
+rail-bind 8 0 2
+rail-next 3
+wire 2 0 4 0
+wire 2 0 4 1
+wire 8 0 4 2
+wire 7 0 4 3
+wire 8 0 4 4
+wire 7 0 4 5
+wire 8 0 4 6
+wire 7 0 4 7
+wire 7 0 2 0
+wire 7 0 3 0
+wire 3 0 4 8
+wire 8 0 4 9
+wire 4 0 5 0
+wire 2 0 6 0

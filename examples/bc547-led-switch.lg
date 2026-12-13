@@ -1,0 +1,52 @@
+LG1
+# BC547 low-side LED driver: double-click the switch to turn the LED on/off.
+node PWR 0 0 1
+# editor-pos 0 32 48
+power-voltage 0 5
+node GND 0 0 1
+# editor-pos 1 32 416
+node BC547 1 0 1
+# editor-pos 2 640 192
+transistor 2 id onsemi_BC547
+transistor 2 part BC547
+transistor 2 manufacturer onsemi
+transistor 2 revision BC550D_Rev6_2026-02
+transistor 2 url https://www.onsemi.com/pdf/datasheet/bc550-d.pdf
+transistor 2 beta 200
+transistor 2 reverse_beta 3
+transistor 2 saturation_current 1.4024479654411567e-14
+transistor 2 thermal_voltage 0.025692579
+transistor 2 vce_max 45
+transistor 2 vcb_max 50
+transistor 2 veb_max 6
+transistor 2 ic_max 0.1
+transistor 2 power_max 0.5
+transistor 2 gain_min 110
+transistor 2 gain_max 800
+# editor-model 2 onsemi_BC547
+node RESISTOR 1 0 1000
+# editor-pos 3 384 48
+node LED2 1 0 0
+# editor-pos 4 640 48
+led-model 4 1.8 0.01 20
+node SWITCH 1 0 1
+# editor-pos 5 224 224
+node RESISTOR 1 0 47000
+# editor-pos 6 400 224
+node RESISTOR 1 0 100000
+# editor-pos 7 432 384
+rail 0 1 +5V
+rail 1 2 GND
+rail-next 3
+join 0 1 0 3 0 0
+join 3 1 0 4 0 0
+join 4 1 0 2 1 0
+join 2 1 1 1 1 0
+join 0 1 0 5 0 0
+join 5 1 0 6 0 0
+join 6 1 0 2 0 0
+join 2 0 0 7 1 0
+join 7 0 0 1 1 0
+# editor-wire-route 3 2 512
+# editor-wire-route 4 2 160
+# editor-wire-route 8 2 512

@@ -1,0 +1,26 @@
+LG1
+# Red LED branch with a voltmeter attached to the mid-wire junction (node 6).
+node PWR 0 0 1
+node RESISTOR 1 0 330
+node LED2 1 0 0
+node AMMETER 1 0 1
+node GND 0 0 1
+node VOLTMETER 1 0 1
+node JUNCTION 1 0 1
+led-model 2 1.8 0.01 20
+wire 0 0 1 0
+wire 1 0 6 0
+wire 6 0 2 0
+wire 2 0 3 0
+join 3 1 0 4 1 0
+wire 6 0 5 0
+join 5 1 0 2 1 0
+# editor-pos 0 0 128
+# editor-pos 1 240 128
+# editor-pos 2 480 128
+# editor-pos 3 720 128
+# editor-pos 4 960 128
+# editor-mirror 4 1
+# editor-pos 5 480 -64
+# editor-pos 6 416 172
+# editor-wire-route 5 1 416

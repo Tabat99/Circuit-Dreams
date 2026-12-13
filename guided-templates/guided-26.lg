@@ -1,0 +1,164 @@
+LG1
+# circuit-title: Inductor - current builds and decays
+# guided-title: Inductor - current builds and decays
+# Ideal RL step-response lesson, with a flyback discharge path.
+node PWR 0 0 1
+# editor-overbars 0 0
+# editor-model 0 generic
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 32.000 0.000
+power-voltage 0 5
+rail 0 1 +5V
+# editor-rail-default 0
+node GND 0 0 1
+# editor-overbars 1 0
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 160.000 0.000
+rail 1 2 GROUND
+# editor-rail-default 1
+node NOTE 0 0 1
+# editor-overbars 2 0
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 32.000 112.000
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 494e445543544f52202d2043555252454e54204255494c445320414e44204445434159530a0a416e20696e647563746f722073746f72657320656e6572677920696e2061206d61676e65746963206669656c6420616e64206f70706f73657320
+# editor-note-text 2 96 6368616e67657320696e2063757272656e742e0a0a312e20436c69636b2052756e2e2053573120737461727473204f50454e3a204d312073686f756c6420726561642061626f75742030412e0a322e20436c69636b2053573120434c4f534544
+# editor-note-text 2 192 2e2043757272656e74207269736573206772616475616c6c7920696e7374656164206f66206a756d70696e6720746f206974732066696e616c2076616c75652e0a332e20416674657220312073696d756c61746564207365636f6e642c206578
+# editor-note-text 2 288 706563742061626f757420302e30333241202833326d41292e0a342e204166746572207365766572616c207365636f6e64732c20697420617070726f616368657320302e30353041202835306d41292c20736574206d61696e6c792062792035
+# editor-note-text 2 384 5620616e642052312e0a352e20436c69636b20535731204f50454e2e2043757272656e74206b6565707320666c6f77696e6720696e207468652073616d6520646972656374696f6e2c207468656e2066616c6c7320746f207a65726f2e0a362e
+# editor-note-text 2 480 204d32206d65617375726573204c31277320766f6c746167653a20706f73697469766520647572696e67206275696c642d75702c206e656172207a65726f207768656e207374656164792c0a202020616e642062726965666c79206e65676174
+# editor-note-text 2 576 69766520647572696e67206469736368617267652e205468697320726576657273616c2069732065787065637465642e0a372e204f6e63652063757272656e74206973207a65726f2c206368616e6765204c3120746f2035304820616e642072
+# editor-note-text 2 672 65706561743a20746865206368616e6765206973206661737465722e0a0a4275696c642d75702074696d6520636f6e7374616e74204c2f52203d2031303048202f20313030206f686d73203d2061626f75742031207365636f6e642e0a546865
+# editor-note-text 2 768 20696465616c203130304820636f696c2069732064656c696265726174656c79206c6172676520746f206d616b652074686520656666656374206561737920746f2077617463682e
+node SWITCH 1 0 1
+# editor-overbars 3 0
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 256.000 544.000
+# editor-designator 3 SW1
+node SUPPLY_TAP 0 0 1
+# editor-overbars 4 0
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 96.000 544.000
+rail-bind 4 1 2
+node INDUCTOR 1 0 100
+# editor-overbars 5 0
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 480.000 544.000
+# editor-designator 5 L1
+node JUNCTION 1 0 1
+# editor-overbars 6 0
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 416.000 588.000
+node JUNCTION 1 0 1
+# editor-overbars 7 0
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 624.000 588.000
+node AMMETER 1 0 1
+# editor-overbars 8 0
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 688.000 544.000
+# editor-designator 8 M1
+node RESISTOR 1 0 100
+# editor-overbars 9 0
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 896.000 544.000
+# editor-designator 9 R1
+node GROUND_TAP 0 0 1
+# editor-overbars 10 0
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 1088.000 576.000
+rail-bind 10 1 2
+node VOLTMETER 1 0 1
+# editor-overbars 11 0
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 480.000 416.000
+# editor-designator 11 M2
+node DIODE 1 0 1
+# editor-overbars 12 0
+# editor-model 12 generic
+# editor-mirror 12 1
+# editor-rotation 12 0
+# editor-pos 12 704.000 688.000
+# editor-designator 12 D1
+diode 12 id generic
+diode 12 part Generic
+diode 12 manufacturer Generic
+diode 12 revision 1
+diode 12 url unspecified
+diode 12 conditions Generic_assumptions;_piecewise_linear;_capacitance/recovery_unspecified
+diode 12 vf 0.69999999999999996
+diode 12 rs 1
+diode 12 imax 0.14999999999999999
+diode 12 vr 75
+diode 12 pmax 0.5
+diode 12 cj -1
+diode 12 trr_ns -1
+diode 12 vz 0
+diode 12 rz 7
+diode 12 izt 0.049000000000000002
+diode 12 vf_max -1
+diode 12 vf_test_a -1
+diode 12 cj_bias -1
+diode 12 cj_hz -1
+diode 12 leak_a -1
+diode 12 leak_test_v -1
+diode 12 tj_max -1
+node GROUND_TAP 0 0 1
+# editor-overbars 13 0
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 944.000 720.000
+rail-bind 13 1 2
+node NOTE 0 0 1
+# editor-overbars 14 0
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 32.000 672.000
+# editor-note-align 14 0
+# editor-note-border 14 0
+# editor-note-size 14 1
+# editor-note-text 14 0 54484520464c594241434b20504154480a4431206973206f6666207768696c652053573120697320636c6f7365642e0a5768656e20535731206f70656e732c206974206c6574732063757272656e7420666c6f770a7468726f7567682044312c
+# editor-note-text 14 96 204c312c204d3120616e6420523120696e2061206c6f6f702e0a523120616e6420443120646973736970617465207468652073746f72656420656e657267792e0a4b65657020443120636f6e6e6563746564207768656e206578706572696d65
+# editor-note-text 14 192 6e74696e672e
+rail-next 3
+wire 4 0 3 0
+wire 3 0 6 0
+wire 6 0 5 0
+wire 5 0 7 0
+wire 7 0 8 0
+wire 8 0 9 0
+join 9 1 0 10 1 0
+wire 6 0 11 0
+join 7 1 0 11 1 0
+join 6 1 0 12 1 0
+join 12 0 0 13 1 0
+# editor-wire-point 7 0 416 460
+# editor-wire-point 8 0 624 460
+# editor-wire-point 9 0 416 732

@@ -1,0 +1,70 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 32.000 32.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 32.000 224.000
+node PWR 0 0 1
+# editor-model 2 generic
+power-voltage 2 3.2999999999999998
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 32.000 400.000
+node NAND 4 0 1
+logic-device 3 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-nominal 3 5
+logic-path 3 0 10 10 -1 -1
+logic-path 3 1 10 10 -1 -1
+logic-path 3 2 10 10 -1 -1
+logic-path 3 3 10 10 -1 -1
+logic-path 3 4 10 10 -1 -1
+logic-path 3 5 10 10 -1 -1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 640.000 224.000
+node SUPPLY_TAP 0 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 400.000 96.000
+node GROUND_TAP 0 0 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 544.000 448.000
+node RESISTOR 1 0 10000
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 1
+# editor-pos 6 400.000 192.000
+node SWITCH 1 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 480.000 352.000
+node SCOPE 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 832.000 224.000
+rail 0 1 +5V
+rail 1 2 GND
+rail 2 3 +3V3
+rail-bind 3 1 2
+rail-bind 4 1 0
+rail-bind 5 0 2
+rail-next 4
+wire 4 0 6 0
+wire 6 0 3 0
+wire 4 0 3 1
+wire 6 0 7 0
+wire 3 0 8 0
+join 7 1 0 5 1 0

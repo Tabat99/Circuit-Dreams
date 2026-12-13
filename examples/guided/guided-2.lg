@@ -1,0 +1,119 @@
+LG1
+# circuit-title: Push-button and pull-up
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 505553482d425554544f4e20414e442050554c4c2d55500a312e20436c69636b2052756e2e2052656c65617365643a207468652031304b2070756c6c2d757020686f6c647320746865204e4f5420696e707574206e6561722035563b204c4544
+# editor-note-text 2 96 206973206f66662e0a322e20486f6c64205052455353206f6e2074686520627574746f6e2e2054686520696e70757420676f657320746f2047524f554e443b20746865204e4f54206f7574707574206c696768747320746865204c45442e0a33
+# editor-note-text 2 192 2e2052656c6561736520746865206d6f7573653a2074686520696e70757420726973657320616761696e20616e6420746865204c454420676f6573206f75742e0a342e20546865206d65746572206d656173757265732074686520696e707574
+# editor-note-text 2 288 3a206e6561722030562068656c642c206e6561722035562072656c65617365642e0a352e20596f752063616e20616c736f2073656c6563742074686520627574746f6e20616e6420686f6c6420542e20546865207265736973746f72206c696d
+# editor-note-text 2 384 6974732063757272656e7420746f2047524f554e442e0a362e204e65766572207265706c616365207468652070756c6c2d7570207769746820612064697265637420504f57455220776972653a207072657373696e6720776f756c642073686f
+# editor-note-text 2 480 72742074686520737570706c792e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 0.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 96.000 400.000
+node RESISTOR 1 0 10000
+# editor-model 4 generic
+# editor-value-unit 4 1
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 192.000 400.000
+node NOT 3 0 1
+logic-device 5 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-latch 5 0 0 0 0
+logic-relative 5 0
+logic-nominal 5 5
+logic-path 5 0 10 10 -1 -1
+logic-path 5 1 10 10 -1 -1
+logic-path 5 2 10 10 -1 -1
+logic-path 5 3 10 10 -1 -1
+logic-path 5 4 10 10 -1 -1
+logic-path 5 5 10 10 -1 -1
+logic-path 5 6 10 10 -1 -1
+logic-path 5 7 10 10 -1 -1
+logic-path 5 8 10 10 -1 -1
+logic-path 5 9 10 10 -1 -1
+logic-path 5 10 10 10 -1 -1
+logic-path 5 11 10 10 -1 -1
+logic-path 5 12 10 10 -1 -1
+logic-path 5 13 10 10 -1 -1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 544.000 400.000
+node PUSH_NO 1 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 400.000 560.000
+node GROUND_TAP 0 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 576.000 592.000
+node VOLTMETER 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 224.000 720.000
+node GROUND_TAP 0 0 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 400.000 752.000
+node RESISTOR 1 0 1000
+# editor-model 10 generic
+# editor-value-unit 10 1
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 720.000 400.000
+node LED2 1 0 0
+# editor-model 11 generic
+led-model 11 1.8 0.01 20
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 928.000 400.000
+node GROUND_TAP 0 0 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 1104.000 432.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 0
+rail-bind 5 1 2
+rail-bind 7 0 2
+rail-bind 9 0 2
+rail-bind 12 0 2
+rail-next 3
+wire 3 0 4 0
+wire 4 0 5 0
+wire 4 0 6 0
+join 6 1 0 7 1 0
+# editor-wire-route 4 1 176
+join 6 0 0 8 0 0
+join 8 1 0 9 1 0
+wire 5 0 10 0
+wire 10 0 11 0
+join 11 1 0 12 1 0

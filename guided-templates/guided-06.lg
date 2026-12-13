@@ -1,0 +1,158 @@
+LG1
+# circuit-title: Zener regulator
+# guided-title: Zener regulator
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 9
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 5a454e455220524547554c41544f52202d2047454e4552494320352e3156204d4f44454c0a312e20436c69636b2052756e2e204120395620736f7572636520666565647320333330206f686d733b2074686520726576657273652d6269617365
+# editor-note-text 2 96 64205a656e657220686f6c6473204f5554206e65617220352e31562e0a322e2054686520322e324b207265736973746f7220697320746865206c6f61642e20546865206d65746572207265616473204f55542072656c617469766520746f2047
+# editor-note-text 2 192 524f554e442e0a332e204368616e676520504f57455220287573696e67207468652072656420504f57455220626c6f636b2061742074686520746f702920746f2037562c207468656e203132562e200a4f5554207374617973206e6561722069
+# editor-note-text 2 288 747320726174696e67207768696c65205a656e65722063757272656e74206368616e6765732e0a342e205472792034563a20746865726520697320746f6f206c6974746c6520766f6c7461676520666f7220627265616b646f776e3b20726567
+# editor-note-text 2 384 756c6174696f6e206973206c6f73742e20526573746f72652039562e0a352e204368616e676520746865206c6f61642066726f6d20322e324b20746f20323230206f686d733a20746865206865617679206c6f61642070756c6c73204f555420
+# editor-note-text 2 480 646f776e2e20526573746f726520322e324b2e0a362e20497365726965733d2856696e2d566f7574292f3333303b20496c6f61643d566f75742f323230303b20497a3d497365726965732d496c6f61643b20507a3d566f75742a497a2e0a372e
+# editor-note-text 2 576 204d6f64656c206c696d6974733a203130306d412c20302e35572e204b6565702074686520736572696573207265736973746f723b206f7665726c6f61647320617265206661756c74732e0a54726163652074686520636f6e74696e756f7573
+# editor-note-text 2 672 20737570706c792c205a656e657220616e64206c6f6164207769726573206261636b20746f2047524f554e442e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 0.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 0.000 352.000
+node GROUND_TAP 0 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 0.000 576.000
+node RESISTOR 1 0 330
+# editor-model 5 generic
+# editor-value-unit 5 1
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 64.000 352.000
+node JUNCTION 1 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 224.000 396.000
+node ZENER 1 0 1
+diode 7 id generic
+diode 7 part Generic
+diode 7 manufacturer Generic
+diode 7 revision 1
+diode 7 url unspecified
+diode 7 conditions Generic_assumptions;_piecewise_linear;_capacitance/recovery_unspecified
+diode 7 vf 0.69999999999999996
+diode 7 rs 1
+diode 7 imax 0.10000000000000001
+diode 7 vr -1
+diode 7 pmax 0.5
+diode 7 cj -1
+diode 7 trr_ns -1
+diode 7 vz 5.0999999999999996
+diode 7 rz 7
+diode 7 izt 0.01
+diode 7 vf_max -1
+diode 7 vf_test_a -1
+diode 7 cj_bias -1
+diode 7 cj_hz -1
+diode 7 leak_a -1
+diode 7 leak_test_v -1
+diode 7 tj_max -1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 3
+# editor-pos 7 400.000 464.000
+node JUNCTION 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 448.000 588.000
+node RESISTOR 1 0 2200
+# editor-model 9 generic
+# editor-value-unit 9 1
+# editor-mirror 9 0
+# editor-rotation 9 1
+# editor-pos 9 176.000 448.000
+node JUNCTION 1 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 224.000 588.000
+node VOLTMETER 1 0 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 496.000 352.000
+node NET_LABEL 1 0 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 32.000 352.000
+node NET_LABEL 1 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 48.000 544.000
+node NET_LABEL 1 0 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 192.000 352.000
+node JUNCTION 1 0 1
+# editor-model 15 generic
+# editor-mirror 15 0
+# editor-rotation 15 0
+# editor-pos 15 448.000 396.000
+node JUNCTION 1 0 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 48.000 588.000
+rail 0 1 +9V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 0
+rail-bind 4 0 2
+net-label 12 VCC
+# editor-net-tag 12 0
+net-label 13 GREF
+# editor-net-tag 13 0
+net-label 14 OUT
+# editor-net-tag 14 0
+rail-next 3
+wire 5 0 6 0
+# editor-wire-route 1 1 448
+join 7 0 0 8 0 0
+# editor-wire-route 2 1 223.999969
+wire 9 0 10 0
+join 6 0 0 14 0 0
+join 10 0 0 8 0 0
+join 6 0 0 15 0 0
+join 5 0 0 3 1 0
+join 11 0 0 15 0 0
+# editor-wire-route 8 1 528
+wire 11 0 8 0
+# editor-wire-route 9 2 588
+wire 4 0 16 0
+# editor-wire-route 10 2 588
+wire 16 0 10 0
+join 13 0 0 16 1 0
+join 9 0 0 6 0 0
+wire 7 0 15 0

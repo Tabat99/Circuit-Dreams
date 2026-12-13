@@ -1,0 +1,485 @@
+LG1
+# circuit-title: NAND D latch
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 44204c41544348204255494c542046524f4d20464f5552204e414e4420474154455320414e44204f4e45204e4f5420474154450a312e20436c69636b2052756e2e205377697463682031207365747320443b2073776974636820322069732045
+# editor-note-text 2 96 4e20616e6420737461727473204f4e2e204420696e697469616c6c79204c4f5720676976657320513d302e0a322e205769746820454e204f4e2c206368616e676520443a205120666f6c6c6f7773206974206166746572207468652067617465
+# editor-note-text 2 192 73272070726f7061676174696f6e2064656c6179732e0a332e205475726e20454e204f46462e204368616e6765204420616761696e3a205120686f6c647320746865206c6173742076616c75652e205475726e20454e204f4e20746f20757064
+# editor-note-text 2 288 6174652069742e0a342e20546865204e4f542067617465206d616b65732044422e2054776f204e414e4420676174657320637265617465206163746976652d4c4f57205362617220616e6420526261722e0a352e205468652066696e616c2063
+# editor-note-text 2 384 726f73732d636f75706c6564204e414e4420706169722073746f726573205120616e642051423b20746865206d65746572732073686f7720626f74682e0a362e2054686973206973206c6576656c2d73656e7369746976652c206e6f7420616e
+# editor-note-text 2 480 20656467652d74726967676572656420666c69702d666c6f702e0a372e20537461727475702069732064656c696265726174656c7920656e61626c6564207769746820443d302e205769746820454e204c4f5720617420706f7765722d75702c
+# editor-note-text 2 576 20737461746520697320756e6365727461696e2e0a382e205265616c20676174652064656c6179732063616e2063617573652062726965662068617a61726473207768656e2044206368616e6765733b2061766f6964207573696e6720746869
+# editor-note-text 2 672 73206173206120676c697463682066696c7465722e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 0.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 0.000 352.000
+node GROUND_TAP 0 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 0.000 1104.000
+node JUNCTION 1 0 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 64.000 396.000
+node JUNCTION 1 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 64.000 1116.000
+node DIP2 2 0 2
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 192.000 432.000
+node JUNCTION 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 64.000 476.000
+node JUNCTION 1 0 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 64.000 508.000
+node JUNCTION 1 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 352.000 476.000
+node JUNCTION 1 0 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 352.000 508.000
+node NOT 3 0 1
+logic-device 12 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-latch 12 0 0 0 0
+logic-relative 12 0
+logic-nominal 12 5
+logic-path 12 0 10 10 -1 -1
+logic-path 12 1 10 10 -1 -1
+logic-path 12 2 10 10 -1 -1
+logic-path 12 3 10 10 -1 -1
+logic-path 12 4 10 10 -1 -1
+logic-path 12 5 10 10 -1 -1
+logic-path 12 6 10 10 -1 -1
+logic-path 12 7 10 10 -1 -1
+logic-path 12 8 10 10 -1 -1
+logic-path 12 9 10 10 -1 -1
+logic-path 12 10 10 10 -1 -1
+logic-path 12 11 10 10 -1 -1
+logic-path 12 12 10 10 -1 -1
+logic-path 12 13 10 10 -1 -1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 192.000 688.000
+node JUNCTION 1 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 64.000 732.000
+node JUNCTION 1 0 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 336.000 732.000
+node NAND 4 0 1
+logic-device 15 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-latch 15 0 0 0 0
+logic-relative 15 0
+logic-nominal 15 5
+logic-path 15 0 10 10 -1 -1
+logic-path 15 1 10 10 -1 -1
+logic-path 15 2 10 10 -1 -1
+logic-path 15 3 10 10 -1 -1
+logic-path 15 4 10 10 -1 -1
+logic-path 15 5 10 10 -1 -1
+logic-path 15 6 10 10 -1 -1
+logic-path 15 7 10 10 -1 -1
+logic-path 15 8 10 10 -1 -1
+logic-path 15 9 10 10 -1 -1
+logic-path 15 10 10 10 -1 -1
+logic-path 15 11 10 10 -1 -1
+logic-path 15 12 10 10 -1 -1
+logic-path 15 13 10 10 -1 -1
+# editor-model 15 generic
+# editor-mirror 15 0
+# editor-rotation 15 0
+# editor-pos 15 576.000 432.000
+node JUNCTION 1 0 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 448.000 476.000
+node JUNCTION 1 0 1
+# editor-model 17 generic
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 720.000 492.000
+node JUNCTION 1 0 1
+# editor-model 18 generic
+# editor-mirror 18 0
+# editor-rotation 18 0
+# editor-pos 18 448.000 508.000
+node NAND 4 0 1
+logic-device 19 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-latch 19 0 0 0 0
+logic-relative 19 0
+logic-nominal 19 5
+logic-path 19 0 10 10 -1 -1
+logic-path 19 1 10 10 -1 -1
+logic-path 19 2 10 10 -1 -1
+logic-path 19 3 10 10 -1 -1
+logic-path 19 4 10 10 -1 -1
+logic-path 19 5 10 10 -1 -1
+logic-path 19 6 10 10 -1 -1
+logic-path 19 7 10 10 -1 -1
+logic-path 19 8 10 10 -1 -1
+logic-path 19 9 10 10 -1 -1
+logic-path 19 10 10 10 -1 -1
+logic-path 19 11 10 10 -1 -1
+logic-path 19 12 10 10 -1 -1
+logic-path 19 13 10 10 -1 -1
+# editor-model 19 generic
+# editor-mirror 19 0
+# editor-rotation 19 0
+# editor-pos 19 576.000 688.000
+node JUNCTION 1 0 1
+# editor-model 20 generic
+# editor-mirror 20 0
+# editor-rotation 20 0
+# editor-pos 20 448.000 732.000
+node JUNCTION 1 0 1
+# editor-model 21 generic
+# editor-mirror 21 0
+# editor-rotation 21 0
+# editor-pos 21 720.000 748.000
+node JUNCTION 1 0 1
+# editor-model 22 generic
+# editor-mirror 22 0
+# editor-rotation 22 0
+# editor-pos 22 448.000 764.000
+node NAND 4 0 1
+logic-device 23 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-latch 23 0 0 0 0
+logic-relative 23 0
+logic-nominal 23 5
+logic-path 23 0 10 10 -1 -1
+logic-path 23 1 10 10 -1 -1
+logic-path 23 2 10 10 -1 -1
+logic-path 23 3 10 10 -1 -1
+logic-path 23 4 10 10 -1 -1
+logic-path 23 5 10 10 -1 -1
+logic-path 23 6 10 10 -1 -1
+logic-path 23 7 10 10 -1 -1
+logic-path 23 8 10 10 -1 -1
+logic-path 23 9 10 10 -1 -1
+logic-path 23 10 10 10 -1 -1
+logic-path 23 11 10 10 -1 -1
+logic-path 23 12 10 10 -1 -1
+logic-path 23 13 10 10 -1 -1
+# editor-model 23 generic
+# editor-mirror 23 0
+# editor-rotation 23 0
+# editor-pos 23 960.000 624.000
+node JUNCTION 1 0 1
+# editor-model 24 generic
+# editor-mirror 24 0
+# editor-rotation 24 0
+# editor-pos 24 832.000 668.000
+node JUNCTION 1 0 1
+# editor-model 25 generic
+# editor-mirror 25 0
+# editor-rotation 25 0
+# editor-pos 25 1104.000 684.000
+node JUNCTION 1 0 1
+# editor-model 26 generic
+# editor-mirror 26 0
+# editor-rotation 26 0
+# editor-pos 26 928.000 700.000
+node NAND 4 0 1
+logic-device 27 generic Generic Unspecified 1 4.5 5.5 1.5 3.5
+logic-latch 27 0 0 0 0
+logic-relative 27 0
+logic-nominal 27 5
+logic-path 27 0 10 10 -1 -1
+logic-path 27 1 10 10 -1 -1
+logic-path 27 2 10 10 -1 -1
+logic-path 27 3 10 10 -1 -1
+logic-path 27 4 10 10 -1 -1
+logic-path 27 5 10 10 -1 -1
+logic-path 27 6 10 10 -1 -1
+logic-path 27 7 10 10 -1 -1
+logic-path 27 8 10 10 -1 -1
+logic-path 27 9 10 10 -1 -1
+logic-path 27 10 10 10 -1 -1
+logic-path 27 11 10 10 -1 -1
+logic-path 27 12 10 10 -1 -1
+logic-path 27 13 10 10 -1 -1
+# editor-model 27 generic
+# editor-mirror 27 0
+# editor-rotation 27 0
+# editor-pos 27 960.000 880.000
+node JUNCTION 1 0 1
+# editor-model 28 generic
+# editor-mirror 28 0
+# editor-rotation 28 0
+# editor-pos 28 832.000 924.000
+node JUNCTION 1 0 1
+# editor-model 29 generic
+# editor-mirror 29 0
+# editor-rotation 29 0
+# editor-pos 29 1104.000 940.000
+node JUNCTION 1 0 1
+# editor-model 30 generic
+# editor-mirror 30 0
+# editor-rotation 30 0
+# editor-pos 30 928.000 956.000
+node RESISTOR 1 0 10000
+# editor-model 31 generic
+# editor-value-unit 31 1
+# editor-mirror 31 0
+# editor-rotation 31 0
+# editor-pos 31 192.000 944.000
+node JUNCTION 1 0 1
+# editor-model 32 generic
+# editor-mirror 32 0
+# editor-rotation 32 0
+# editor-pos 32 64.000 988.000
+node JUNCTION 1 0 1
+# editor-model 33 generic
+# editor-mirror 33 0
+# editor-rotation 33 0
+# editor-pos 33 352.000 988.000
+node RESISTOR 1 0 10000
+# editor-model 34 generic
+# editor-value-unit 34 1
+# editor-mirror 34 0
+# editor-rotation 34 0
+# editor-pos 34 576.000 944.000
+node JUNCTION 1 0 1
+# editor-model 35 generic
+# editor-mirror 35 0
+# editor-rotation 35 0
+# editor-pos 35 448.000 988.000
+node JUNCTION 1 0 1
+# editor-model 36 generic
+# editor-mirror 36 0
+# editor-rotation 36 0
+# editor-pos 36 736.000 988.000
+node VOLTMETER 1 0 1
+# editor-model 37 generic
+# editor-mirror 37 0
+# editor-rotation 37 0
+# editor-pos 37 1280.000 640.000
+node JUNCTION 1 0 1
+# editor-model 38 generic
+# editor-mirror 38 0
+# editor-rotation 38 0
+# editor-pos 38 1152.000 684.000
+node JUNCTION 1 0 1
+# editor-model 39 generic
+# editor-mirror 39 0
+# editor-rotation 39 0
+# editor-pos 39 1440.000 684.000
+node VOLTMETER 1 0 1
+# editor-model 40 generic
+# editor-mirror 40 0
+# editor-rotation 40 0
+# editor-pos 40 1280.000 896.000
+node JUNCTION 1 0 1
+# editor-model 41 generic
+# editor-mirror 41 0
+# editor-rotation 41 0
+# editor-pos 41 1152.000 940.000
+node JUNCTION 1 0 1
+# editor-model 42 generic
+# editor-mirror 42 0
+# editor-rotation 42 0
+# editor-pos 42 1440.000 940.000
+node NET_LABEL 1 0 1
+# editor-model 43 generic
+# editor-mirror 43 0
+# editor-rotation 43 0
+# editor-pos 43 64.000 352.000
+node NET_LABEL 1 0 1
+# editor-model 44 generic
+# editor-mirror 44 0
+# editor-rotation 44 0
+# editor-pos 44 64.000 1072.000
+node NET_LABEL 1 0 1
+# editor-model 45 generic
+# editor-mirror 45 0
+# editor-rotation 45 0
+# editor-pos 45 352.000 432.000
+node NET_LABEL 1 0 1
+# editor-model 46 generic
+# editor-mirror 46 0
+# editor-rotation 46 0
+# editor-pos 46 352.000 464.000
+node NET_LABEL 1 0 1
+# editor-model 47 generic
+# editor-mirror 47 0
+# editor-rotation 47 0
+# editor-pos 47 336.000 688.000
+node NET_LABEL 1 0 1
+# editor-model 48 generic
+# editor-mirror 48 0
+# editor-rotation 48 0
+# editor-pos 48 720.000 448.000
+node NET_LABEL 1 0 1
+# editor-model 49 generic
+# editor-mirror 49 0
+# editor-rotation 49 0
+# editor-pos 49 720.000 704.000
+node NET_LABEL 1 0 1
+# editor-model 50 generic
+# editor-mirror 50 0
+# editor-rotation 50 0
+# editor-pos 50 1104.000 640.000
+node NET_LABEL 1 0 1
+# editor-model 51 generic
+# editor-mirror 51 0
+# editor-rotation 51 0
+# editor-pos 51 1104.000 896.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 0
+rail-bind 4 0 2
+rail-bind 12 1 2
+rail-bind 15 1 2
+rail-bind 19 1 2
+rail-bind 23 1 2
+rail-bind 27 1 2
+net-label 43 VCC
+# editor-net-tag 43 0
+net-label 44 GREF
+# editor-net-tag 44 0
+net-label 45 D
+# editor-net-tag 45 0
+net-label 46 EN
+# editor-net-tag 46 0
+net-label 47 DB
+# editor-net-tag 47 0
+net-label 48 Sbar
+# editor-net-tag 48 0
+net-label 49 Rbar
+# editor-net-tag 49 0
+net-label 50 Q
+# editor-net-tag 50 0
+net-label 51 QB
+# editor-net-tag 51 0
+rail-next 3
+wire 3 0 5 0
+wire 4 0 6 0
+join 7 0 0 8 0 0
+join 7 0 1 9 0 0
+wire 7 0 10 0
+wire 7 1 11 0
+join 12 0 0 13 0 0
+wire 12 0 14 0
+join 15 0 0 16 0 0
+wire 15 0 17 0
+join 15 0 1 18 0 0
+join 19 0 0 20 0 0
+wire 19 0 21 0
+join 19 0 1 22 0 0
+join 23 0 0 24 0 0
+wire 23 0 25 0
+join 23 0 1 26 0 0
+join 27 0 0 28 0 0
+wire 27 0 29 0
+join 27 0 1 30 0 0
+join 31 0 0 32 0 0
+wire 31 0 33 0
+join 34 0 0 35 0 0
+wire 34 0 36 0
+join 37 0 0 38 0 0
+wire 37 0 39 0
+join 40 0 0 41 0 0
+wire 40 0 42 0
+join 5 0 0 43 0 0
+join 6 0 0 44 0 0
+join 10 0 0 45 0 0
+join 11 0 0 46 0 0
+join 14 0 0 47 0 0
+join 17 0 0 48 0 0
+join 21 0 0 49 0 0
+join 25 0 0 50 0 0
+join 29 0 0 51 0 0
+join 5 0 0 8 0 0
+join 8 0 0 9 0 0
+# editor-wire-point 39 0 352 1116
+join 6 0 0 33 0 0
+# editor-wire-point 40 0 432 988
+# editor-wire-point 40 1 432 924
+# editor-wire-point 40 2 736 924
+join 33 0 0 36 0 0
+# editor-wire-point 41 0 944 988
+# editor-wire-point 41 1 944 1020
+# editor-wire-point 41 2 1440 1020
+join 36 0 0 42 0 0
+join 42 0 0 39 0 0
+# editor-wire-point 43 0 320 476
+# editor-wire-point 43 1 320 668
+# editor-wire-point 43 2 64 668
+join 10 0 0 13 0 0
+join 10 0 0 16 0 0
+# editor-wire-point 45 0 336 476
+# editor-wire-point 45 1 336 700
+# editor-wire-point 45 2 304 700
+# editor-wire-point 45 3 304 924
+# editor-wire-point 45 4 64 924
+join 10 0 0 32 0 0
+join 11 0 0 18 0 0
+# editor-wire-point 47 0 352 700
+# editor-wire-point 47 1 432 700
+# editor-wire-point 47 2 432 764
+join 11 0 0 22 0 0
+# editor-wire-point 48 0 368 508
+# editor-wire-point 48 1 368 684
+# editor-wire-point 48 2 464 684
+# editor-wire-point 48 3 464 988
+join 11 0 0 35 0 0
+join 14 0 0 20 0 0
+# editor-wire-point 50 0 832 492
+join 17 0 0 24 0 0
+# editor-wire-point 51 0 832 748
+join 21 0 0 28 0 0
+# editor-wire-point 52 0 1136 684
+# editor-wire-point 52 1 1136 764
+# editor-wire-point 52 2 896 764
+# editor-wire-point 52 3 896 956
+join 25 0 0 30 0 0
+join 25 0 0 38 0 0
+# editor-wire-point 54 0 1152 940
+# editor-wire-point 54 1 1152 844
+# editor-wire-point 54 2 912 844
+# editor-wire-point 54 3 912 700
+join 29 0 0 26 0 0
+join 29 0 0 41 0 0

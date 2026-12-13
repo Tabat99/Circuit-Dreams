@@ -1,0 +1,31 @@
+LG1
+# Toggle SWITCH2: first two LEDs change; third remains high.
+# Toggle SWITCH3: all three LEDs change together.
+node PWR 0 0 1.00
+# editor-pos 0 0 32
+node SWITCH2 2 1 1.00
+# editor-pos 1 240 32
+node SWITCH3 3 1 1.00
+# editor-pos 2 480 32
+node LED 1 0 1.00
+# editor-pos 3 720 16
+node LED 1 0 1.00
+# editor-pos 4 720 176
+node LED 1 0 1.00
+# editor-pos 5 720 336
+wire 0 0 1 0
+wire 0 0 1 1
+wire 1 0 2 0
+wire 1 1 2 1
+wire 0 0 2 2
+wire 2 0 3 0
+wire 2 1 4 0
+wire 2 2 5 0
+
+# Ground return for this digital demonstration; editor migrates legacy LEDs.
+node RESISTOR 1 0 10000
+# editor-pos 6 0 288
+node GND 0 0 1
+# editor-pos 7 208 288
+wire 0 0 6 0
+join 6 1 0 7 1 0

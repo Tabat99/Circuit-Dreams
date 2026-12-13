@@ -1,0 +1,90 @@
+LG1
+# circuit-title: Oscillator and scope
+# guided-title: Oscillator and scope
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 4f5343494c4c41544f5220414e442053434f50450a312e20436c69636b2052756e2e20546865206f7363696c6c61746f722070726f647563657320612031487a2073717561726520776176653a206f6e65206379636c65206561636820736563
+# editor-note-text 2 96 6f6e642e0a322e20546865204c4544206973206f6e20666f722061626f75742068616c662061207365636f6e642c207468656e206f666620666f722068616c662061207365636f6e642e0a332e20446f75626c652d636c69636b207468652073
+# editor-note-text 2 192 636f706520746f20696e737065637420746865207369676e616c2e20497473206672657175656e63792073686f756c6420736574746c65206e6561722031487a2e0a342e204368616e676520746865206f7363696c6c61746f7220746f203248
+# editor-note-text 2 288 7a3a20746865204c454420626c696e6b7320747769636520617320666173742e0a352e20454e206973207769726564204849474820746f20656e61626c6520746865206f7363696c6c61746f722e20497473206f757470757420766f6c746167
+# editor-note-text 2 384 6520636f6d65732066726f6d2069747320504f574552207261696c2e0a362e2055736520506175736520746f20696e73706563742061206d6f6d656e743b2052657365742073746172747320616761696e20756e706f77657265642e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 0.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 64.000 352.000
+node CLOCK 3 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 112.000 352.000
+node RESISTOR 1 0 1000
+# editor-model 5 generic
+# editor-value-unit 5 1
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 320.000 352.000
+node LED2 1 0 0
+# editor-model 6 generic
+led-model 6 1.8 0.01 20
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 480.000 352.000
+node GROUND_TAP 0 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 592.000 416.000
+node SCOPE 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 304.000 448.000
+node JUNCTION 1 0 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 320.000 396.000
+node JUNCTION 1 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 256.000 396.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 0
+rail-bind 4 1 2
+rail-bind 7 0 2
+rail-next 3
+wire 3 0 4 0
+# editor-wire-route 1 2 396
+wire 4 0 10 0
+wire 5 0 6 0
+join 6 1 0 7 1 0
+# editor-wire-route 4 2 396
+wire 9 0 5 0
+# editor-wire-route 5 2 396
+wire 10 0 9 0
+# editor-wire-point 6 0 256 492
+# editor-wire-point 6 1 256 396
+join 8 0 0 10 0 0

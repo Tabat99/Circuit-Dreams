@@ -1,0 +1,69 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 0.000 160.000
+node CLOCK 3 0 2
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 256.000 96.000
+node TFF 2 0 1
+flipflop 3 clock_q_ns 0
+flipflop 3 async_ns 0
+flipflop 3 setup_ns 0
+flipflop 3 hold_ns 0
+flipflop 3 recovery_ns 0
+flipflop 3 removal_ns 0
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 512.000 96.000
+node SUPPLY_TAP 0 0 1
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 192.000 96.000
+node SUPPLY_TAP 0 0 1
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 448.000 128.000
+node RESISTOR 1 0 1000
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 736.000 96.000
+node LED2 1 0 0
+# editor-model 7 generic
+led-model 7 1.8 0.01 20
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 880.000 96.000
+node GROUND_TAP 0 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 1008.000 128.000
+rail 0 1 +5V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-bind 3 1 2
+rail-bind 4 1 0
+rail-bind 5 1 0
+rail-bind 8 0 2
+rail-next 3
+wire 4 0 2 0
+wire 5 0 3 1
+wire 2 0 3 0
+wire 3 0 6 0
+wire 6 0 7 0
+join 7 1 0 8 1 0

@@ -1,0 +1,30 @@
+LG1
+node PWR 0 0 1
+node GND 0 0 1
+node CLOCK 3 0 1
+node RESISTOR 1 0 10000
+node CAPACITOR 1 0 0.00001
+node SCOPE 1 0 1
+node LED8 8 0 1
+wire 0 0 2 0
+wire 0 0 2 1
+wire 1 0 2 2
+wire 2 0 3 0
+wire 3 0 4 0
+join 4 1 0 1 1 0
+wire 3 0 5 0
+wire 3 0 6 0
+wire 3 0 6 1
+wire 3 0 6 2
+wire 3 0 6 3
+wire 3 0 6 4
+wire 3 0 6 5
+wire 3 0 6 6
+wire 3 0 6 7
+# editor-pos 0 16 32
+# editor-pos 1 16 352
+# editor-pos 2 192 32
+# editor-pos 3 384 32
+# editor-pos 4 576 32
+# editor-pos 5 768 32
+# editor-pos 6 576 224

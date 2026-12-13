@@ -1,0 +1,87 @@
+LG1
+# circuit-title: Capacitor charging and discharging
+# guided-title: Capacitor charging and discharging
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 434150414349544f52204348415247494e4720414e44204449534348415247494e470a312e20436c69636b2052756e2e204120302e3235487a206f7363696c6c61746f7220616c7465726e6174657320484947482f4c4f572065766572792074
+# editor-note-text 2 96 776f207365636f6e64732e0a322e205468652031304b207265736973746f7220616e64203130754620636170616369746f72206769766520612074696d6520636f6e7374616e74205220782043203d20302e31207365636f6e64732e0a332e20
+# editor-note-text 2 192 4f70656e207468652073636f706520616e642073657420436170747572652074696d65207370616e20746f2038207365636f6e647320746f20736565207265706561746564206375727665732e0a342e20416674657220656163682072697369
+# editor-note-text 2 288 6e6720656467652074686520636170616369746f72206368617267657320746f77617264732035563b2061667465722066616c6c696e6720697420646973636861726765732e0a352e204368616e67652074686520636170616369746f72206c
+# editor-note-text 2 384 69766520746f2031303075463a207468652074696d6520636f6e7374616e74206265636f6d65732031207365636f6e642e0a362e2041742031207365636f6e64206166746572206120726973652066726f6d207a65726f2c2065787065637420
+# editor-note-text 2 480 61626f757420332e3136562c206e6f7420616e20696e7374616e74206a756d7020746f2035562e0a372e20526573657420636c656172732074686520636170616369746f722773206368617267652e2052756e20737461727473207468652065
+# editor-note-text 2 576 78706572696d656e7420616761696e2e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 0.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 0.000 336.000
+node CLOCK 3 0 0.25
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 64.000 336.000
+node RESISTOR 1 0 10000
+# editor-model 5 generic
+# editor-value-unit 5 1
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 240.000 336.000
+node CAPACITOR 1 0 9.9999999999999991e-06
+# editor-model 6 generic
+# editor-value-unit 6 4
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 448.000 336.000
+node GROUND_TAP 0 0 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 576.000 368.000
+node SCOPE 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 448.000 448.000
+node JUNCTION 1 0 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 400.000 380.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 0
+rail-bind 4 1 2
+rail-bind 7 0 2
+rail-next 3
+wire 3 0 4 0
+# editor-wire-route 1 2 380
+wire 4 0 5 0
+# editor-wire-route 2 2 380
+wire 5 0 9 0
+join 6 1 0 7 1 0
+# editor-wire-route 4 2 380
+wire 9 0 6 0
+# editor-wire-point 5 0 416.000061 492
+# editor-wire-point 5 1 416.000061 492
+# editor-wire-point 5 2 400 492
+join 8 0 0 9 0 0

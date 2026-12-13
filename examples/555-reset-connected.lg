@@ -1,0 +1,125 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 -368.000 -64.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 -368.000 48.000
+node NE555 6 0 1
+timer 2 vmin 4.5
+timer 2 vmax 16
+timer 2 divider 5000
+timer 2 reset 0.69999999999999996
+timer 2 drop 1.2
+timer 2 rsource 5
+timer 2 rsink 20
+timer 2 rdischarge 20
+timer 2 imax 0.20000000000000001
+timer 2 iquiescent 0.0030000000000000001
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 16.000 -80.000
+node RESISTOR 1 0 330
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 240.000 -160.000
+node RESISTOR 1 0 68000
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 240.000 -80.000
+node LED2 1 0 0
+# editor-model 5 generic
+led-model 5 1.8 0.01 20
+# editor-mirror 5 0
+# editor-rotation 5 1
+# editor-pos 5 448.000 32.000
+node BC547 1 0 1
+transistor 6 id onsemi_BC547
+transistor 6 part BC547
+transistor 6 manufacturer onsemi
+transistor 6 revision BC550D_Rev6_2026-02
+transistor 6 url https://www.onsemi.com/pdf/datasheet/bc550-d.pdf
+transistor 6 beta 200
+transistor 6 reverse_beta 3
+transistor 6 saturation_current 1.4024479654411567e-14
+transistor 6 thermal_voltage 0.025692579
+transistor 6 vce_max 45
+transistor 6 vcb_max 50
+transistor 6 veb_max 6
+transistor 6 ic_max 0.10000000000000001
+transistor 6 power_max 0.5
+transistor 6 gain_min 110
+transistor 6 gain_max 800
+# editor-model 6 onsemi_BC547
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 384.000 -112.000
+node CAPACITOR_POL 1 0 4.6999999999999997e-05
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 1
+# editor-pos 7 -112.000 32.000
+node JUNCTION 1 0 1
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 -32.000 28.000
+node GROUND_TAP 0 0 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 -80.000 128.000
+node GROUND_TAP 0 0 1
+# editor-model 10 generic
+# editor-mirror 10 0
+# editor-rotation 10 0
+# editor-pos 10 480.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 224.000 -160.000
+node SUPPLY_TAP 0 0 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 -48.000 -32.000
+node JUNCTION 1 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 -64.000 12.000
+rail 0 1 +5V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-bind 9 0 2
+rail-bind 10 0 2
+rail-bind 11 1 0
+rail-bind 12 1 0
+rail-next 4
+# editor-wire-point 0 0 -64 -36
+join 2 0 0 13 0 0
+wire 2 0 4 0
+wire 4 0 6 0
+wire 6 1 5 0
+# editor-wire-point 4 0 496 -116
+join 3 1 0 6 1 0
+wire 8 0 2 2
+# editor-wire-point 6 0 352 140
+wire 4 0 8 0
+join 9 1 0 7 1 0
+join 10 1 0 5 1 0
+wire 11 0 3 0
+# editor-wire-point 10 0 -64 28
+wire 13 0 8 0
+join 7 0 0 13 0 0
+join 2 0 1 12 1 0

@@ -1,0 +1,141 @@
+LG1
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 0.000 176.000
+node I2CMASTER 4 0 1
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 192.000 0.000
+node EEPROM1026 8 0 1
+eeprom 3 part Generic_1026
+eeprom 3 manufacturer Generic
+eeprom 3 vmin 2.5
+eeprom 3 vmax 5.5
+eeprom 3 write_ms 3
+eeprom 3 max_hz 400000
+eeprom 3 low_hz 100000
+eeprom 3 taa_ns 900
+eeprom 3 low_taa_ns 3500
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 704.000 0.000
+node MCP7940N 8 0 1
+eeprom 4 part MCP7940N
+eeprom 4 manufacturer Microchip
+eeprom 4 vmin 1.8
+eeprom 4 vmax 5.5
+eeprom 4 write_ms 3
+eeprom 4 max_hz 400000
+eeprom 4 low_hz 100000
+eeprom 4 taa_ns 900
+eeprom 4 low_taa_ns 3500
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 448.000 320.000
+node BATTERY 1 0 3
+# editor-model 5 generic
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 192.000 544.000
+node CRYSTAL 1 0 32768
+crystal 6 9.9999999999999994e-12 1.6e-11
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 128.000 320.000
+node CAPACITOR 1 0 1.2000000000000001e-11
+# editor-model 7 generic
+# editor-value-unit 7 5
+# editor-mirror 7 0
+# editor-rotation 7 1
+# editor-pos 7 112.000 448.000
+node CAPACITOR 1 0 1.2000000000000001e-11
+# editor-model 8 generic
+# editor-value-unit 8 5
+# editor-mirror 8 0
+# editor-rotation 8 1
+# editor-pos 8 304.000 448.000
+node RESISTOR 1 0 4700
+# editor-model 9 generic
+# editor-value-unit 9 1
+# editor-mirror 9 0
+# editor-rotation 9 1
+# editor-pos 9 400.000 -128.000
+node RESISTOR 1 0 4700
+# editor-model 10 generic
+# editor-value-unit 10 1
+# editor-mirror 10 0
+# editor-rotation 10 1
+# editor-pos 10 512.000 -128.000
+node RESISTOR 1 0 10000
+# editor-model 11 generic
+# editor-value-unit 11 1
+# editor-mirror 11 0
+# editor-rotation 11 1
+# editor-pos 11 688.000 352.000
+node SUPPLY_TAP 0 0 1
+# editor-model 12 generic
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 432.000 -256.000
+node GROUND_TAP 0 0 1
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 32.000 384.000
+node NOTE 0 0 1
+# editor-note-align 14 0
+# editor-note-border 14 1
+# editor-note-size 14 1
+# editor-note-text 14 0 4d4350373934304e202b20454550524f4d20736861726564204932432064656d6f0a312e20446f75626c652d636c69636b20493243205554494c4954593b2073656c656374204c6f67207369676e616c732069662077616e7465642e0a322e20
+# editor-note-text 14 96 456e746572206120646174652f74696d6520616e6420636c69636b205365742074696d6520287365747320535420616e642056424154454e292e0a332e20436c69636b20526561642074696d652c207468656e20646f75626c652d636c69636b
+# editor-note-text 14 192 20746865205254434320746f20696e737065637420697473207265676973746572732e0a342e2050617573653a2074686520666974746564203320562062617474657279206b656570732074696d65207573696e67207265616c20656c617073
+# editor-note-text 14 288 6564207365636f6e64732e0a352e2052657365742f53746f703a206261636b7570206b656570732074696d6520616e64205352414d3b20493243206e65656473206d61696e20706f7765722e0a362e2052756e20726573746f726573206d6169
+# editor-note-text 14 384 6e20706f7765722e2054686520706f7765722d6661696c2074696d657374616d70732063616e20626520726561642e0a372e20454550524f4d206d6f64653a205772697465206279746573202864656661756c7420746578743a48656c6c6f20
+# editor-note-text 14 480 776f726c6421292c207468656e20526561642062797465732e0a53444120616e642053434c206561636820686176652061207265616c20342e374b2065787465726e616c2070756c6c2d75702e0a4372797374616c3a20333237363820487a2c
+# editor-note-text 14 576 2074776f203132207046206c6f616420636170616369746f72732e204d46503a2031304b2070756c6c2d75702e
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 0.000 720.000
+rail 0 1 +5V
+rail 1 2 GND
+rail-bind 2 1 2
+rail-bind 3 1 2
+rail-bind 4 1 2
+rail-bind 12 1 0
+rail-bind 13 0 2
+rail-next 3
+join 2 0 0 3 0 0
+join 2 0 0 4 0 0
+wire 12 0 9 0
+wire 9 0 2 0
+join 2 0 1 3 0 1
+join 2 0 1 4 0 1
+wire 12 0 10 0
+wire 10 0 2 1
+wire 13 0 3 2
+wire 13 0 3 3
+wire 13 0 3 4
+wire 13 0 5 0
+wire 5 0 4 4
+join 6 0 0 4 0 2
+wire 6 0 4 3
+join 7 0 0 4 0 2
+join 7 1 0 13 1 0
+join 8 0 0 4 0 3
+join 8 1 0 13 1 0
+wire 12 0 11 0
+join 11 1 0 4 1 0

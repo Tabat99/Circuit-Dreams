@@ -1,0 +1,189 @@
+LG1
+# circuit-title: SN76489AN sound player and LM386 amplifier
+# Layout comments are ignored by the CLI.
+# guided-title: SN76489AN sound player and LM386 amplifier
+node PWR 0 0 1
+# editor-overbars 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 -100.000
+node GND 0 0 1
+# editor-overbars 1 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 -100.000
+node NOTE 0 0 1
+# editor-overbars 2 1
+# editor-note-align 2 0
+# editor-note-border 2 1
+# editor-note-size 2 1
+# editor-note-text 2 0 534e3736343839414e20534f554e4420504c4159455220414e44204c4d3338364e2d3120414d504c49464945520a312e20436c69636b2052756e2e2054686520706c617965722073656e64732061206368616e6e656c2074657374207468726f
+# editor-note-text 2 96 756768207468652076697369626c6520382d626974206275732e0a322e20446f75626c652d636c69636b2050534720504c4159455220746f2073656c6563742061206d656c6f64792c2065666665637473206f722074687265652d7061727420
+# editor-note-text 2 192 64656d6f2e0a20202053656c656374696e6720612064656d6f20726573657473207468652073696d756c6174696f6e3b20506c61792073746172747320697420616761696e2e204c6f6f7020726570656174732069742e0a332e205468652052
+# editor-note-text 2 288 454144592072657475726e20616e6420434c4b2077697265206172652072657175697265643a20646973636f6e6e65637420434c4b20746f2073746f702063686970207772697465732e0a342e20446f75626c652d636c69636b20535045414b
+# editor-note-text 2 384 455220666f72206c697374656e696e6720766f6c756d6520616e64206d7574652e2053746172742071756965746c792e0a352e2054686520696e70757420636170616369746f722072656d6f7665732074686520636869702773204443206f66
+# editor-note-text 2 480 667365743b2074686520706f7420737461727473206174203230252e0a362e20546865204c4d33383620686173206761696e2032302077697468204741494e2070696e73206c656674206f70656e2e20497473206f7574707574207265737473
+# editor-note-text 2 576 206e65617220322e35562e0a372e2054686520323230754620636170616369746f7220626c6f636b732074686174204443206265666f72652074686520382d6f686d20617564696f206c6f61642e0a382e205468652031307546204259504153
+# editor-note-text 2 672 5320616e64203130306e4620737570706c7920636170616369746f7273206465636f75706c652074686520616d706c69666965722e0a416c6c206d75736963206973206f726967696e616c2e204c6f61642056474d2061636365707473206d6f
+# editor-note-text 2 768 6e6f20544920534e3736343839414e20636f6d6d616e642066696c65732c206e6f7420574156206f72204d50332e0a496d706f727465642066696c65732061726520656d626564646564207768656e207468652064657369676e206973207361
+# editor-note-text 2 864 7665642e2050617573652073696c656e636573206c697374656e696e672e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 320.000 -180.000
+node PSG_PLAYER 3 0 1
+# editor-overbars 3 1
+# editor-designator 3 M1
+audio-config 3 0.14999999999999999 0 1 1 0
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 0.000 220.000
+node SN76489 13 0 1
+# editor-overbars 4 1
+# editor-designator 4 IC1
+audio-config 4 0.14999999999999999 0 0 1 0
+# editor-model 4 generic
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 480.000 220.000
+node CAPACITOR 1 0 9.9999999999999995e-07
+# editor-overbars 5 1
+# editor-designator 5 C1
+# editor-model 5 generic
+# editor-value-unit 5 5
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 864.000 252.000
+node POTENTIOMETER 2 0 10000
+# editor-overbars 6 1
+# editor-designator 6 R1
+# editor-model 6 generic
+# editor-value-unit 6 1
+pot-position 6 0.80000000000000004
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 1056.000 252.000
+node GROUND_TAP 0 0 1
+# editor-overbars 7 1
+# editor-model 7 generic
+# editor-mirror 7 0
+# editor-rotation 7 0
+# editor-pos 7 992.000 348.000
+node LM386 7 0 1
+# editor-overbars 8 1
+# editor-designator 8 IC2
+audio-config 8 0.14999999999999999 0 0 1 0
+# editor-model 8 generic
+# editor-mirror 8 0
+# editor-rotation 8 0
+# editor-pos 8 1408.000 252.000
+node GROUND_TAP 0 0 1
+# editor-overbars 9 1
+# editor-model 9 generic
+# editor-mirror 9 0
+# editor-rotation 9 0
+# editor-pos 9 1344.000 348.000
+node CAPACITOR_POL 1 0 1.0000000000000001e-05
+# editor-overbars 10 1
+# editor-designator 10 C2
+# editor-model 10 generic
+# editor-value-unit 10 5
+# editor-mirror 10 0
+# editor-rotation 10 1
+# editor-pos 10 1280.000 500.000
+node GROUND_TAP 0 0 1
+# editor-overbars 11 1
+# editor-model 11 generic
+# editor-mirror 11 0
+# editor-rotation 11 0
+# editor-pos 11 1280.000 676.000
+node CAPACITOR_POL 1 0 0.00022000000000000001
+# editor-overbars 12 1
+# editor-designator 12 C3
+# editor-model 12 generic
+# editor-value-unit 12 5
+# editor-mirror 12 0
+# editor-rotation 12 0
+# editor-pos 12 1792.000 252.000
+node SPEAKER 2 0 1
+# editor-overbars 13 1
+# editor-designator 13 M2
+audio-config 13 0.14999999999999999 0 0 1 0
+# editor-model 13 generic
+# editor-mirror 13 0
+# editor-rotation 13 0
+# editor-pos 13 1984.000 252.000
+node GROUND_TAP 0 0 1
+# editor-overbars 14 1
+# editor-model 14 generic
+# editor-mirror 14 0
+# editor-rotation 14 0
+# editor-pos 14 1920.000 348.000
+node CAPACITOR 1 0 9.9999999999999995e-08
+# editor-overbars 15 1
+# editor-designator 15 C4
+# editor-model 15 generic
+# editor-value-unit 15 5
+# editor-mirror 15 0
+# editor-rotation 15 1
+# editor-pos 15 1728.000 492.000
+node SUPPLY_TAP 0 0 1
+# editor-overbars 16 1
+# editor-model 16 generic
+# editor-mirror 16 0
+# editor-rotation 16 0
+# editor-pos 16 1728.000 396.000
+node GROUND_TAP 0 0 1
+# editor-overbars 17 1
+# editor-model 17 generic
+# editor-mirror 17 0
+# editor-rotation 17 0
+# editor-pos 17 1728.000 668.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 2
+rail-bind 4 1 2
+rail-bind 7 0 2
+rail-bind 8 1 2
+rail-bind 9 0 2
+rail-bind 11 0 2
+rail-bind 14 0 2
+rail-bind 16 1 0
+rail-bind 17 0 2
+rail-next 3
+wire 3 0 4 0
+wire 3 1 4 1
+wire 3 2 4 2
+wire 3 3 4 3
+wire 3 4 4 4
+wire 3 5 4 5
+wire 3 6 4 6
+wire 3 7 4 7
+wire 3 8 4 8
+wire 3 9 4 9
+wire 3 10 4 10
+# editor-wire-point 11 0 816 264
+# editor-wire-point 11 1 816 160
+# editor-wire-point 11 2 -64 160
+# editor-wire-point 11 3 -64 264
+wire 4 0 3 0
+wire 4 1 5 0
+wire 5 0 6 0
+join 6 0 1 7 1 0
+wire 6 0 8 0
+join 8 0 1 9 1 0
+# editor-wire-point 17 0 1376 424
+# editor-wire-point 17 1 1376 496
+join 8 0 4 10 0 0
+join 10 1 0 11 1 0
+wire 8 0 12 0
+wire 12 0 13 0
+join 13 0 1 14 1 0
+wire 16 0 15 0
+join 15 1 0 17 1 0

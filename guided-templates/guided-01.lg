@@ -1,0 +1,60 @@
+LG1
+# circuit-title: Your first LED
+# guided-title: Your first LED
+# Layout comments are ignored by the CLI.
+node PWR 0 0 1
+# editor-model 0 generic
+power-voltage 0 5
+# editor-mirror 0 0
+# editor-rotation 0 0
+# editor-pos 0 0.000 0.000
+node GND 0 0 1
+# editor-model 1 generic
+# editor-mirror 1 0
+# editor-rotation 1 0
+# editor-pos 1 128.000 0.000
+node NOTE 0 0 1
+# editor-note-align 2 0
+# editor-note-border 2 0
+# editor-note-size 2 1
+# editor-note-text 2 0 594f5552204649525354204c45440a312e20436c69636b2052756e2e2043757272656e7420666c6f77732066726f6d2074686520504f574552206c696e6b207468726f75676820314b20616e6420746865204c454420746f2047524f554e442e
+# editor-note-text 2 96 0a322e2054686520726564204c45442073686f756c64206c696768742e20506175736520667265657a65732074686520636972637569743b2052657365742072656d6f76657320706f7765722e0a332e20446f75626c652d636c69636b207468
+# editor-note-text 2 192 65207265736973746f722e204368616e676520314b20746f20342e374b20616e64204170706c793a20746865204c4544206265636f6d65732064696d6d65722e0a342e2052657475726e20746f20314b2e2041742035562c206120726564204c
+# editor-note-text 2 288 45442074616b657320726f7567686c79202835202d20312e3829202f2031303030203d20332e326d412e0a352e20436c69636b20436865636b20746f20696e73706563742074686520636972637569742e205361766520417320746f206b6565
+# editor-note-text 2 384 7020796f7572206f776e206578706572696d656e742e
+# editor-model 2 generic
+# editor-mirror 2 0
+# editor-rotation 2 0
+# editor-pos 2 0.000 128.000
+node SUPPLY_TAP 0 0 1
+# editor-model 3 generic
+# editor-mirror 3 0
+# editor-rotation 3 0
+# editor-pos 3 96.000 400.000
+node RESISTOR 1 0 1000
+# editor-model 4 generic
+# editor-value-unit 4 1
+# editor-mirror 4 0
+# editor-rotation 4 0
+# editor-pos 4 192.000 400.000
+node LED2 1 0 0
+# editor-model 5 generic
+led-model 5 1.8 0.01 20
+# editor-mirror 5 0
+# editor-rotation 5 0
+# editor-pos 5 400.000 400.000
+node GROUND_TAP 0 0 1
+# editor-model 6 generic
+# editor-mirror 6 0
+# editor-rotation 6 0
+# editor-pos 6 576.000 432.000
+rail 0 1 +5V
+# editor-rail-default 0
+rail 1 2 GROUND
+# editor-rail-default 1
+rail-bind 3 1 0
+rail-bind 6 0 2
+rail-next 3
+wire 3 0 4 0
+wire 4 0 5 0
+join 5 1 0 6 1 0
