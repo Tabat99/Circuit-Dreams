@@ -2,7 +2,6 @@
  * Original Circuit Dreams project by mjd.
  * See NOTICE in the project root for GPLv3 section 7 terms.
  */
-/* Simulator API implementation, stepping, and LG1 persistence. */
 #include "record_scan.h"
 #include "atomic_save.h"
 #include "circuit_dreams.h"
@@ -19,7 +18,6 @@ struct cd_circuit {
     bool ready;
     char error[192];
 };
-/* Save the failure message and return false. */
 static bool fail(cd_circuit *c, const char *s) {
     if (c)
         snprintf(c->error, sizeof c->error, "%s", s);
@@ -33,11 +31,9 @@ static bool fail(cd_circuit *c, const char *s) {
 #include "parallel_config.h"
 #include "../include/lm319_model.h"
 #include "../include/ls_device_model.h"
-/* Return the switch count of the specified DIP component. */
 unsigned cd_dip_positions(cd_type t) {
     return t >= CD_DIP2 && t <= CD_DIP8 ? 2u << (t - CD_DIP2) : 0;
 }
-/* Set the simulated dip configuration. */
 bool cd_dip_configure(cd_circuit *c, unsigned n, unsigned mask) {
     if (!c || n >= c->circuit.nodes)
         return fail(c, "Invalid DIP switch");
@@ -48,32 +44,26 @@ bool cd_dip_configure(cd_circuit *c, unsigned n, unsigned mask) {
     c->electrical->settle_valid = false;
     return true;
 }
-/* Read the current DIP switch position bitmask. */
 bool cd_dip_mask(const cd_circuit *c, unsigned n, unsigned *mask) {
     if (!c || !mask || n >= c->circuit.nodes || !cd_dip_positions((cd_type)c->circuit.node[n].type))
         return false;
     *mask = (unsigned)c->electrical->parameter[n];
     return true;
 }
-/* Return the element count of an isolated resistor network. */
 unsigned cd_isolated_resistors(cd_type t) {
     return t >= CD_RISO4 && t <= CD_RISO8 ? (unsigned)(t - CD_RISO4 + 4) : 0;
 }
-/* Return the element count of a supported resistor component. */
 unsigned cd_resistor_elements(cd_type t) {
     if (cd_isolated_resistors(t))
         return cd_isolated_resistors(t);
     return t >= CD_RNET4 && t <= CD_RNET8 ? (unsigned)(t - CD_RNET4 + 4) : 0;
 }
-/* Test whether the component is a resistor. */
 bool cd_is_resistor(cd_type t) { return t == CD_RESISTOR || t == CD_POTENTIOMETER || cd_resistor_elements(t); }
-/* Return the pin count of the specified header. */
 unsigned cd_header_pins(cd_type t) {
     return t >= CD_HEADER1 && t <= CD_HEADER8
                ? (t == CD_HEADER8 ? 8u : (unsigned)(t - CD_HEADER1 + 1))
                : 0;
 }
-/* Set the simulated header configuration. */
 bool cd_header_configure(cd_circuit *c, unsigned n, unsigned mask) {
     if (!c || n >= c->circuit.nodes)
         return fail(c, "Invalid header node");
@@ -84,16 +74,13 @@ bool cd_header_configure(cd_circuit *c, unsigned n, unsigned mask) {
     c->ready = false;
     return true;
 }
-/* Read the current header jumper bitmask. */
 bool cd_header_jumpers(const cd_circuit *c, unsigned n, unsigned *mask) {
     if (!c || !mask || n >= c->circuit.nodes || !cd_header_pins((cd_type)c->circuit.node[n].type))
         return false;
     *mask = c->electrical->header_jumpers[n];
     return true;
 }
-/* Test whether the component is a flipflop. */
 bool cd_is_flipflop(cd_type t) { return (t >= CD_DFF && t <= CD_JKA) || t == CD_TFF; }
-/* Set the simulated flipflop configuration. */
 bool cd_flipflop_configure(cd_circuit *c, unsigned n, const cd_flipflop_model *m) {
     if (!c || !m || n >= c->circuit.nodes || !cd_is_flipflop((cd_type)c->circuit.node[n].type) ||
         !lf_valid(m))
@@ -102,16 +89,13 @@ bool cd_flipflop_configure(cd_circuit *c, unsigned n, const cd_flipflop_model *m
     c->ready = false;
     return true;
 }
-/* Copy the configured flipflop parameters to the caller. */
 bool cd_flipflop_parameters(const cd_circuit *c, unsigned n, cd_flipflop_model *m) {
     if (!c || !m || n >= c->circuit.nodes || !cd_is_flipflop((cd_type)c->circuit.node[n].type))
         return false;
     *m = c->electrical->ff[n];
     return true;
 }
-/* Test whether the component is a diode. */
 bool cd_is_diode(cd_type t) { return (t >= CD_DIODE && t <= CD_ZENER) || t == CD_1N4148; }
-/* Set the simulated diode configuration. */
 bool cd_diode_configure(cd_circuit *c, unsigned n, const cd_diode_model *m) {
     if (!c || !m || n >= c->circuit.nodes || !cd_is_diode((cd_type)c->circuit.node[n].type) ||
         !ld_valid(m) || ((c->circuit.node[n].type == GC_ZENER) != (m->vz > 0)))
@@ -120,14 +104,12 @@ bool cd_diode_configure(cd_circuit *c, unsigned n, const cd_diode_model *m) {
     c->ready = false;
     return true;
 }
-/* Copy the configured diode parameters to the caller. */
 bool cd_diode_parameters(const cd_circuit *c, unsigned n, cd_diode_model *m) {
     if (!c || !m || n >= c->circuit.nodes || !cd_is_diode((cd_type)c->circuit.node[n].type))
         return false;
     *m = c->electrical->diode[n];
     return true;
 }
-/* Set the simulated timer configuration. */
 bool cd_timer_configure(cd_circuit *c, unsigned n, const cd_timer_model *m) {
     if (!c || !m || n >= c->circuit.nodes || c->circuit.node[n].type != GC_NE555 || !lt_valid(m))
         return fail(c, "Invalid NE555 model");
@@ -135,18 +117,14 @@ bool cd_timer_configure(cd_circuit *c, unsigned n, const cd_timer_model *m) {
     c->ready = false;
     return true;
 }
-/* Copy the configured timer parameters to the caller. */
 bool cd_timer_parameters(const cd_circuit *c, unsigned n, cd_timer_model *m) {
     if (!c || !m || n >= c->circuit.nodes || c->circuit.node[n].type != GC_NE555)
         return false;
     *m = c->electrical->timer[n];
     return true;
 }
-/* Identify PNP transistor types. */
 bool cd_is_pnp(cd_type t) { return t >= CD_PNP && t <= CD_2N3906; }
-/* Test whether the component is a transistor. */
 bool cd_is_transistor(cd_type t) { return t == CD_NPN || t == CD_BC547 || cd_is_pnp(t); }
-/* Set the simulated transistor configuration. */
 bool cd_transistor_configure(cd_circuit *c, unsigned n, const cd_transistor_model *m) {
     if (!c || !m || n >= c->circuit.nodes || !cd_is_transistor((cd_type)c->circuit.node[n].type) ||
         !lb_valid(m))
@@ -155,18 +133,15 @@ bool cd_transistor_configure(cd_circuit *c, unsigned n, const cd_transistor_mode
     c->ready = false;
     return true;
 }
-/* Copy the configured transistor parameters to the caller. */
 bool cd_transistor_parameters(const cd_circuit *c, unsigned n, cd_transistor_model *m) {
     if (!c || !m || n >= c->circuit.nodes || !cd_is_transistor((cd_type)c->circuit.node[n].type))
         return false;
     *m = c->electrical->transistor[n];
     return true;
 }
-/* Find the EEPROM runtime state for a circuit node. */
 static LeEeprom *ei_node(const cd_circuit *c, unsigned n) {
     return c && n < c->circuit.nodes ? c->electrical->eeprom[n] : NULL;
 }
-/* Set the simulated EEPROM configuration. */
 bool cd_eeprom_configure(cd_circuit *c, unsigned n, const cd_eeprom_model *m) {
     LeEeprom *s = ei_node(c, n);
     if (!s || !m || !em_valid(m))
@@ -175,7 +150,6 @@ bool cd_eeprom_configure(cd_circuit *c, unsigned n, const cd_eeprom_model *m) {
     c->ready = false;
     return true;
 }
-/* Copy the configured EEPROM parameters to the caller. */
 bool cd_eeprom_parameters(const cd_circuit *c, unsigned n, cd_eeprom_model *m) {
     LeEeprom *s = ei_node(c, n);
     if (!s || !m)
@@ -183,7 +157,6 @@ bool cd_eeprom_parameters(const cd_circuit *c, unsigned n, cd_eeprom_model *m) {
     *m = s->model;
     return true;
 }
-/* Copy the requested range of bytes from simulated memory. */
 bool cd_eeprom_read_memory(const cd_circuit *c, unsigned n, unsigned a, void *data, size_t count) {
     if(pm_node(c,n))return pm_read(c,n,a,data,count,false);
     LeEeprom *s = ei_node(c, n);
@@ -197,7 +170,6 @@ bool cd_eeprom_read_memory(const cd_circuit *c, unsigned n, unsigned a, void *da
     }
     return true;
 }
-/* Write the supplied bytes into a valid simulated memory range. */
 bool cd_eeprom_write_memory(cd_circuit *c, unsigned n, unsigned a, const void *data, size_t count) {
     if(pm_node(c,n))return pm_import(c,n,a,data,count);
     LeEeprom *s = ei_node(c, n);
@@ -209,7 +181,6 @@ bool cd_eeprom_write_memory(cd_circuit *c, unsigned n, unsigned a, const void *d
     }
     return true;
 }
-/* Report EEPROM busy state, address pointer, and revision. */
 bool cd_eeprom_status(const cd_circuit *c, unsigned n, bool *busy, unsigned *pointer,
                       unsigned *revision) {
     CdParallel *pm=pm_node(c,n);
@@ -225,7 +196,6 @@ bool cd_eeprom_status(const cd_circuit *c, unsigned n, bool *busy, unsigned *poi
         *revision = s->revision;
     return true;
 }
-/* Associate a persistent editor memory identity with the simulator node. */
 bool cd_eeprom_identity(cd_circuit *c, unsigned n, unsigned id) {
     if(pm_node(c,n)){pm_node(c,n)->identity=id;return true;}
     LeEeprom *s = ei_node(c, n);
@@ -234,22 +204,18 @@ bool cd_eeprom_identity(cd_circuit *c, unsigned n, unsigned id) {
     s->identity = id;
     return true;
 }
-/* Return the persistent memory identity assigned to the simulator node. */
 unsigned cd_eeprom_get_identity(const cd_circuit *c, unsigned n) {
     if(pm_node(c,n))return pm_node(c,n)->identity;
     LeEeprom *s = ei_node(c, n);
     return s ? s->identity : 0;
 }
-/* Copy the configured crystal parameters to the caller. */
 bool cd_crystal_parameters(const cd_circuit*c,unsigned n,cd_crystal_model*m){if(!c||!m||n>=c->circuit.nodes||c->circuit.node[n].type!=GC_CRYSTAL)return false;*m=c->electrical->crystal[n];return true;}
-/* Set the simulated crystal model configuration. */
 bool cd_crystal_model_configure(cd_circuit*c,unsigned n,const cd_crystal_model*m){
  if(!c||n>=c->circuit.nodes||c->circuit.node[n].type!=GC_CRYSTAL||!cd_crystal_valid(m))return fail(c,"Invalid crystal Rm/Cm/C0/CL parameters");
  double w=6.283185307179586*cd_crystal_series_hz(c->electrical->parameter[n],m);
  if(1/(m->rm*m->cm*w)<10)return fail(c,"Crystal model requires Q >= 10");
  c->electrical->crystal[n]=*m;c->electrical->crystal_custom[n]=true;c->ready=false;return true;
 }
-/* Set the simulated crystal configuration. */
 bool cd_crystal_configure(cd_circuit *c, unsigned n, double hz, double lo, double hi) {
     if (!c || n >= c->circuit.nodes || c->circuit.node[n].type != GC_CRYSTAL || !isfinite(hz) ||
         hz <= 0 || hz > 1e9 || !isfinite(lo) || !isfinite(hi) || lo <= 0 || hi < lo || hi > 1e-6)
@@ -265,7 +231,6 @@ bool cd_crystal_configure(cd_circuit *c, unsigned n, double hz, double lo, doubl
     c->electrical->settle_valid = false;
     return true;
 }
-/* Queue a simulated I2C bus transfer. */
 bool cd_i2c_transfer(cd_circuit *c, unsigned n, unsigned slave, unsigned address, unsigned width,
                      const unsigned char *data, unsigned count, bool read, double hz, bool log) {
     if (!c || !c->ready || n >= c->circuit.nodes || !c->electrical->master[n] || (!read && !data))
@@ -275,7 +240,6 @@ bool cd_i2c_transfer(cd_circuit *c, unsigned n, unsigned slave, unsigned address
     c->electrical->settle_valid = false;
     return ok ? true : fail(c, "Invalid I2C transfer or utility busy");
 }
-/* Read the most recent simulated I2C transfer result and received bytes. */
 bool cd_i2c_result(const cd_circuit *c, unsigned n, bool *busy, bool *failed, unsigned char *data,
                    unsigned *count, char *status, size_t cap) {
     if (!c || n >= c->circuit.nodes || !c->electrical->master[n])
@@ -294,7 +258,6 @@ bool cd_i2c_result(const cd_circuit *c, unsigned n, bool *busy, bool *failed, un
     }
     return true;
 }
-/* Return the number of I2C log entries. */
 unsigned cd_i2c_log_count(const cd_circuit *c, unsigned n, bool *truncated) {
     if (!c || n >= c->circuit.nodes || !c->electrical->master[n])
         return 0;
@@ -303,7 +266,6 @@ unsigned cd_i2c_log_count(const cd_circuit *c, unsigned n, bool *truncated) {
         *truncated = m->truncated;
     return m->logs;
 }
-/* Read the requested I2C log value. */
 bool cd_i2c_log_get(const cd_circuit *c, unsigned n, unsigned index, cd_i2c_log_entry *entry) {
     if (!entry || !c || n >= c->circuit.nodes || !c->electrical->master[n] ||
         index >= c->electrical->master[n]->logs)
@@ -311,7 +273,6 @@ bool cd_i2c_log_get(const cd_circuit *c, unsigned n, unsigned index, cd_i2c_log_
     *entry = c->electrical->master[n]->log[index];
     return true;
 }
-/* Cancel the pending I2C operation. */
 void cd_i2c_cancel(cd_circuit *c, unsigned n) {
     if (c && n < c->circuit.nodes && c->electrical->master[n]) {
         LeMaster *m = c->electrical->master[n];
@@ -321,7 +282,6 @@ void cd_i2c_cancel(cd_circuit *c, unsigned n) {
     }
 }
 #include "electrical.h"
-/* Return the transistor currents. */
 bool cd_transistor_currents(const cd_circuit *c, unsigned n, double *ib, double *ic, double *ie) {
     if (!c || !c->ready || !ib || !ic || !ie || c->electrical->fault || n >= c->circuit.nodes ||
         !cd_is_transistor((cd_type)c->circuit.node[n].type))
@@ -333,7 +293,6 @@ bool cd_transistor_currents(const cd_circuit *c, unsigned n, double *ib, double 
     le_bjt_currents(c, n, ib, ic, ie);
     return true;
 }
-/* Read the requested RTCC clock value. */
 bool cd_rtcc_clock_get(const cd_circuit *c, unsigned n, cd_rtcc_clock *out) {
     LeEeprom *s = ei_node(c, n);
     if (!s || !s->is_rtc || !out)
@@ -348,7 +307,6 @@ bool cd_rtcc_clock_get(const cd_circuit *c, unsigned n, cd_rtcc_clock *out) {
                                (r->stamp_wait ? 8u : 0)};
     return true;
 }
-/* Set the requested RTCC clock value. */
 bool cd_rtcc_clock_set(cd_circuit *c, unsigned n, const cd_rtcc_clock *v) {
     LeEeprom *s = ei_node(c, n);
     if (!s || !s->is_rtc || !v || !isfinite(v->fraction) || v->fraction < 0 || v->fraction >= 1 ||
@@ -369,7 +327,6 @@ bool cd_rtcc_clock_set(cd_circuit *c, unsigned n, const cd_rtcc_clock *v) {
     r->stamp_wait = v->flags & 8;
     return true;
 }
-/* Advance wall-clock-driven RTC devices while simulation is paused. */
 bool cd_rtcc_wall_tick(cd_circuit *c, double seconds) {
     if (!c || !c->ready || !isfinite(seconds) || seconds < 0)
         return false;
@@ -379,7 +336,6 @@ bool cd_rtcc_wall_tick(cd_circuit *c, double seconds) {
     c->electrical->settle_valid = false;
     return le_settle(&c->circuit, &c->runtime, c);
 }
-/* Check whether a real-time clock needs wall-clock updates. */
 bool cd_rtcc_wall_active(const cd_circuit *c) {
     if (!c)
         return false;
@@ -388,7 +344,6 @@ bool cd_rtcc_wall_active(const cd_circuit *c) {
             return true;
     return false;
 }
-/* Report whether the RTC oscillator and its backup supply are active. */
 bool cd_rtcc_info(const cd_circuit *c, unsigned n, bool *osc, bool *backup) {
     LeEeprom *s = ei_node(c, n);
     if (!s || !s->is_rtc)
@@ -403,30 +358,21 @@ bool cd_rtcc_info(const cd_circuit *c, unsigned n, bool *osc, bool *backup) {
 #include "scope.h"
 #include "logic_analyser.h"
 #include "logic_model_io.h"
-/* Test whether the component is a push button. */
 bool cd_is_push_button(cd_type t) { return t == CD_PUSH_NO || t == CD_PUSH_NC; }
-/* Return the descriptive component name from the catalogue. */
 const char *cd_type_description(cd_type t){return cd_component_valid(t)?cd_component_info[t].display:"?";}
-/* Return the saved-file token for a component type. */
 const char *cd_type_name(cd_type t) {
     return cd_component_valid(t) ? cd_component_info[t].token : "?";
 }
-/* Return the number of signal inputs, apart from power connections. */
 unsigned cd_type_signal_inputs(cd_type t) { return (unsigned)gr_gate_inputs(t); }
-/* Return the output-terminal count for a component type. */
 unsigned cd_type_outputs(cd_type t) { return (unsigned)gr_gate_outputs(t); }
-/* Check whether the component type supports a variable input count. */
 bool cd_type_variable(cd_type t) { return gr_gate_variable(t); }
-/* Check whether the type is available. */
 bool cd_type_available(cd_type t) {
     return cd_component_valid(t) && t != CD_UNUSED7 && t != CD_UNUSED8 &&
            t != CD_UNUSED20 && t != CD_CMD && t != CD_QUERY;
 }
-/* Return the initial input count for a new component. */
 unsigned cd_type_default_inputs(cd_type t) {
     return t == CD_CLOCK ? 3 : cd_type_signal_inputs(t) + (cd_is_logic(t) ? 2 : 0);
 }
-/* Parse the type from its stored form. */
 int cd_type_parse(const char *s) {
     if (s)
         for (int i = 0; i < CD_TYPES; i++)
@@ -434,16 +380,13 @@ int cd_type_parse(const char *s) {
                 return i;
     return -1;
 }
-/* Calculate the maximum analogue matrix size for a node limit. */
 size_t cd_matrix_max_bytes(unsigned nodes) {
     size_t rows = nodes <= CD_MAX_NODES ? (size_t)nodes * 4 : 0;
     return rows * (rows + 1) * sizeof(double);
 }
-/* Allocate an empty simulator circuit. */
 cd_circuit *cd_create(void) {
     return cd_create_with_matrix_limit(CD_MAX_NODES);
 }
-/* Allocate a circuit with a caller-selected analogue matrix limit. */
 cd_circuit *cd_create_with_matrix_limit(unsigned nodes) {
     if (!nodes || nodes > CD_MAX_NODES)
         return NULL;
@@ -462,7 +405,6 @@ cd_circuit *cd_create_with_matrix_limit(unsigned nodes) {
     c->circuit.rows = 200;
     return c;
 }
-/* Release the circuit and all simulator-owned device state. */
 void cd_destroy(cd_circuit *c) {
     if (c) {
         for (unsigned n = 0; n < c->circuit.nodes; n++) {
@@ -483,11 +425,8 @@ void cd_destroy(cd_circuit *c) {
     }
     free(c);
 }
-/* Return the current simulator error message. */
 const char *cd_error(const cd_circuit *c) { return c ? c->error : "Null circuit"; }
-/* Return the number of nodes in the circuit. */
 unsigned cd_node_count(const cd_circuit *c) { return c ? c->circuit.nodes : 0; }
-/* Validate a component and add it to the circuit, returning its node index. */
 int cd_add(cd_circuit *c, cd_type t, unsigned inputs, bool initial, double rate) {
     if (!c)
         return -1;
@@ -628,7 +567,6 @@ int cd_add(cd_circuit *c, cd_type t, unsigned inputs, bool initial, double rate)
     c->error[0] = 0;
     return (int)i;
 }
-/* Join two terminals after validating the endpoints and checking for duplicates. */
 bool cd_join(cd_circuit *c, unsigned a, bool ao, unsigned ap, unsigned b, bool bo, unsigned bp) {
     if (!c)
         return false;
@@ -651,22 +589,18 @@ bool cd_join(cd_circuit *c, unsigned a, bool ao, unsigned ap, unsigned b, bool b
     c->error[0] = 0;
     return true;
 }
-/* Connect a source output to a destination input. */
 bool cd_connect(cd_circuit *c, unsigned s, unsigned o, unsigned t, unsigned i) {
     return cd_join(c, s, true, o, t, false, i);
 }
-/* Retain the deprecated callback registration entry point for source compatibility. */
 void cd_callbacks(cd_circuit *c, cd_query_fn q, cd_command_fn cmd, void *ctx) {
     (void)c; (void)q; (void)cmd; (void)ctx;
 }
-/* Enable or disable the requirement for a valid ground reference. */
 void cd_require_ground(cd_circuit *c, bool required) {
     if (c) {
         c->electrical->require_ground = required;
         c->ready = false;
     }
 }
-/* Reinitialise the runtime and solve the starting state from the circuit definition. */
 bool cd_reset(cd_circuit *c) {
     if (!c)
         return false;
@@ -717,6 +651,7 @@ bool cd_reset(cd_circuit *c) {
     memset(c->electrical->latch_seen, 0, sizeof c->electrical->latch_seen);
     memset(c->electrical->latch_data, CD_UNKNOWN, sizeof c->electrical->latch_data);
     memset(c->electrical->meter,0,sizeof c->electrical->meter);
+    memset(c->electrical->winding_rms, 0, sizeof c->electrical->winding_rms);
     memset(c->electrical->winding_i,0,sizeof c->electrical->winding_i);
     memset(c->electrical->logic_hi, 0, sizeof c->electrical->logic_hi);
     memset(c->electrical->logic_lo, 0, sizeof c->electrical->logic_lo);
@@ -775,14 +710,12 @@ bool cd_reset(cd_circuit *c) {
     c->error[0] = 0;
     return true;
 }
-/* Set the power state and reset simulation. */
 bool cd_reset_power(cd_circuit *c, bool powered) {
     if (!c)
         return false;
     c->electrical->power_off = !powered;
     return cd_reset(c);
 }
-/* Set the requested input value. */
 bool cd_set_input(cd_circuit *c, unsigned n, bool v) {
     if (!c)
         return false;
@@ -794,7 +727,6 @@ bool cd_set_input(cd_circuit *c, unsigned n, bool v) {
     c->runtime.input[n] = (uint8_t)v;
     return true;
 }
-/* Return the displayed brightness of a seven-segment output. */
 double cd_segment_brightness(const cd_circuit *c,unsigned n,unsigned p) {
     if (!c || !c->ready || n>=c->circuit.nodes || p>=8 || !le_segments(c->circuit.node[n].type) || c->electrical->power_off) return 0;
     const CdElectrical *e=c->electrical;
@@ -802,7 +734,6 @@ double cd_segment_brightness(const cd_circuit *c,unsigned n,unsigned p) {
     if(e->floating[a] || e->floating[b] || e->unknown[a] || e->unknown[b] || (e->segment_failed[n]&(1u<<p))) return 0;
     return fmin(1,fmax(0,((c->circuit.node[n].type==GC_DISPLAY7_CA?-1:1)*(e->voltage[a]-e->voltage[b])-e->led_vf[n])/e->led_rs[n]/e->led_max[n]));
 }
-/* Set the simulated potentiometer wiper position. */
 bool cd_potentiometer_position(cd_circuit *c, unsigned n, double position) {
     if (!c || n >= c->circuit.nodes || c->circuit.node[n].type != GC_POTENTIOMETER ||
         !isfinite(position) || position < 0 || position > 1) return fail(c,"Invalid potentiometer position");
@@ -810,12 +741,10 @@ bool cd_potentiometer_position(cd_circuit *c, unsigned n, double position) {
     c->electrical->settle_valid = false;
     return true;
 }
-/* Copy the configured potentiometer parameters to the caller. */
 bool cd_potentiometer_parameters(const cd_circuit *c,unsigned n,double *position) {
     if (!c || !position || n>=c->circuit.nodes || c->circuit.node[n].type!=GC_POTENTIOMETER) return false;
     *position=c->electrical->pot_position[n]; return true;
 }
-/* Change the value of a supported passive component. */
 bool cd_passive_value(cd_circuit *c, unsigned n, double value) {
     if (!c || n >= c->circuit.nodes)
         return fail(c, "Invalid passive node");
@@ -828,7 +757,6 @@ bool cd_passive_value(cd_circuit *c, unsigned n, double value) {
     c->electrical->settle_valid = false;
     return true;
 }
-/* Set the frequency of a simulated clock source. */
 bool cd_clock_frequency(cd_circuit *c, unsigned n, double hz) {
     if (!c || n >= c->circuit.nodes || c->circuit.node[n].type != GC_CLOCK || !isfinite(hz) ||
         hz < 0 || hz > 999e6)
@@ -842,7 +770,6 @@ bool cd_clock_frequency(cd_circuit *c, unsigned n, double hz) {
     c->electrical->parameter[n] = hz;
     return true;
 }
-/* Estimate the next useful simulation interval from active circuit events. */
 double cd_step_quantum(const cd_circuit *c) {
     double h = c && c->ready ? le_step_size(c) : 1.0 / 240;
     if(c&&c->analyser&&c->analyser->info.running) {
@@ -908,11 +835,9 @@ double cd_step_quantum(const cd_circuit *c) {
         }
     return h;
 }
-/* Settle the circuit or advance it by the requested simulated interval. */
 bool cd_step(cd_circuit *c, double dt) {
     return cd_step_limited(c, dt, NULL);
 }
-/* Advance simulation while consuming an optional substep budget. */
 bool cd_step_limited(cd_circuit *c, double dt, unsigned *remaining_steps) {
     if (!c)
         return false;
@@ -990,7 +915,6 @@ bool cd_step_limited(cd_circuit *c, double dt, unsigned *remaining_steps) {
     c->error[0] = 0;
     return true;
 }
-/* Read the simulated voltage at a component terminal. */
 bool cd_get_voltage(const cd_circuit *c, unsigned n, bool out, unsigned p, double *v) {
     if (!c || !v || !c->ready || c->electrical->fault || !le_endpoint(c, n, out, p))
         return false;
@@ -1001,17 +925,14 @@ bool cd_get_voltage(const cd_circuit *c, unsigned n, bool out, unsigned p, doubl
     *v = c->electrical->voltage[c->electrical->parent[le_pin(n, out, p)]];
     return true;
 }
-/* Check whether a resolved terminal belongs to a floating net. */
 bool cd_is_floating(const cd_circuit *c, unsigned n, bool out, unsigned p) {
     return c && c->ready && le_endpoint(c, n, out, p) &&
            c->electrical->floating[c->electrical->parent[le_pin(n, out, p)]];
 }
-/* Return the simulator net identifier for a resolved terminal. */
 int cd_terminal_net(const cd_circuit*c,unsigned n,bool out,unsigned p){
  if(!c||!c->ready||!le_endpoint(c,n,out,p))return -1;
  return c->electrical->parent[le_pin(n,out,p)];
 }
-/* Return the electrical ground section associated with a terminal. */
 int cd_ground_section(const cd_circuit *c,unsigned n,bool out,unsigned p,bool *grounded) {
     if(grounded) *grounded=false;
     if(!c || !c->ready || !le_endpoint(c,n,out,p)) return -1;
@@ -1021,7 +942,6 @@ int cd_ground_section(const cd_circuit *c,unsigned n,bool out,unsigned p,bool *g
     if(grounded) *grounded=e->grounded[root]!=0;
     return root;
 }
-/* Read the current through a supported component. */
 bool cd_component_current(const cd_circuit *c, unsigned n, double *v) {
     if (!c || !v || !c->ready || c->electrical->fault || n >= c->circuit.nodes ||
         !le_branch(c->circuit.node[n].type))
@@ -1031,23 +951,17 @@ bool cd_component_current(const cd_circuit *c, unsigned n, double *v) {
     *v = c->electrical->current[n];
     return true;
 }
-/* Set the simulated AC configuration. */
 bool cd_ac_configure(cd_circuit*c,unsigned n,const cd_ac_model*m){
  if(!c||n>=c->circuit.nodes||c->circuit.node[n].type!=GC_AC_SOURCE||!cd_ac_valid(m))return fail(c,"Invalid AC source settings");
  c->electrical->ac[n]=*m;c->ready=false;return true;
 }
-/* Copy the configured AC parameters to the caller. */
 bool cd_ac_parameters(const cd_circuit*c,unsigned n,cd_ac_model*m){if(!c||!m||n>=c->circuit.nodes||c->circuit.node[n].type!=GC_AC_SOURCE)return false;*m=c->electrical->ac[n];return true;}
-/* Set the simulated transformer configuration. */
 bool cd_transformer_configure(cd_circuit*c,unsigned n,const cd_transformer_model*m){
  if(!c||n>=c->circuit.nodes||c->circuit.node[n].type!=GC_TRANSFORMER||!cd_transformer_valid(m))return fail(c,"Invalid linear transformer settings");
  c->electrical->transformer[n]=*m;c->ready=false;return true;
 }
-/* Copy the configured transformer parameters to the caller. */
 bool cd_transformer_parameters(const cd_circuit*c,unsigned n,cd_transformer_model*m){if(!c||!m||n>=c->circuit.nodes||c->circuit.node[n].type!=GC_TRANSFORMER)return false;*m=c->electrical->transformer[n];return true;}
-/* Read the simulated currents in both transformer windings. */
 bool cd_transformer_currents(const cd_circuit*c,unsigned n,double*p,double*s){if(!c||!p||!s||!c->ready||c->electrical->fault||n>=c->circuit.nodes||c->circuit.node[n].type!=GC_TRANSFORMER)return false;*p=c->electrical->winding_i[n][0];*s=c->electrical->winding_i[n][1];return true;}
-/* Set the simulated power configuration. */
 bool cd_power_configure(cd_circuit *c, unsigned n, double volts) {
     if (!c || n >= c->circuit.nodes || c->circuit.node[n].type != GC_PWR)
         return fail(c, "Node is not a PWR supply");
@@ -1057,19 +971,16 @@ bool cd_power_configure(cd_circuit *c, unsigned n, double volts) {
     c->ready = false;
     return true;
 }
-/* Read the configured voltage of a power source. */
 bool cd_power_voltage(const cd_circuit *c, unsigned n, double *volts) {
     if (!c || !volts || n >= c->circuit.nodes || c->circuit.node[n].type != GC_PWR)
         return false;
     *volts = c->electrical->supply[n];
     return true;
 }
-/* Check whether the clock is powered. */
 bool cd_clock_powered(const cd_circuit *c, unsigned n) {
     return c && c->ready && n < c->circuit.nodes && c->circuit.node[n].type == GC_CLOCK &&
            c->circuit.node[n].inputs == 3 && c->electrical->clock_powered[n];
 }
-/* Set the simulated clock output configuration. */
 bool cd_clock_output_configure(cd_circuit *c, unsigned n, double volts) {
     if (!c || n >= c->circuit.nodes ||
         (c->circuit.node[n].type != GC_CLOCK || c->circuit.node[n].inputs != 1))
@@ -1080,7 +991,6 @@ bool cd_clock_output_configure(cd_circuit *c, unsigned n, double volts) {
     c->ready = false;
     return true;
 }
-/* Read the configured high-level voltage of the clock output. */
 bool cd_clock_output_voltage(const cd_circuit *c, unsigned n, double *volts) {
     if (!c || !volts || n >= c->circuit.nodes ||
         (c->circuit.node[n].type != GC_CLOCK || c->circuit.node[n].inputs != 1))
@@ -1088,7 +998,6 @@ bool cd_clock_output_voltage(const cd_circuit *c, unsigned n, double *volts) {
     *volts = c->electrical->supply[n];
     return true;
 }
-/* Set the simulated LED configuration. */
 bool cd_led_configure(cd_circuit *c, unsigned n, double vf, double limit, double resistance) {
     if (!c || n >= c->circuit.nodes || (c->circuit.node[n].type != GC_LED2 && !le_segments(c->circuit.node[n].type)) || !isfinite(vf) ||
         vf <= 0 || vf > 1000 || !isfinite(limit) || limit <= 0 || limit > 10 ||
@@ -1100,7 +1009,6 @@ bool cd_led_configure(cd_circuit *c, unsigned n, double vf, double limit, double
     c->ready = false;
     return true;
 }
-/* Copy the configured LED parameters to the caller. */
 bool cd_led_parameters(const cd_circuit *c, unsigned n, double *vf, double *limit,
                        double *resistance) {
     if (!c || n >= c->circuit.nodes || (c->circuit.node[n].type != GC_LED2 && !le_segments(c->circuit.node[n].type)) || !vf || !limit ||
@@ -1111,13 +1019,10 @@ bool cd_led_parameters(const cd_circuit *c, unsigned n, double *vf, double *limi
     *resistance = c->electrical->led_rs[n];
     return true;
 }
-/* Check whether an LED or display suffered a simulated electrical failure. */
 bool cd_led_failed(const cd_circuit *c, unsigned n) {
     return c && n < c->circuit.nodes && (c->electrical->led_failed[n] != 0 || c->electrical->segment_failed[n] != 0);
 }
-/* Return the node associated with the most recent electrical fault. */
 int cd_fault_node(const cd_circuit *c) { return c ? c->electrical->fault_node : -1; }
-/* Calculate the LED brightness from the accepted branch current. */
 double cd_led_brightness(const cd_circuit *c, unsigned n) {
     if (!c || !c->ready || c->electrical->fault || n >= c->circuit.nodes ||
         c->circuit.node[n].type != GC_LED2)
@@ -1129,33 +1034,44 @@ double cd_led_brightness(const cd_circuit *c, unsigned n) {
         (le_root_read(e->island,a)!=le_root_read(e->island,b)||!le_analogue_island(c,a))))return 0;
     return fmax(0, fmin(1, le_branch_current(c, n) / e->led_max[n]));
 }
-/* Return the component type stored at a node index. */
 cd_type cd_node_type(const cd_circuit *c, unsigned n) {
     return c && n < c->circuit.nodes ? (cd_type)c->circuit.node[n].type : CD_TYPES;
 }
-/* Read the meter's current value before AC averaging. */
 bool cd_meter_instantaneous(const cd_circuit*c,unsigned n,double*v){return v&&le_meter_value(c,n,v);}
-/* Set the simulated meter configuration. */
 bool cd_meter_configure(cd_circuit*c,unsigned n,cd_meter_mode mode,double span){
  if(!c||n>=c->circuit.nodes||(c->circuit.node[n].type!=GC_VOLTMETER&&c->circuit.node[n].type!=GC_AMMETER)||mode<CD_METER_INSTANT||mode>CD_METER_TOTAL_RMS||!isfinite(span)||span<.0001||span>1000)return fail(c,"Invalid meter mode or RMS window");
  c->electrical->meter_mode[n]=(unsigned)mode;c->electrical->meter_span[n]=span;c->ready=false;return true;
 }
-/* Copy the configured meter parameters to the caller. */
 bool cd_meter_parameters(const cd_circuit*c,unsigned n,cd_meter_mode*mode,double*span){if(!c||!mode||!span||n>=c->circuit.nodes||(c->circuit.node[n].type!=GC_VOLTMETER&&c->circuit.node[n].type!=GC_AMMETER))return false;*mode=(cd_meter_mode)c->electrical->meter_mode[n];*span=c->electrical->meter_span[n];return true;}
-/* Return the meter value using its selected measurement mode. */
 bool cd_meter_reading(const cd_circuit*c,unsigned n,double*value){
  double instant;if(!value||!le_meter_value(c,n,&instant))return false;
  if(!c->electrical->meter_mode[n]){*value=instant;return true;}
  if(c->electrical->power_off){*value=c->electrical->meter_mode[n]==CD_METER_AC_RMS?0:fabs(instant);return true;}
- const CdMeter*s=&c->electrical->meter[n];double time=c->electrical->meter_span[n];
- if(!s->observed||s->used<256)return false;
- double fraction=s->part_time/(time/256);
- double mean=(s->sum+s->part-fraction*s->bins[s->head])/time;
- double square=(s->sum_sq+s->part_sq-fraction*s->squares[s->head])/time;
- *value=sqrt(fmax(0,square-(c->electrical->meter_mode[n]==CD_METER_AC_RMS?mean*mean:0)));return true;
+ return rms_read(&c->electrical->meter[n], c->electrical->meter_span[n],
+                 c->electrical->meter_mode[n] == CD_METER_AC_RMS, value);
 }
 
-/* Read a node's simulated digital output state. */
+/* Select the transformer to sample without modifying the circuit model. */
+bool cd_transformer_monitor(cd_circuit *c, int node) {
+ if (!c || node < -1 ||
+     (node >= 0 && ((unsigned)node >= c->circuit.nodes ||
+                   c->circuit.node[node].type != GC_TRANSFORMER)))
+  return false;
+ unsigned selected = (unsigned)(node + 1);
+ if (c->electrical->rms_transformer != selected) {
+  c->electrical->rms_transformer = selected;
+  memset(c->electrical->winding_rms, 0, sizeof c->electrical->winding_rms);
+ }
+ return true;
+}
+
+/* Report one winding independently so a missing reading does not hide the other. */
+bool cd_transformer_rms(const cd_circuit *c, unsigned node, bool secondary, double *value) {
+ return c && value && c->ready && !c->electrical->fault && !c->electrical->power_off &&
+        node < c->circuit.nodes && c->electrical->rms_transformer == node + 1 &&
+        rms_read(&c->electrical->winding_rms[secondary], WINDING_RMS_SPAN, true, value);
+}
+
 bool cd_get_output(const cd_circuit *c, unsigned n, unsigned p, bool *v) {
     if (!c || !v || !c->ready || c->electrical->fault || n >= c->circuit.nodes)
         return false;
@@ -1174,13 +1090,11 @@ bool cd_get_output(const cd_circuit *c, unsigned n, unsigned p, bool *v) {
     *v = ((c->runtime.output[n] >> p) & 1) != 0;
     return true;
 }
-/* Return the packed scope waveform collected by the runtime. */
 uint64_t cd_scope_wave(const cd_circuit *c, unsigned n) {
     return c && c->ready && n < c->circuit.nodes && c->circuit.node[n].type == GC_SCOPE
                ? c->runtime.wave[n]
                : 0;
 }
-/* Return the measured scope period in simulated seconds. */
 double cd_scope_period(const cd_circuit*c,unsigned n) {
  if(!c||!c->ready||n>=c->circuit.nodes||c->circuit.node[n].type!=GC_SCOPE)return 0;
  const CdScope*s=&c->electrical->scope[n];double period=s->frequency_period;
@@ -1191,7 +1105,6 @@ double cd_scope_period(const cd_circuit*c,unsigned n) {
  return period;
 }
 
-/* Serialise the circuit to LG1 and atomically replace the destination. */
 bool cd_save(const cd_circuit *c, const char *path) {
     if (!c || !path || !c->ready)
         return false;
@@ -1320,7 +1233,6 @@ static int cd_read_record(FILE *stream, char *line, size_t cap, size_t *total) {
     return used != 0;
 }
 
-/* Parse a circuit from a caller-owned stream and prepare it for simulation. */
 cd_circuit *cd_load_stream(FILE *f, char *error, size_t cap) {
     cd_circuit *c = NULL;
     char line[1024], message[256] = "Cannot open circuit file";
@@ -1567,7 +1479,6 @@ bad:
     return NULL;
 }
 
-/* Open a design file and delegate to the stream parser. */
 cd_circuit *cd_load(const char *path, char *error, size_t cap) {
     FILE *stream = path ? fopen(path, "r") : NULL;
     cd_circuit *c = cd_load_stream(stream, error, cap);

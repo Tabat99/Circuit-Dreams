@@ -86,6 +86,38 @@ static void analogue(void) {
  for(unsigned i=0;i<100;++i)CHECK(cd_step(c,1e-5));
  CHECK(cd_get_voltage(c,lower,false,0,&voltage));CHECK(fabs(voltage-(1-exp(-1)))<0.01);cd_destroy(c);
 }
+/* Verify winding measurements with an isolated secondary and a switched monitor. */
+static void transformer_rms(void) {
+ suite="transformer winding RMS";
+ cd_circuit *c=cd_create();CHECK(c);
+ int source=cd_add(c,CD_AC_SOURCE,0,false,0);
+ int transformer=cd_add(c,CD_TRANSFORMER,2,false,0);
+ int load=cd_add(c,CD_RESISTOR,1,false,1000);
+ CHECK(source>=0&&transformer>=0&&load>=0);
+ cd_ac_model ac=cd_ac_default();
+ ac.offset=1;
+ CHECK(cd_ac_configure(c,source,&ac));
+ CHECK(cd_connect(c,source,0,transformer,0));
+ CHECK(cd_join(c,source,false,0,transformer,false,1));
+ CHECK(cd_connect(c,transformer,0,load,0));
+ CHECK(cd_join(c,transformer,true,1,load,true,0));
+ CHECK(cd_reset(c));
+ CHECK(cd_transformer_monitor(c,transformer));
+ double primary,secondary;
+ CHECK(!cd_transformer_rms(c,transformer,false,&primary));
+ for(unsigned i=0;i<14;i++)CHECK(cd_step(c,.01));
+ CHECK(cd_transformer_rms(c,transformer,false,&primary));
+ CHECK(cd_transformer_rms(c,transformer,true,&secondary));
+ CHECK(fabs(primary-10/sqrt(2.0))<.08);
+ CHECK(fabs(secondary-primary*.5)<.08);
+ CHECK(cd_transformer_monitor(c,transformer));
+ CHECK(cd_transformer_rms(c,transformer,true,&secondary));
+ CHECK(cd_reset(c));
+ CHECK(!cd_transformer_rms(c,transformer,true,&secondary));
+ CHECK(cd_transformer_monitor(c,-1));
+ CHECK(!cd_transformer_monitor(c,source));
+ cd_destroy(c);
+}
 static void memory(void) {
  suite="memory import bounds and reset";
  const cd_type types[]={CD_EEPROM1026,CD_ROM23128,CD_EPROM256,CD_EPROM512,CD_EEPROM64,CD_SRAM256,CD_SRAM4008,CD_SRAM1008};
@@ -107,4 +139,4 @@ static void audio(void) {
   unsigned char *bad=malloc(count);CHECK(bad);memcpy(bad,bytes,count);bad[0]='!';CHECK(!cd_vgm_parse(bad,count,&program,error,sizeof error));free(bad);
  }
 }
-int main(void){gates();combinational();timing_and_storage();analogue();memory();audio();puts("Simulator tests passed: gates, 512 sums, 64 decoder patterns, tri-state, propagation, DFF, DC/RC, eight memories, VGM");return 0;}
+int main(void){gates();combinational();timing_and_storage();analogue();transformer_rms();memory();audio();puts("Simulator tests passed: gates, 512 sums, 64 decoder patterns, tri-state, propagation, DFF, DC/RC, transformer RMS, eight memories, VGM");return 0;}

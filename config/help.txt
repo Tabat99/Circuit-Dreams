@@ -355,7 +355,7 @@ The top-right UI controls resize menus and text separately from canvas zoom. Whe
 
 <c><b>Keyboard shortcuts</b>
 
-<b>Simulation:</b> F9 or Space: Run/Pause. F8: Grid. F10: Loose-end indicators.
+<b>Simulation:</b> F9 or Space: Run/Pause. During a value preview, Space applies it and F9 still controls Run/Pause. F8: Grid. F10: Loose-end indicators.
 
 <b>View:</b> F: Fit. Ctrl+0 or middle-click: 100% zoom. G: Palette. I: Properties. Tab: Canvas focus.
 
@@ -371,7 +371,7 @@ The top-right UI controls resize menus and text separately from canvas zoom. Whe
 
 <cr>
 
-For one selected component with increment control enabled, +/- changes its value; Shift uses steps of ten and Ctrl steps of one hundred. Home restores; Enter accepts.
+For one selected component with increment control enabled, +/- changes its value; Shift uses steps of ten and Ctrl steps of one hundred. Home restores; Space accepts.
 
 Text fields and open dialogs take priority over canvas shortcuts.
 
@@ -610,11 +610,11 @@ If increment control is enabled in config, select the resistor and press + or -.
 
 Shift changes ten units; Ctrl changes one hundred.
 
-Home restores the starting value. Enter accepts the new value.
+Home restores the starting value. Space accepts the new value.
 
 <cr>
 
-If you click elsewhere before accepting, Yes discards the preview and continues; Cancel keeps the preview selected. Restoring a value does not rewind simulation time.
+Click elsewhere to open the value prompt. Enter activates the highlighted button, Space applies the value and continues, and Escape returns to the preview. Restoring a value does not rewind simulation time.
 
 <clr>
 
@@ -781,7 +781,7 @@ New inductors use uH for editing and increments. The default 10mH value therefor
 
 <cr>
 
-With increment control enabled, +/- changes one selected unit, Shift ten and Ctrl one hundred. Home restores; Enter accepts. Live edits retain the current.
+With increment control enabled, +/- changes one selected unit, Shift ten and Ctrl one hundred. Home restores; Space accepts. Live edits retain the current.
 
 <cr>
 
@@ -1954,7 +1954,7 @@ Select one eligible component:
 
 Shift +/-: ten units. Ctrl +/-: one hundred.
 
-Home: restore the starting value. Enter: accept.
+Home: restore the starting value. Space: accept.
 
 <cr>
 
@@ -2919,7 +2919,7 @@ The potentiometer has end terminals A and B and a WIPER. Its total resistance is
 1. Open Guided example 25 and click Run. Double-click the potentiometer.
 2. Enter the TOTAL resistance using the value and R/K/M controls. Click the wiper scale to choose its position, then press Enter to apply. Escape cancels both changes.
 3. At 0% the wiper touches A; at 100% it touches B. At 50% the two resistances are equal.
-4. Changing resistance or wiper position applies live. With one potentiometer selected and increment control enabled, +/- moves the wiper by 1 percentage point, Shift +/- by 10, and Ctrl +/- by 100. The position stops at 0% and 100%. Home restores the starting position; Enter accepts it. Clicking elsewhere with an unaccepted preview opens the discard prompt. Edit total resistance in Properties.
+4. Changing resistance or wiper position applies live. With one potentiometer selected and increment control enabled, +/- moves the wiper by 1 percentage point, Shift +/- by 10, and Ctrl +/- by 100. The position stops at 0% and 100%. Home restores the starting position. Space accepts it. If you click elsewhere, Enter activates the highlighted button in the prompt. Edit total resistance in Properties.
 
 A load on the wiper changes the divider voltage. The example's LED draws current, so the meter will not necessarily show the ideal unloaded fraction. Use a separate current-limiting resistor with an LED.
 

@@ -72,6 +72,10 @@ SDL_Keymod SDL_GetModState(void){return 0;}
 bool SDL_CaptureMouse(bool enabled){(void)enabled;return true;}
 bool SDL_RenderLine(SDL_Renderer *renderer,float x,float y,float xx,float yy){(void)renderer;(void)x;(void)y;(void)xx;(void)yy;return true;}
 bool SDL_ShowMessageBox(const SDL_MessageBoxData *d,int *answer){assert(d->numbuttons==2);++confirmations;*answer=replace_answer?1:0;return true;}
+/* Rendering-only keyboard focus hook for this isolated window test. */
+static void child_control(App *a, float x, float y, float w, float h, bool field) {
+  (void)a; (void)x; (void)y; (void)w; (void)h; (void)field;
+}
 #include "../editor/bus_analyser_ui.h"
 int main(void) {
  ed_defaults_reset();App *a=calloc(1,sizeof *a);assert(a);a->width=1280;a->height=800;a->zoom=1;a->source=a->drag_wire=a->drag=a->selected=-1;

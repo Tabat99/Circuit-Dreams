@@ -131,6 +131,10 @@ static void border(App *a,float x,float y,float w,float h,int r,int g,int b){(vo
 static void text(App *a,float x,float y,const char *s){(void)a;(void)x;(void)y;(void)s;}
 static void title(App *a,float x,float y,const char *s){text(a,x,y,s);}
 static void button(App *a,float x,float y,float w,const char *s,bool selected){(void)w;(void)selected;text(a,x,y,s);}
+/* Rendering-only keyboard focus hook for this isolated window test. */
+static void child_control(App *a, float x, float y, float w, float h, bool field) {
+  (void)a; (void)x; (void)y; (void)w; (void)h; (void)field;
+}
 #include "design_settings_ui.h"
 
 static bool exists(const char *p) { FILE *f=fopen(p,"rb"); if(!f)return false; fclose(f);return true; }
@@ -307,7 +311,11 @@ int main(int argc,char **argv) {
   unsigned before_carets=carets;draw_design_settings(c);assert(carets==before_carets);
   c->design_replace=true;design_insert(c,"5");assert(!strcmp(c->autosave_text,"30"));
   event.key.key=SDLK_DELETE;event.key.mod=0;design_settings_event(c,&event);assert(!strcmp(c->autosave_text,"30"));
-  event.key.key=SDLK_TAB;design_settings_event(c,&event);assert(c->autosave_draft_enabled);
+  event.key.key=SDLK_TAB;design_settings_event(c,&event);assert(!c->autosave_draft_enabled);
+  float dialog_x,dialog_y,dialog_w;design_dialog_box(c,&dialog_x,&dialog_y,&dialog_w);
+  SDL_Event click={.type=SDL_EVENT_MOUSE_BUTTON_DOWN};
+  click.button.button=SDL_BUTTON_LEFT;click.button.x=dialog_x+40;click.button.y=dialog_y+100;
+  design_settings_event(c,&click);assert(c->autosave_draft_enabled);
   design_insert(c,"5");assert(!strcmp(c->autosave_text,"5"));design_dialog_close(c);
   /* Location checkbox locks field and browser; Cancel does not commit draft. */
   c->recovery_same_original=true;recovery_location_open(c);assert(!design_field_enabled(c));

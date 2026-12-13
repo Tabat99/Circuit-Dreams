@@ -2,7 +2,6 @@
  * Original Circuit Dreams project by mjd.
  * See NOTICE in the project root for GPLv3 section 7 terms.
  */
-/* Net solver state, component model values, and electrical storage limits. */
 #ifndef CD_ELECTRICAL_STATE_H
 #define CD_ELECTRICAL_STATE_H
 #include "i2c_eeprom.h"
@@ -76,6 +75,8 @@ typedef struct {
     bool audio_seen;
     CdScope scope[CD_MAX_NODES];
     CdMeter meter[CD_MAX_NODES];
+    unsigned rms_transformer; /* Node index plus one, or zero when disabled. */
+    CdMeter winding_rms[2];
     unsigned meter_mode[CD_MAX_NODES];
     double meter_span[CD_MAX_NODES];
     cd_logic_model logic[CD_MAX_NODES];
